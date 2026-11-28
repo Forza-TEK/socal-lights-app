@@ -55,6 +55,7 @@ Other docs: `docs/coverage-cities.md` (where to search), `docs/city-sweep.md`, `
 - Do not commit secrets. `CLOUDFLARE_API_TOKEN` is a GitHub Actions repository secret; `TURNSTILE_SECRET` is a Cloudflare Pages secret.
 - The site redeploys on every push to `main`, and migrations apply to the **live** database. Prefer a branch for anything non-trivial. The scheduled routines are the exception: they publish event migrations straight to `main` after validation (see `docs/updating-events.md`).
 - Update `docs/status.md` at the end of every working session.
+- Engineering skills: `.claude/skills/ponytail*` (lazy-senior-dev rules, review, audit, debt; see its README-SOCAL.md). Run `/ponytail-review` before opening a PR. These never override the rules in this file; the owner decides what gets built, and nothing is deleted from an audit without their say.
 
 ## Where work happens and what runs on its own
 See `docs/operating-guide.md` (one Claude Code session with this repo attached; table of the scheduled `[SCL]` tasks).

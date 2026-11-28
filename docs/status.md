@@ -2153,3 +2153,6 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 - Help: on phones the answer cards are tighter (two-line summaries) and each topic shows its first 8 answers with "Show all N" (everything is still in the page HTML). The phone page went from about 5,300 px to about 2,000 px tall.
 - Checked in Chromium (phone and desktop). Not on a real phone. Not done: a "most asked" strip at the top of Help, and a rewrite of the answers themselves.
 - Season strings are now shaped: Halloween pumpkins, Valentine's hearts, Spring flowers, Summer suns (small SVG tiles, a soft glow at night); Christmas keeps bulbs and New Year keeps gold/silver/violet bulbs. styles.css `?v=20261128e`; first-screen budget raised to 495000 (4.6 KB of tiles). Checked in Chromium, day and night, all six seasons. Not on a real phone.
+
+## Ponytail installed (skills only)
+- `.claude/skills/ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`: plain prompts from DietrichGebert/ponytail v5.3.3 (commit 7801d061), no hooks/band/board, level full. Provenance and the rules that win over it are in `.claude/skills/ponytail/README-SOCAL.md`; one line added to CLAUDE.md. First read-only audit is running; findings go to the owner before anything is changed.
