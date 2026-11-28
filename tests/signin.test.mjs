@@ -57,14 +57,14 @@ test("request: Turnstile is enforced when configured (missing and failed token r
     assert.equal((await reqCode(env, { email: "a@example.com", "cf-turnstile-response": "good" })).status, 200);
   } finally { f.restore(); }
 });
-test("request: at most 4 codes per address and 12 per network address an hour", async () => {
+test("request: at most 4 codes per address and 30 per network address an hour", async () => {
   const { env } = newEnv({ RESEND_API_KEY: "re_test" }), f = sendOk();
   try {
     for (let i = 0; i < 4; i++) assert.equal((await reqCode(env, { email: "p@example.com" }, { ip: "198.51.100.1" })).status, 200);
     assert.equal((await reqCode(env, { email: "p@example.com" }, { ip: "198.51.100.1" })).status, 429, "5th for the address");
     assert.equal((await reqCode(env, { email: "q@example.com" }, { ip: "198.51.100.2" })).status, 200, "other address and ip are fine");
-    for (let i = 0; i < 12; i++) assert.equal((await reqCode(env, { email: `n${i}@example.com` }, { ip: "198.51.100.9" })).status, 200);
-    assert.equal((await reqCode(env, { email: "late@example.com" }, { ip: "198.51.100.9" })).status, 429, "13th from one network address");
+    for (let i = 0; i < 30; i++) assert.equal((await reqCode(env, { email: `n${i}@example.com` }, { ip: "198.51.100.9" })).status, 200);
+    assert.equal((await reqCode(env, { email: "late@example.com" }, { ip: "198.51.100.9" })).status, 429, "31st from one network address");
   } finally { f.restore(); }
 });
 test("request: dev mode hands the code back only on localhost with no mail key", async () => {

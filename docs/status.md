@@ -2162,3 +2162,10 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 - Deleted dead code: `openPop` and its `#pop` wiring, `datetile` (app.js), `postCard` in admin.js (about 4 KB, never called; its copy of the "Held for a look" note was never shown, the list row table does not show it). Unused CSS (`.pop`, `.datetile`) left in place on purpose: `.pop` shares a rule with `.toggle`.
 - `/ponytail-review` run on the change before the PR: fixed a stuck retry after a failed load and a stale header while loading.
 - Audit items not done yet (owner to choose): cache `/api/posts` + `/api/config` at the edge; lights-on abuse limit; sign-in per-network limit 12 is tight for crowds; upload size check before sign-in on /api/submit; indexes for sign-in cleanup (needs a migration); image-type check duplicated six times; two untested limit rules.
+
+## Audit fixes: edge cache, upload size, lights-on abuse, sign-in limit
+- `/api/posts` (60 s) and `/api/config` (60 s at the edge, 300 s in the browser as before) now keep a short copy at the edge (`functions/_lib/edgecache.js`), so a crowd opening the map runs the D1 queries once a minute per edge location, not once per visitor. A response header `x-edge-cache: hit|miss` shows it. Effect: an approved home can take up to about 1 to 2 minutes to appear on the map; the AI assistant switch still takes effect within about 6 minutes. Verified in the local Workers runtime (miss, then hits); not yet seen on the live site.
+- `/api/submit` and the sponsor-invite upload refuse a declared body over 30 MB with a 413 before reading it (`formTooBig` in `_lib/imgsniff.js`).
+- `/api/posts/<id>/on` ("lights are on") needs a same-origin request and caps one connection at 40 homes a night.
+- Sign-in codes: the per-network limit went from 12 to 30 an hour (per-address stays 4), matching the verify limit; test and docs/app-store.md updated.
+- Still open from the audit: sign-in cleanup indexes (needs a migration), image-type check duplicated six times, tests for the add-form limits, impersonation compare + Turnstile fail-open (config), sitemap/photos edge caching, home page HTML caching.

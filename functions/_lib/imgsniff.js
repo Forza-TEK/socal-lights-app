@@ -47,3 +47,6 @@ export function sizeProblem(bytes) {
   if (!s.w || !s.h || s.w > MAX_SIDE_PX || s.h > MAX_SIDE_PX || s.w * s.h > MAX_PIXELS) return "A photo is too many pixels wide or tall. Use photos under 8000 pixels on a side (a phone photo shared at normal size is fine).";
   return "";
 }
+// A form upload (photos plus text) larger than this is refused from its declared size, before the body is read into memory and before anything else is checked.
+export const MAX_FORM_BYTES = 30 * 1024 * 1024;
+export const formTooBig = (request) => Number(request.headers.get("content-length") || 0) > MAX_FORM_BYTES;

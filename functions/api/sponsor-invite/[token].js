@@ -7,6 +7,7 @@ import { json, err, clean, webUrl, newId, verifyTurnstile } from "../../_lib/uti
 import { checkThrottle, hashKey } from "../../_lib/throttle.js";
 import { selfServiceOn, TOKEN_RE, levelsOf, sniffImage, plainText, payLink } from "../../_lib/sponsors.js";
 import { tell } from "../../_lib/notify.js";
+import { formTooBig } from "../../_lib/imgsniff.js";
 import { bump } from "../../_lib/funnel.js";
 
 export const SELF_LOGO_MAX = 1024 * 1024;
@@ -28,6 +29,7 @@ export async function onRequestGet({ params, env }) {
 export async function onRequestPost({ params, request, env, waitUntil }) {
   const c = await contestOf(env, params.token);
   if (!c) return notFound();
+  if (formTooBig(request)) return err(413, "That file is too large. Please send a smaller one.");
   const form = await request.formData().catch(() => null);
   if (!form) return err(400, "The form couldn't be read. Please try again.");
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
