@@ -2170,3 +2170,7 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 - Sign-in codes: the per-network limit went from 12 to 30 an hour (per-address stays 4), matching the verify limit; test and docs/app-store.md updated.
 - Still open from the audit: sign-in cleanup indexes (needs a migration), image-type check duplicated six times, tests for the add-form limits, impersonation compare + Turnstile fail-open (config), sitemap/photos edge caching, home page HTML caching.
 - Home page: the "+ Add" button at 1100 px and wider was an oval (`border-radius:50%` on a wide box); it is now a true pill (`999px`) like the other buttons. styles.css `?v=20261128f`.
+
+## Cleanup indexes (migration 0299)
+- `migrations/0299_cleanup_indexes.sql`: indexes on `sessions(expires_at)`, `login_codes(ip, created_at)` and `(created_at)`, `submit_log(created_at)`, `send_throttle(created_at)`, `lights_on(day)`, so the old-row deletes and the per-network code count stop scanning whole tables (checked with EXPLAIN QUERY PLAN locally: SEARCH using the index). Additive, `IF NOT EXISTS`; applied to the live database by the migration workflow when merged.
+- Done from the audit so far: edge cache (live, verified miss then hit), upload size guard, lights-on limits, sign-in 30, these indexes. Left: image-type check dedupe, tests for the add-form limits, impersonation compare + Turnstile fail-open, sitemap/photos/home HTML edge cache.
