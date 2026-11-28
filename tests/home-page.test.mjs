@@ -135,8 +135,8 @@ test("sitemap lists indexable showcase homes with the approved date, never conte
 test("wiring: routes, share action, profile button, receipts and the pinned versions", () => {
   assert.match(readFileSync("public/_routes.json", "utf8"), /"\/h\/\*"/);
   const app = readFileSync("public/app.js", "utf8"); assert.match(app, /"\/h\/" \+ it\.p\.id/); assert.match(app, /detailHash = .*"#h-"/, "map links keep #h-<id>");
-  assert.ok(Buffer.byteLength(app) < 204000);
-  assert.match(readFileSync("public/index.html", "utf8"), /app\.js\?v=20261128c/);
+  assert.ok(Buffer.byteLength(app) < 206000);
+  assert.match(readFileSync("public/index.html", "utf8"), /app\.js\?v=20261128d/);
   assert.match(readFileSync("public/profile.html", "utf8"), /viewBtn\("\/h\/" \+ encodeURIComponent\(h\.id\)\)/);
   assert.match(readFileSync("functions/api/submit.js", "utf8"), /map: `https:\/\/socallights\.app\/h\/\$\{id\}`/);
   assert.doesNotMatch(readFileSync("functions/_lib/featuremail.js", "utf8"), /#h-/);

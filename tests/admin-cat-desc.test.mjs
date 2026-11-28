@@ -47,5 +47,20 @@ test("Night glow (Medium): halos behind clusters in the map layer, an edge vigne
 
 test("Day mode gets the same idea: a season-coloured cluster halo and a static string of bulbs on the list edge", () => {
   assert.match(readFileSync("public/app.js", "utf8"), /else \{ \/\/ by day: a soft halo in the season's colour/);
-  assert.match(readFileSync("public/styles.css", "utf8"), /html:not\(\[data-theme="dark"\]\) #panel::before/);
+  assert.match(readFileSync("public/styles.css", "utf8"), /@media \(max-width:700px\)\{#panel::before\{content:""/); // the day string is the base rule; night overrides it
+  assert.match(readFileSync("public/styles.css", "utf8"), /:root\[data-season="halloween"\]\{--b1:/); // the bulbs follow the season
+  assert.match(readFileSync("public/app.js", "utf8"), /const NIGHT_GLOW = /);
+});
+
+test("Pricing, Tutorials and Help: phone-friendly simplifications stay in place", () => {
+  const pr = readFileSync("public/pricing.html", "utf8"), tu = readFileSync("public/tutorials.html", "utf8"), hu = readFileSync("functions/_lib/helpui.js", "utf8"), hi = readFileSync("functions/help/index.js", "utf8");
+  assert.match(pr, /@media \(max-width:560px\)\{\.ptabrow\{display:grid;grid-template-columns:1fr 1fr/); assert.doesNotMatch(pr, /<summary>Questions\?<\/summary>/);
+  assert.match(tu, /\.tcard \.play\{position:absolute;left:12px;bottom:12px/); assert.doesNotMatch(tu, /\$\{v\.length \? ` · \$\{esc\(v\.length\)\}` : ""\}<\/p>/);
+  assert.match(hu, /export const foldScript/); assert.match(hi, /\$\{foldScript\}/);
+});
+
+test("Season strings: Halloween pumpkins, Valentine's hearts, Spring flowers, Summer suns; Christmas and New Year keep bulbs", () => {
+  const css = readFileSync("public/styles.css", "utf8");
+  for (const k of ["halloween", "valentines", "spring", "summer"]) assert.match(css, new RegExp(`html\\[data-season="${k}"\\] #panel::before\\{background:url\\("data:image/svg\\+xml`));
+  assert.doesNotMatch(css, /html\[data-season="(christmas|newyear)"\] #panel::before\{background:url/);
 });
