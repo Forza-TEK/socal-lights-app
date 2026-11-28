@@ -357,6 +357,11 @@ function initLayers() {
   map.addSource("hl", { type: "geojson", data: fc([]) });
   map.addSource("route", { type: "geojson", data: fc([]) });
   map.addSource("stops", { type: "geojson", data: fc([]) });
+  if (theme() === "dark") { // night glow: a warm, blurred halo behind each cluster and a faint one behind single places (under the real circles)
+    map.addLayer({ id: "clusters-glow", type: "circle", source: "pts", filter: ["has", "point_count"], paint: { "circle-color": "#ffa24a", "circle-opacity": 0.65, "circle-blur": 0.9, "circle-radius": ["step", ["get", "point_count"], 38, 8, 48, 20, 60] } });
+    map.addLayer({ id: "pt-glow", type: "circle", source: "pts", filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "feat"], 1]], paint: { "circle-color": "#ffb866", "circle-opacity": 0.45, "circle-blur": 1, "circle-radius": 20 } });  } else { // by day: a soft halo in the season's colour lifts the clusters off the pale map
+    map.addLayer({ id: "clusters-glow", type: "circle", source: "pts", filter: ["has", "point_count"], paint: { "circle-color": C.season, "circle-opacity": 0.34, "circle-blur": 0.9, "circle-radius": ["step", ["get", "point_count"], 34, 8, 42, 20, 52] } });
+  }
   map.addLayer({ id: "clusters", type: "circle", source: "pts", filter: ["has", "point_count"],
     paint: { "circle-color": C.season, "circle-opacity": 0.92, "circle-radius": ["step", ["get", "point_count"], 16, 8, 20, 20, 25], "circle-stroke-width": 1, "circle-stroke-color": C.ring } });
   map.addLayer({ id: "cluster-count", type: "symbol", source: "pts", filter: ["has", "point_count"],

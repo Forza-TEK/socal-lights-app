@@ -35,7 +35,7 @@ test("the map page keeps its touch handling: pinch guard intact, nothing new abo
   assert.ok(!/position:fixed[^;]*;[^]*(width:100%|inset:0)/.test(searchrow) || /pointer-events:none/.test(searchrow), "the search row is not a full-width box that takes touches");
   let base = ""; try { base = git("show", "origin/main:public/styles.css").replace(SIDEWAYS, ""); } catch {}
   if (base) {
-    const pick = (s) => s.split("\n").filter((l) => /\.searchrow|#map\b|\.topbar|\.maplibregl-ctrl|\.panel\{/.test(l)).join("\n");
+    const pick = (s) => s.split("\n").filter((l) => /\.searchrow|#map\b|\.topbar|\.maplibregl-ctrl|\.panel\{/.test(l) && !/^html\[data-theme="dark"\] #map::after\{[^}]*pointer-events:none/.test(l)).join("\n"); // the night-glow vignette is a click-through overlay (pointer-events:none)
     // the zoom buttons may add the top safe area (the notch / Dynamic Island in the app) to their offset; nothing else about these rules may change
     const plain = (t) => t.replace(/(\.maplibregl-ctrl-top-right\{top:)calc\(env\(safe-area-inset-top,0px\) \+ (\d+px)\)/g, "$1$2");
     assert.equal(plain(pick(css)), plain(pick(base)), "rules for the search row, map, top bar and panel are unchanged since origin/main");
