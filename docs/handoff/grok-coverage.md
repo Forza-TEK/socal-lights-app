@@ -90,6 +90,26 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## 2026-11-28 (Grok intake)
+
+Focus: home-displays (primary, 155/250, thinnest by far) and runs (secondary, 76/90, still the second thinnest). Every run before Dec 31 also gets an NYE share, plus a hospitality pass.
+
+Results: 30 published (14 hospitality), 0 held, 0 rejected, 3 duplicates. 2 empty cities got their first event: Mentone and Silverado (146 empty → 144). Runs 76 → 77. NYE parties +12 (the 9 OCPL Noon Year's Eve events are type family). Home displays +0: every 2026 list I found was already on the map or came from listing sites without firm dates, so those leads are in the browser queue.
+
+Parent sources checked
+- OC Public Libraries LibCal (ocpl.libcal.com/ajax/calendar/list, daily, Nov 28 – Jan 3; 1,053 events). **Silverado filled** (Library of the Canyons, Holiday Gift Bags sewing, Dec 1). Also 9 Noon Year's Eve events (Garden Grove Chapman, Laguna Niguel, Stanton, Cypress, Costa Mesa, Tustin, San Clemente, El Toro, Los Alamitos-Rossmoor) and 4 holiday programs (Ladera Ranch, Laguna Beach, Rancho Santa Margarita, Costa Mesa Celtic Christmas). The Mobile Library visits are routine. Midway City, North Tustin, El Modena, Coto de Caza, Trabuco Canyon, Rancho Mission Viejo and Modjeska have no branch.
+- SB County Library tribe API (552 events, Nov 28 – Jan 3). **Mentone filled** (Not-So-Ugly Sweater Party, Dec 19). Needles and Trona (Searles Valley) had only storytimes, crafts and movies.
+- RunSignup REST (CA, seasonal, SoCal zips; 68 races). Almost all were already on the map. Added Countdown to the Finish (Long Beach, Dec 27).
+- Friends of Chino Hills State Park events: the First Hike of the Year (Jan 1, 9am) was already on the map.
+- OC Drop NYE dinners and Christmas Eve dinners guides (2026). Led to official pages: THE RANCH Anaheim (NYE and Christmas Eve), 21 Oceanfront (Christmas Eve) and Orange Hill (NYE, via OpenTable). Others are in the browser queue.
+- roamrecs SD NYE guide, Granada LA, Catalina Jazz Club, Harvelle's, Shade Redondo: 10 NYE published earlier in the run.
+- Home-display guides: OC Drop lights guide (all listed spots already on the map), sandiegochristmasguide, hiddensandiego (year unclear), asandiegolimo (2026 list, weak source), chulavistaliving (Christmas Circle 2026, Dec 11–26, applied).
+
+Next run
+- Contest maps as they post: Big Bear (Dec 1), Ladera Ranch (Dec 3), Santa Maria (Dec 4), Twentynine Palms and Temecula (Dec 7), MVAC (Dec 10–11), Buena Park (Dec 17), Lomita, Laguna Niguel (late Dec).
+- SD County Library BiblioCommons for Jamul/Crest/Jacumba; Ventura County Library for Piru/Saticoy/El Rio/Oak View; SB Public Library and Santa Maria for Guadalupe/Casmalia/Sisquoc/Cuyama.
+- Lunar (23/25) and light-shows (37/40) are close to their minimums. They'd make a good secondary focus tomorrow.
+
 ## 2026-11-27
 
 - Focus: **runs** (primary, 60/90 at start; 18 christmas trot rows published, about 78/90 now). Secondary: **light-shows** (37/40; no new qualifying shows found). NYE share: 4 venue NYE parties, 4 New Year runs, 3 Noon Year's Eve library events. Yesterday's focus was home-displays and lunar.
