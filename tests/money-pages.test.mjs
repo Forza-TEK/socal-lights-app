@@ -29,7 +29,7 @@ test("PAY-01: payment messages sit above the picker, are announced and scrolled 
 
 test("PAY-13 and PAY-06: each FAQ item belongs to tabs; the app hides paid items and says where paid options are", () => {
   const items = [...pricing.matchAll(/<details([^>]*)><summary>/g)].map((m) => m[1]);
-  assert.ok(items.length >= 9 && items.every((a) => /data-for="/.test(a)), "every FAQ item is tagged with its tabs");
+  assert.ok(items.length >= 8 && items.every((a) => /data-for="/.test(a)), "every FAQ item is tagged with its tabs");
   assert.ok(/data-for="contests"/.test(pricing) && /data-for="events"/.test(pricing));
   assert.ok(pricing.includes("details[data-appoff]") && pricing.includes("data-paidfaq") && pricing.includes("Paid options are available at socallights.app"));
   assert.ok(pricing.includes('id="homecolon"') && pricing.includes('$("#homecolon").textContent = "."'), "no dangling colon in the app");

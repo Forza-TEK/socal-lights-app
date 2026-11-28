@@ -45,6 +45,8 @@ body.sh-page .top,body.sh-page .htabs{display:none}body.sh-page main.help{max-wi
 .alist .at{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}
 .alist .am{font-size:13px;color:var(--ink)}.alist .av{font-size:13px;color:var(--muted);margin-top:auto;padding-top:2px}
 .hsec h2 .ct{font-size:14px;font-weight:600;color:var(--muted);margin-left:4px}
+.hmore{margin:12px 0 0;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 15px var(--f);cursor:pointer}.hmore:hover{border-color:var(--season)}.hmore:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:700px){.alist{gap:10px}.alist a{padding:13px 15px;gap:3px}.alist .am{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .crumb{font-size:14px;color:var(--muted);margin:6px 0 0}.crumb a{color:inherit}
 .art .sum{font-size:19px;margin:10px 0 18px;max-width:62ch}
 .art .body{max-width:66ch}.art .body p,.art .body ul,.art .body ol{margin:0 0 14px}.art .body ol,.art .body ul{padding-left:24px}.art .body li{margin:6px 0}
@@ -112,3 +114,5 @@ t.addEventListener("keydown",function(e){var n=e.key==="ArrowRight"?i+1:e.key===
 window.helpPick=pick;var h=(location.hash||"").slice(1);pick(h,false);addEventListener("hashchange",function(){pick((location.hash||"").slice(1),false)})})()</script>`;
 export const catCards = (counts) => `<div class="cats">${CATEGORIES.map((c) => `<a class="cat" href="/help#${c.key}"><b>${esc(c.title)}</b><span>${esc(c.blurb)}</span><small>${counts[c.key] || 0} ${(counts[c.key] || 0) === 1 ? "article" : "articles"}</small></a>`).join("")}</div>`;
 export { esc, CAT, KINDS, brief };
+// Long topics show their first eight answers and a "Show all N" button (the list is still all in the page for search engines and without scripts)
+export const foldScript = `<script>(function(){var N=8;[].slice.call(document.querySelectorAll(".hsec[data-cat] .alist")).forEach(function(ul){var li=[].slice.call(ul.children);if(li.length<=N+2)return;li.slice(N).forEach(function(x){x.hidden=true});var b=document.createElement("button");b.type="button";b.className="hmore";b.textContent="Show all "+li.length;b.setAttribute("aria-expanded","false");b.onclick=function(){li.forEach(function(x){x.hidden=false});b.remove()};ul.parentNode.insertBefore(b,ul.nextSibling)})})();</script>`;

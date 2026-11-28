@@ -51,3 +51,10 @@ test("Day mode gets the same idea: a season-coloured cluster halo and a static s
   assert.match(readFileSync("public/styles.css", "utf8"), /:root\[data-season="halloween"\]\{--b1:/); // the bulbs follow the season
   assert.match(readFileSync("public/app.js", "utf8"), /const NIGHT_GLOW = /);
 });
+
+test("Pricing, Tutorials and Help: phone-friendly simplifications stay in place", () => {
+  const pr = readFileSync("public/pricing.html", "utf8"), tu = readFileSync("public/tutorials.html", "utf8"), hu = readFileSync("functions/_lib/helpui.js", "utf8"), hi = readFileSync("functions/help/index.js", "utf8");
+  assert.match(pr, /@media \(max-width:560px\)\{\.ptabrow\{display:grid;grid-template-columns:1fr 1fr/); assert.doesNotMatch(pr, /<summary>Questions\?<\/summary>/);
+  assert.match(tu, /\.tcard \.play\{position:absolute;left:12px;bottom:12px/); assert.doesNotMatch(tu, /\$\{v\.length \? ` · \$\{esc\(v\.length\)\}` : ""\}<\/p>/);
+  assert.match(hu, /export const foldScript/); assert.match(hi, /\$\{foldScript\}/);
+});

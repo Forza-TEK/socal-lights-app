@@ -20,6 +20,7 @@
 .sh-side .sh-own{display:none!important}
 .ptabrow{position:relative;display:flex;width:max-content;max-width:100%;gap:2px;padding:3px;margin:0 0 20px;border-radius:10px;background:var(--surface-2);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .ptabrow::-webkit-scrollbar{display:none}
+@media (max-width:560px){.ptabrow{display:grid;grid-template-columns:1fr 1fr;width:100%;overflow:visible}.ptabrow .ind{display:none}.ptabrow button{justify-content:center;padding:0 8px}.ptabrow button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.14)}}
 .ptabrow button{all:unset;box-sizing:border-box;position:relative;z-index:1;flex:none;cursor:pointer;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;font:600 14px var(--font);color:var(--muted);white-space:nowrap}
 .ptabrow button svg{flex:none}
 .ptabrow button[aria-selected="true"]{color:var(--ink)}
@@ -35,7 +36,7 @@
 <div class="hdr" role="banner"><a class="brand" href="/" aria-label="SoCal Lights home"><img class="mark" src="/img/badge-160.webp" width="40" height="40" alt=""><span class="wm">SoCal <b>Lights</b></span></a><div class="hright"><a class="maplink" href="/" aria-label="Open the map"><span class="long">Open the map</span><span class="short">Map</span></a><span id="tb"></span><span id="acct"></span></div></div>
 <main class="wide" id="content">
 <h1>Pricing</h1>
-<p class="lede">Finding lights and events is free, and so is posting them. Paid options only make your listing easier to see. Every paid placement is labeled, and money never changes a contest result.</p>
+<p class="lede">Finding lights and posting them is free. Paid options only make a listing easier to see; each one is labeled, and none can change a contest result.</p>
 
 <div class="wgrid" id="p-homeowners" data-panel="homeowners" data-label="Homeowners" style="margin-top:26px">
 <section class="wcard" id="homeowners"><h2>Homeowners</h2><div class="big">Free</div>
@@ -47,10 +48,10 @@
 </div>
 
 <section class="wsec" id="contests" data-panel="contests" data-label="Contest organizers"><h2>Contest organizers</h2>
-<p class="sub"><b>Contest organizers choose a pass for their contests.</b> Cities, homeowners associations (HOAs), chambers of commerce and neighborhood groups: resident entries, voting, judges, and People's Choice and Judges' Choice awards. Residents enter and vote for free. A pass only counts contests.</p>
+<p class="sub"><b>Choose a pass for your contests.</b> Cities, HOAs, chambers of commerce and neighborhood groups get resident entries, voting, judges, and People's Choice and Judges' Choice awards. Residents enter and vote for free; a pass only counts contests.</p>
 <p class="cmpnote appnote" hidden>Contest passes are bought on socallights.app in a browser, not inside the app.</p>
 <div class="pcards three" id="ctiers"></div><div id="cmore"></div>
-<p class="cmpnote" id="cnote">Passes are chosen when you create a contest, or any time on the <a href="/contest-pass">contest pass page</a>. A pass is one payment on Stripe's secure page and never renews by itself. Your 12-month window starts the day you buy your pass (or the day your first contest goes live, if that comes first), and upgrading inside it costs only the difference. Passes are for the organization: the website matching your email's domain, or your own account.</p></section>
+<p class="cmpnote" id="cnote">Choose a pass when you create a contest, or any time on the <a href="/contest-pass">contest pass page</a>. It is one payment on Stripe's secure page and never renews by itself. Your 12-month window starts when you buy (or when your first contest goes live, if that comes first), and upgrading costs only the difference. A pass belongs to the organization: the website matching your email's domain, or your own account.</p></section>
 
 <section class="wsec" id="events" data-panel="events" data-label="Event organizers"><h2>Event organizers</h2>
 <p class="sub"><b>Listing your event is free</b> (tree lighting, parade, market, haunted house, light show). Featured placement is optional: pick one, pay once, no subscription.</p>
@@ -98,7 +99,7 @@
 <details data-for="homeowners events banner" data-paidfaq><summary>Is a Featured event labeled?</summary><p>Yes. Featured events and homes carry a visible Featured badge, and the banner pill is labeled "Featured", so nobody is misled. They still have to be real, public and accurate.</p></details>
 <details data-for="contests" data-paidfaq><summary>How do contest passes work?</summary><p>An organization chooses a pass before a contest goes live: a single contest, up to 5 contests or up to 20 contests in a 12-month window. The window starts the day you buy the pass, or the day the organization's first contest goes live if that comes first. You can upgrade later by paying only the difference. A contest counts when it goes live. Drafts, contests held for review and contests that were never live do not count. When the window ends, your next contest needs a new pass. A pass counts contests only: entering and voting stay free, and payment never affects any result. We sometimes give a founding partner contests for a period; that organization sees "Founding partner: free through" a date and no price.</p></details>
 <details data-for="homeowners events contests banner"><summary>Will finding lights ever cost money?</summary><p>Finding events and lights, search, routes, favorites and voting in contests are meant to stay free for everyone. That is what the site is for.</p></details>
-<details data-for="homeowners events contests banner"><summary>Questions?</summary><p>Email <a href="mailto:info@socallights.app">info@socallights.app</a>.</p></details>
+<p class="cmpnote qline">Questions? Email <a href="mailto:info@socallights.app">info@socallights.app</a>.</p>
 </div></section>
 </main>
 <script type="module">
