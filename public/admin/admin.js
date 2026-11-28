@@ -204,28 +204,6 @@ async function renderHouses() {
   main.querySelectorAll("[data-hopen]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); HOPEN = a.dataset.hopen; renderHouses(); }));
   go(); if (bulk) wireBulk(main);
 }
-function postCard(p) {
-  const web = p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web)}</a>` : "";
-  const note = (c, t) => `<p class="meta" style="margin:0;color:var(--ink)">${t}</p>`;
-  const pending = tab === "pending", dec = pending && PVIEW === "declined", ce = !!p.contest;
-  if (ce) return rec({
-    attrs: `data-id="${esc(p.id)}"`, title: esc(p.title), tags: [[p.status === "declined" ? "Contest entry: withdrawn or declined" : p.status === "pending" ? "Contest entry: waiting" : "Contest entry"], p.byOrganizer ? [p.linked ? "Linked by homeowner" : "Added by organizer", p.linked ? "ok" : "warn"] : ["Resident entry"]], meta: esc(p.contest),
-    facts: fact("Name shown as Posted by", esc(p.biz)) + fact("Title", esc(p.title)) + fact("Contact", `<span style="user-select:all">${esc(p.contact_email || "—")}</span>`) + fact("Street address", esc(p.address || "—")) + fact("About", `<span style="white-space:pre-line">${esc(p.desc)}</span>`),
-    edit: btn("ghost", "Edit", `data-editpost="${esc(p.id)}"`),
-    danger: btn("danger", "Remove entry", 'data-act="delete"'),
-  });
-  return rec({
-    attrs: `data-id="${esc(p.id)}"`, title: (pending && !dec ? `<input type="checkbox" class="rsel" data-sel="${esc(p.id)}" aria-label="Select ${esc(p.title)}">` : "") + esc(p.title), tags: [[p.kind === "installer" ? "Installer" : "Homeowner"], [dec ? "Declined" : pending ? "Waiting" : "Published", dec ? "bad" : pending ? "warn" : "ok"]], meta: esc(localTime(p.created)),
-    lead: p.photos.length ? `<div class="pics">${p.photos.map((k) => `<a href="${photo(k)}" target="_blank" rel="noopener"><img src="${photo(k)}" alt="" loading="lazy"></a>`).join("")}</div>` : `<div class="meta">No photos</div>`,
-    facts: fact("Name / business", esc(p.biz)) + fact("City", esc(p.city) + " · " + esc(p.county || "")) + fact("Contact", `<span style="user-select:all">${esc(p.contact_email || "—")}</span>`) + fact("Website", web || "—")
-      + (p.inst && p.kind !== "installer" ? fact("Installed by", esc(p.inst.name) + (p.inst.ok ? " (confirmed)" : " (claimed by the homeowner, not confirmed)")) : "") + fact("Public phone", esc(p.phone || "—")) + fact("Street address", esc(p.address || "—") + ' <span class="meta">(shown on the map)</span>') + fact("Where", esc(p.where || "—")) + fact("About", `<span style="white-space:pre-line">${esc(p.desc)}</span>`),
-    body: (p.reviewNote ? note(0, `<b>Held for a look.</b> ${esc(p.reviewNote)}`) : "") + (p.hiddenBySweep ? note(0, "<b>Not on the map.</b> You chose the sweep record for this address (Replaced records).") : "") + (p.claimed ? note(0, `<b>Says this is their home.</b> They tapped “Is this your home?” on “${esc(p.claimed.name)}”. ${p.claimed.matched ? (p.status === "pending" ? "The address matches, so approving replaces that listing." : "The address matches, so it replaces that listing on the map.") : "The addresses do not match, so it does not replace that listing. Check the street in Edit."}`) : "") + (p.replaces ? note(0, `<b>Replaces a sweep record.</b> When you approve this, the automatic listing at the same address is hidden: ${p.replaces.map((r) => esc(r.name)).join("; ")}.`) : "") + (p.nearby ? `<p class="meta" style="margin:0">Same street, different number (both stay listed): ${p.nearby.map((r) => esc(r.name + " (" + (r.address || "").split(",")[0] + ")")).join("; ")}.</p>` : ""),
-    edit: btn("ghost", "Edit", `data-editpost="${esc(p.id)}"`) + btn("ghost", `Photos (${p.photos.length})`, `data-editpost="${esc(p.id)}" data-focus="photos"`),
-    main: dec ? btn("main", "Restore to waiting", 'data-act="restore"') : pending ? btn("main", "Approve and publish", 'data-act="approve"') : btn("ghost", "Unpublish", 'data-act="unpublish"'),
-    danger: dec ? btn("danger", "Delete", 'data-act="delete"') : pending ? btn("danger", "Decline", 'data-act="decline"') : btn("danger", "Remove from site", 'data-act="delete"'),
-  });
-}
-// Pick several waiting houses and approve them in one go
 function wireBulk(main) {
   const boxes = () => [...main.querySelectorAll("tbody tr:not([hidden]) .rsel")], picked = () => boxes().filter((b) => b.checked);
   const paint = () => { const n = picked().length; $("#selN").textContent = n ? `${n} selected` : ""; $("#bulkGo").hidden = !n; $("#bulkClear").hidden = !n; $("#bulkGo").textContent = `Approve ${n} house${n === 1 ? "" : "s"}`; $("#selAll").checked = n > 0 && n === boxes().length; };

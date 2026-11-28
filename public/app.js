@@ -5,7 +5,7 @@ import { SEASONS, SEASON_KEYS, TYPE_SHORT, defaultSeason, seasonsFrom, seasonSta
 import { STOCK } from "/stock.js?v=20261114a";
 import { parseVideo } from "/video.js?v=20261115a";
 import { isCityEvent, looksLikeLogoUrl, judgePicture } from "/photoguess.js?v=20261111x560"; // logo, banner and blurry pictures give way to the stock photo (city events may keep their logo)
-import { SITE } from "/site-config.js?v=20261118c";
+import { SITE } from "/site-config.js?v=20261128a";
 import "/norm-ui.js?v=20261102b";
 import { me as authMe } from "/auth.js?v=20261116a";
 import "/chrome.js?v=20261126a"; // the account circle opens the same menu as on every other page
@@ -678,14 +678,6 @@ async function startBanner() { bannerOn = await initBanner({ place: (el) => { pl
 function inView(lng, lat) { if (!state.inView || !mapReady) return true; const a = mapArea(), q = map.project([lng, lat]); return q.x >= a.x0 && q.x <= a.x1 && q.y >= a.y0 && q.y <= a.y1; }
 let listTimer = null; function scheduleList() { clearTimeout(listTimer); listTimer = setTimeout(() => { if (bannerOn) bannerTick(); if (!state.detail && state.tab !== "plan" && state.tab !== "shop") renderPanel({ quiet: true }); }, 80); }
 function counts() { $("#n-events").textContent = E.filter(evMatch).length + SHOW.filter(instMatch).length; $("#n-plan").textContent = favs.size; $("#bn-plan").textContent = favs.size; $("#bn-plan").hidden = !favs.size; const tb = $("#tb-plan"); if (tb) { tb.textContent = favs.size; tb.hidden = !favs.size; } }
-function datetile(ev) {
-  // Running now: "THRU 31 OCT". One night: "OCT 31 1 night". Upcoming: "NOV 27 opens".
-  const live = ev.s <= TODAY && ev.e >= TODAY && ev.s !== ev.e;
-  const [, m, d] = (live ? ev.e : ev.s).split("-").map(Number);
-  const top = live ? "thru" : M[m - 1];
-  const bottom = live ? M[m - 1] : ev.s === ev.e ? (ev.s === TODAY ? "today" : "1 night") : "opens";
-  return `<div class="datetile${ev.free ? " free" : ""}${live ? " live" : ""}"><span>${top}</span><b>${d}</b><span>${bottom}</span></div>`;
-}
 const effStart = (e) => (e.s > TODAY ? e.s : TODAY);
 // Photos: the event's own preview image (from its official page) when we have one, otherwise an openly licensed
 // stock photo of that kind of event, served from /img/stock. Credits show on the detail page.
@@ -995,6 +987,7 @@ function renderPanel(opts) {
       : `<div class="empty">No places in this part of the map.<button class="linkbtn" type="button" id="showall">Show all of Southern California</button></div>`;
     watchTopCards(body);
   } else if (state.tab === "shop") {
+    if (!SHOP) { head.innerHTML = ""; body.innerHTML = `<p class="muted" style="padding:16px 4px">Loading the shop…</p>`; loadShop().then(() => { if (state.tab === "shop") renderPanel(); }).catch(() => { body.innerHTML = `<p class="muted" style="padding:16px 4px">The shop could not load. Please try again.</p>`; }); return; }
     const cats = shopCats(), c = cats[Math.min(state.shopCat, cats.length - 1)];
     head.innerHTML = `<div class="hrow"><button class="chip" type="button" data-pop="shopseason" aria-haspopup="true" aria-label="Choose a season to shop for"><span class="sico" aria-hidden="true">${phaseFor(shopSeason(), TODAY).icon}</span><span>Shop for ${esc(SEASONS[shopSeason()].short || SEASONS[shopSeason()].label)}</span><svg class="caret" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg></button></div><div class="quick" role="group" aria-label="Shop categories">${cats.map(([l], i) => `<button type="button" data-shop="${i}" aria-pressed="${cats.indexOf(c) === i}">${esc(l)}</button>`).join("")}</div>`;
     body.innerHTML = `<div class="shopgrid">${safeUrl(SITE.donateUrl) ? `<a class="shopcard shopsupport" href="${esc(safeUrl(SITE.donateUrl))}" target="_blank" rel="noopener"><span class="shopem" aria-hidden="true">♥</span><span class="shoptx">Donate</span><span class="shopgo">${esc(SITE.donateLabel)} ↗</span></a>` : ""}${c[1].map(([em, l, q]) => `<a class="shopcard" href="${amzUrl(q)}" target="_blank" rel="sponsored noopener"><span class="shopem" aria-hidden="true">${em}</span><span class="shoptx">${esc(l)}</span><span class="shopgo">Amazon ↗</span></a>`).join("")}</div><p class="meta" style="padding:4px 14px 14px">As an Amazon Associate we earn from qualifying purchases, at no extra cost to you.</p>`;
@@ -1259,11 +1252,15 @@ function affUrl(u) { const r = affRule(u); if (!r) return u; if (r.template) ret
 // High-end first: the search words get a "premium" nudge and Amazon sorts the results by price, high to low.
 const amzUrl = (q) => `https://www.amazon.com/s?k=${encodeURIComponent(SITE.shopHighEnd ? q + " " + SITE.shopHighEnd : q)}${SITE.shopSort ? "&s=" + encodeURIComponent(SITE.shopSort) : ""}&tag=${encodeURIComponent(SITE.amazonTag)}`;
 const SHOP_ICON = { halloween: "🎃", christmas: "🎄", newyear: "🎆", valentines: "💘", spring: "🌷", summer: "☀️" };
-const shopSeason = () => (SITE.shop[state.shopSeason] ? state.shopSeason : state.season); // follows the season button at the top until you pick another here
-const shopCats = () => (SITE.amazonTag && !IN_APP ? SITE.shop[shopSeason()] || [] : []); // no Amazon shop inside the Android/iOS wrapper
+const shopSeason = () => (SITE.shopSeasons.includes(state.shopSeason) ? state.shopSeason : state.season); // follows the season button at the top until you pick another here
+// The shop list is a separate file, fetched the first time the Shop tab is drawn (then the panel is drawn again)
+let SHOP = null, shopLoading = null;
+const loadShop = () => shopLoading || (shopLoading = import("/shop-data.js?v=20261128a").then((m) => { SHOP = m.SHOP; }, (e) => { shopLoading = null; throw e; })); // a failed fetch can be tried again
+const shopOn = () => !!SITE.amazonTag && !IN_APP && SITE.shopSeasons.includes(shopSeason());
+const shopCats = () => (shopOn() && SHOP ? SHOP[shopSeason()] || [] : []); // no Amazon shop inside the Android/iOS wrapper
 // The Shop tab only exists when there is an Amazon tag and shop list for the season, and never inside the iPhone and Android apps (store rules: no Amazon shop or tips there).
 function syncShopTab() {
-  const on = shopCats().length > 0;
+  const on = shopOn();
   $("#t-shop").hidden = !on; document.querySelector('#bnav [data-tab="shop"]').hidden = !on;
   if (!on && state.tab === "shop") setTab("events");
 }
@@ -1274,7 +1271,7 @@ function openSupport() {
     <p class="blurb">What pays for it: optional paid options, such as Featured events, installer banners and contest passes for organizers, and tips from people it helped. Paid placements are always labeled and never change a contest result.</p>
     <a class="btn ghost" href="/pricing">See pricing</a>
     ${donate ? `<a class="btn go" href="${esc(donate)}" target="_blank" rel="noopener">♥ ${esc(SITE.donateLabel)}</a>` : ""}
-    ${shopCats().length ? `<button class="btn ghost" type="button" id="sShop">🛍️ Browse the shop</button>` : ""}
+    ${shopOn() ? `<button class="btn ghost" type="button" id="sShop">🛍️ Browse the shop</button>` : ""}
     ${!IN_APP && (SITE.amazonTag || Object.keys(SITE.ticketAffiliates).length) ? `<p class="meta">Some links are affiliate links: we may earn a small commission at no extra cost to you.</p>` : ""}
   </div>`;
   m.hidden = false; $("#sClose").onclick = closeForm; $("#sClose").focus();
@@ -1282,25 +1279,14 @@ function openSupport() {
 }
 function closeForm() { $("#modal").hidden = true; $("#modal").innerHTML = ""; }
 document.addEventListener("keydown", (e) => { if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && $("#pvtrack") && !e.target.closest("input,select,textarea") && $("#modal").hidden) { const t = $("#pvtrack"); t.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * t.clientWidth, behavior: "smooth" }); return; }
-  if (e.key === "Escape") { if (!$("#modal").hidden) closeForm(); else if (fOpen) { closeFilters(); renderPanel(); } else if (!$("#moremenu").hidden) closeMore(); else if (!$("#pop").hidden) closePop(); else if ($("#seasonmenu")) closeSeasonMenu(); else if (!$("#preview").hidden) closePin(); } });
+  if (e.key === "Escape") { if (!$("#modal").hidden) closeForm(); else if (fOpen) { closeFilters(); renderPanel(); } else if (!$("#moremenu").hidden) closeMore(); else if ($("#seasonmenu")) closeSeasonMenu(); else if (!$("#preview").hidden) closePin(); } });
 /* ---------- popovers, filters panel, menu ---------- */
-let popFor = null;
-function closePop() { $("#pop").hidden = true; popFor = null; }
-document.addEventListener("click", (e) => { if (!e.target.isConnected) return; const p = $("#pop"); if (!p.hidden && !p.contains(e.target) && !e.target.closest("[data-pop]")) closePop(); });
 function fitCity(n, animate) {
   const c = CITY_OPTS[n]; if (!c || !mapReady) return;
   const dLat = state.radius / 69, dLng = state.radius / (69 * Math.cos(c[0] * Math.PI / 180));
   map.fitBounds([[c[1] - dLng, c[0] - dLat], [c[1] + dLng, c[0] + dLat]], { padding: padding(), duration: animate ? 600 : 0 });
 }
 function setCity(n) { state.city = n; applyFilters(); fitCity(n, true); }
-// The small drop-down under the Shop tab's "Shop for" button
-function openPop(chip) {
-  const k = chip.dataset.pop, p = $("#pop"); popFor = k; let h = "";
-  if (k === "shopseason") h = `<h4>Shop for</h4>${Object.keys(SITE.shop).filter((x) => SEASONS[x]).map((x) => `<label class="opt"><input type="radio" name="ss" value="${x}" ${x === shopSeason() ? "checked" : ""}> ${SHOP_ICON[x] || ""} ${esc(SEASONS[x].short || SEASONS[x].label)}</label>`).join("")}`;
-  p.innerHTML = h; p.hidden = false;
-  const r = chip.getBoundingClientRect(), pw = p.offsetWidth; p.style.top = r.bottom + 6 + "px"; p.style.left = Math.max(12, Math.min(r.left, innerWidth - pw - 12)) + "px";
-  p.querySelectorAll("input[name=ss]").forEach((r) => (r.onchange = () => { state.shopSeason = r.value; state.shopCat = 0; closePop(); renderPanel(); scroller().scrollTop = 0; }));
-}
 
 /* Filters: one panel for everything that narrows the list (a popover on desktop, a full-height sheet on phones) */
 let fOpen = false, fAnchor = null;
@@ -1401,7 +1387,7 @@ function refreshFilters() {
   const qi = f.querySelector("#fCityQ"); if (qi && q) { qi.value = q; drawCityList(q); }
 }
 function openFilters(anchor) {
-  closeMore(); closePop(); closeSeasonMenu();
+  closeMore(); closeSeasonMenu();
   fAnchor = anchor; fOpen = true;
   const f = fPanel(); f.hidden = false; f.innerHTML = filtersHtml(); $("#fback").hidden = !(isPhone() || isShort());
   document.body.classList.add("filters-open"); placeFilters();
@@ -1467,7 +1453,7 @@ async function openAlerts() {
 $("#acctbtn").addEventListener("click", () => { if (!SIGNED_IN) location.href = "/profile"; }); // signed out: /profile asks you to sign in (the sign-in sheet's styles are not loaded on the map)
 let SIGNED_IN = false; // signed in: Add, Contests, Tutorials and Help are in the account circle menu instead, so this menu is shorter
 function openMore() {
-  closeFilters(); closePop(); closeSeasonMenu();
+  closeFilters(); closeSeasonMenu();
   const m = $("#moremenu"), b = $("#morebtn"); m.innerHTML = moreHtml(); m.hidden = false; b.setAttribute("aria-expanded", "true");
   const r = b.getBoundingClientRect(), w = m.offsetWidth; m.style.top = r.bottom + 10 + "px"; m.style.left = Math.max(10, Math.min(r.right - w, innerWidth - w - 10)) + "px";
 }
@@ -1522,9 +1508,9 @@ const seasonHasPlaces = (k) => E.some((e) => (e.sn || "christmas") === k && e.e 
 function toggleSeasonPick(btn, mode) {
   const shop = mode === "shop", cur = shop ? shopSeason() : state.all ? "all" : state.season; // the Shop tab uses this same menu to choose what to shop for
   if ($("#seasonmenu")) { closeSeasonMenu(); return; }
-  closeFilters(); closeMore(); closePop();
+  closeFilters(); closeMore();
   const m = document.createElement("div"); m.id = "seasonmenu"; m.setAttribute("role", "menu");
-  m.innerHTML = (!shop && (state.city || state.all) ? `<button type="button" role="menuitemradio" aria-checked="${cur === "all"}" data-sp="all" class="${cur === "all" ? "on" : ""}"><span class="sico" aria-hidden="true">🗓️</span> All seasons${state.city ? " in " + esc(state.city) : ""}</button>` : "") + seasonsFrom(NOW_SEASON).filter((k) => !shop || SITE.shop[k]).map((k) => `<button type="button" role="menuitemradio" aria-checked="${k === cur}" data-sp="${k}" class="${k === cur ? "on" : ""}"><span class="sico" aria-hidden="true">${phaseFor(k, TODAY).icon}</span> ${esc(SEASONS[k].label)}${k === NOW_SEASON ? ` <span class="nowtag">On now</span>` : !shop && !seasonHasPlaces(k) ? ` <span class="nowtag soon">Nothing listed yet</span>` : ""}</button>`).join("");
+  m.innerHTML = (!shop && (state.city || state.all) ? `<button type="button" role="menuitemradio" aria-checked="${cur === "all"}" data-sp="all" class="${cur === "all" ? "on" : ""}"><span class="sico" aria-hidden="true">🗓️</span> All seasons${state.city ? " in " + esc(state.city) : ""}</button>` : "") + seasonsFrom(NOW_SEASON).filter((k) => !shop || SITE.shopSeasons.includes(k)).map((k) => `<button type="button" role="menuitemradio" aria-checked="${k === cur}" data-sp="${k}" class="${k === cur ? "on" : ""}"><span class="sico" aria-hidden="true">${phaseFor(k, TODAY).icon}</span> ${esc(SEASONS[k].label)}${k === NOW_SEASON ? ` <span class="nowtag">On now</span>` : !shop && !seasonHasPlaces(k) ? ` <span class="nowtag soon">Nothing listed yet</span>` : ""}</button>`).join("");
   document.body.appendChild(m);
   const r = btn.getBoundingClientRect(), w = m.offsetWidth; m.style.top = r.bottom + 8 + "px"; m.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + "px";
   btn.setAttribute("aria-expanded", "true");
