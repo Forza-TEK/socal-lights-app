@@ -22,6 +22,9 @@ const theme = () => (document.documentElement.dataset.theme === "dark" ? "dark" 
 // Pin and cluster colors: free events are green; ticketed events, clusters and the route take the season's accent
 const SEASON_HEX = { light: { newyear: "#6d3fc0", valentines: "#b0123f", spring: "#c0306f", summer: "#1e63c4", halloween: "#e8590c", christmas: "#d1343f" },
   dark: { newyear: "#a98bf0", valentines: "#ff5c82", spring: "#f07cb2", summer: "#6fa8f2", halloween: "#ff8a3d", christmas: "#ff6b6b" } };
+// Night-map halo colour behind the clusters, one per season (by day the halo uses the season's accent)
+const NIGHT_GLOW = { christmas: "#ffa24a", halloween: "#ff8a3d", newyear: "#e8c36a", valentines: "#ff6f95", spring: "#ff9ccd", summer: "#6fb8ff" };
+const glowHex = () => NIGHT_GLOW[state.season] || "#ffa24a";
 function mapColors() {
   const t = theme(), dark = t === "dark";
   return { season: SEASON_HEX[t][state.season] || "#e8590c", free: dark ? "#3ddc97" : "#0f9d6b", fav: dark ? "#f5c461" : "#c98a06", inst: dark ? "#7fb6ee" : "#2f6fd0",
@@ -358,8 +361,8 @@ function initLayers() {
   map.addSource("route", { type: "geojson", data: fc([]) });
   map.addSource("stops", { type: "geojson", data: fc([]) });
   if (theme() === "dark") { // night glow: a warm, blurred halo behind each cluster and a faint one behind single places (under the real circles)
-    map.addLayer({ id: "clusters-glow", type: "circle", source: "pts", filter: ["has", "point_count"], paint: { "circle-color": "#ffa24a", "circle-opacity": 0.65, "circle-blur": 0.9, "circle-radius": ["step", ["get", "point_count"], 38, 8, 48, 20, 60] } });
-    map.addLayer({ id: "pt-glow", type: "circle", source: "pts", filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "feat"], 1]], paint: { "circle-color": "#ffb866", "circle-opacity": 0.45, "circle-blur": 1, "circle-radius": 20 } });  } else { // by day: a soft halo in the season's colour lifts the clusters off the pale map
+    map.addLayer({ id: "clusters-glow", type: "circle", source: "pts", filter: ["has", "point_count"], paint: { "circle-color": glowHex(), "circle-opacity": 0.65, "circle-blur": 0.9, "circle-radius": ["step", ["get", "point_count"], 38, 8, 48, 20, 60] } });
+    map.addLayer({ id: "pt-glow", type: "circle", source: "pts", filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "feat"], 1]], paint: { "circle-color": glowHex(), "circle-opacity": 0.4, "circle-blur": 1, "circle-radius": 20 } });  } else { // by day: a soft halo in the season's colour lifts the clusters off the pale map
     map.addLayer({ id: "clusters-glow", type: "circle", source: "pts", filter: ["has", "point_count"], paint: { "circle-color": C.season, "circle-opacity": 0.34, "circle-blur": 0.9, "circle-radius": ["step", ["get", "point_count"], 34, 8, 42, 20, 52] } });
   }
   map.addLayer({ id: "clusters", type: "circle", source: "pts", filter: ["has", "point_count"],
@@ -1539,6 +1542,8 @@ function repaintMap() {
   if (!mapReady || !map.getLayer("clusters")) return;
   const C = mapColors();
   map.setPaintProperty("clusters", "circle-color", C.season);
+  if (map.getLayer("clusters-glow")) map.setPaintProperty("clusters-glow", "circle-color", theme() === "dark" ? glowHex() : C.season);
+  if (map.getLayer("pt-glow")) map.setPaintProperty("pt-glow", "circle-color", glowHex());
   map.setPaintProperty("pt", "circle-color", catColor(C));
   map.setPaintProperty("hl", "circle-color", catColor(C));
 }

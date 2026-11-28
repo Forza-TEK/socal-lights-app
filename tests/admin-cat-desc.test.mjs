@@ -47,5 +47,7 @@ test("Night glow (Medium): halos behind clusters in the map layer, an edge vigne
 
 test("Day mode gets the same idea: a season-coloured cluster halo and a static string of bulbs on the list edge", () => {
   assert.match(readFileSync("public/app.js", "utf8"), /else \{ \/\/ by day: a soft halo in the season's colour/);
-  assert.match(readFileSync("public/styles.css", "utf8"), /html:not\(\[data-theme="dark"\]\) #panel::before/);
+  assert.match(readFileSync("public/styles.css", "utf8"), /@media \(max-width:700px\)\{#panel::before\{content:""/); // the day string is the base rule; night overrides it
+  assert.match(readFileSync("public/styles.css", "utf8"), /:root\[data-season="halloween"\]\{--b1:/); // the bulbs follow the season
+  assert.match(readFileSync("public/app.js", "utf8"), /const NIGHT_GLOW = /);
 });
