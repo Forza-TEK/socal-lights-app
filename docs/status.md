@@ -2141,3 +2141,6 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 - Not done from the critique: label the "+" (add display / event / contest), rename "Route these", "Near me" first-run on desktop widths, night-first first impression (day/night follows Pacific time already).
 - Versions: app.js 20261128b, banner.js 20261128a, styles.css 20261128a. First-screen byte budget raised to 485000 (test note).
 - Home page: at 1100 px wide and up the plus reads "+ Add" (still one button for a home, an event or a contest). "Route these" kept as is: it is the feature name used in the help pages and the chat answers. styles.css `?v=20261128b`.
+
+## Night glow (Medium)
+- Night mode only: warm blurred halos behind map clusters (and a faint one behind single pins) in the map layer, a soft vignette on the map edges, and a twinkling light string along the top edge of the phone list (off on detail pages; static when the visitor prefers reduced motion). Day mode untouched. Checked in Chromium: phone night/day, switching day↔night twice (layers come back), SE landscape night, desktop night. Not on a real phone. app.js/styles.css `?v=20261128c`.

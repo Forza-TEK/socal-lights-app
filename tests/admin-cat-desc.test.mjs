@@ -37,3 +37,10 @@ test("Home page: wide screens show a word beside the plus (Add); the button keep
   assert.match(readFileSync("public/index.html", "utf8"), /id="addbtn"[^>]*aria-label="Add an event, a contest or a home"[\s\S]*?<span class="addlbl">Add<\/span>/);
   assert.match(readFileSync("public/styles.css", "utf8"), /@media \(min-width:1100px\) and \(min-height:501px\)\{#addbtn\.iconbtn/);
 });
+
+test("Night glow (Medium): halos behind clusters in the map layer, an edge vignette and a light string, night only, still when motion is reduced", () => {
+  const app = readFileSync("public/app.js", "utf8"), css = readFileSync("public/styles.css", "utf8");
+  assert.match(app, /if \(theme\(\) === "dark"\) \{[^]*?id: "clusters-glow"/);
+  assert.match(css, /html\[data-theme="dark"\] #map::after/); assert.match(css, /html\[data-theme="dark"\] #panel::before/);
+  assert.match(css, /prefers-reduced-motion:reduce\)\{html\[data-theme="dark"\] #panel::before\{animation:none/);
+});
