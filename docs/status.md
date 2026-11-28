@@ -2174,3 +2174,10 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 ## Cleanup indexes (migration 0299)
 - `migrations/0299_cleanup_indexes.sql`: indexes on `sessions(expires_at)`, `login_codes(ip, created_at)` and `(created_at)`, `submit_log(created_at)`, `send_throttle(created_at)`, `lights_on(day)`, so the old-row deletes and the per-network code count stop scanning whole tables (checked with EXPLAIN QUERY PLAN locally: SEARCH using the index). Additive, `IF NOT EXISTS`; applied to the live database by the migration workflow when merged.
 - Done from the audit so far: edge cache (live, verified miss then hit), upload size guard, lights-on limits, sign-in 30, these indexes. Left: image-type check dedupe, tests for the add-form limits, impersonation compare + Turnstile fail-open, sitemap/photos/home HTML edge cache.
+
+## Audit fixes: hardening and tidy-up
+- Migration 0299 (six cleanup indexes) is applied on the live database (checked with a read-only query).
+- One image-type check: `submit.js`, admin posts, installer logo, entry photos, event photos and sponsors now use `sniffImage` from `_lib/imgsniff.js` (two copies had a weaker WebP test). Export names kept (`sniff` in entryphotos, `sniffImage` in sponsors).
+- Impersonation ("act as") and chat-session signatures are compared with `sameKey` (constant time), not `!==`. Turnstile: a network error or timeout (5 s) now fails the check ("try again") instead of a 500. NOT changed: `TURNSTILE_REQUIRED` in production (production has `TURNSTILE_SECRET` set; turning it on would also make local dev forms fail closed). `CHAT_SESSION_SECRET` still falls back; set it in Pages secrets if wanted.
+- New tests: `tests/submit-limits.test.mjs` (5 homes / 8 events a day, 5 an hour, 30 a network), `tests/turnstile-hardening.test.mjs`.
+- Left from the audit: edge-caching the sitemap, photos and home page HTML; the bigger first-screen idea (load the photo viewer and filters on tap).

@@ -9,6 +9,8 @@
 // SHOWN ON THE CONTEST PAGE only when: the organizer ticked "show on the contest page" AND the basis is paid or in_kind (or legacy) AND the organizer ticked that they have the sponsor's permission to list
 // their name and logo AND Admin has not hidden it. Public output carries only logo, company name and website, labeled "Sponsor". Contact details and receipts are never public.
 import { clean, webUrl, validHost } from "./util.js";
+import { sniffImage } from "./imgsniff.js";
+export { sniffImage }; // other files import it from here
 
 export const TIERS = ["presenting", "gold", "silver", "prize"];
 export const TIER_LABEL = { presenting: "Presenting sponsor", gold: "Gold", silver: "Silver", prize: "Prize sponsor" };
@@ -22,13 +24,6 @@ export const RESPONSIBILITY = "You are responsible for collecting, receipting an
 export const PUBLIC_WHERE = "status = 'approved' AND show_public = 1 AND hidden_by_admin = 0 AND permission = 1 AND (basis = 'legacy' OR basis = 'paid' OR (basis = 'in_kind' AND in_kind_note != ''))";
 export const isPublic = (r) => (r.status || "approved") === "approved" && !!r.show_public && !r.hidden_by_admin && !!r.permission && (r.basis === "legacy" || r.basis === "paid" || (r.basis === "in_kind" && !!r.in_kind_note));
 
-export function sniffImage(bytes) {
-  const b = new Uint8Array(bytes.slice(0, 12));
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { ext: "jpg", type: "image/jpeg" };
-  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { ext: "png", type: "image/png" };
-  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45) return { ext: "webp", type: "image/webp" };
-  return null;
-}
 // A receipt is a PDF, JPG or PNG (not WebP).
 export function sniffReceipt(bytes) {
   const b = new Uint8Array(bytes.slice(0, 12));

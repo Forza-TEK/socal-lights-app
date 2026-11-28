@@ -11,15 +11,9 @@ import { markHomeRefundDue } from "../../../_lib/orders.js";
 import { clearVideo } from "../../../_lib/postvideo.js";
 import { CITY } from "../../../../public/cities.js";
 import { SEASONS } from "../../../../public/seasons.js";
+import { sniffImage as sniff } from "../../../_lib/imgsniff.js";
 
 const MAX_PHOTOS = 8, MAX_BYTES = 6 * 1024 * 1024;
-function sniff(bytes) {
-  const b = new Uint8Array(bytes.slice(0, 12));
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { ext: "jpg", type: "image/jpeg" };
-  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { ext: "png", type: "image/png" };
-  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return { ext: "webp", type: "image/webp" };
-  return null;
-}
 async function getPost(env, id) {
   return env.DB.prepare("SELECT * FROM posts WHERE id = ?").bind(id).first();
 }

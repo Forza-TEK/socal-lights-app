@@ -1,17 +1,11 @@
 import { sizeProblem, MAX_TOTAL_BYTES } from "./imgsniff.js";
+import { sniffImage as sniff } from "./imgsniff.js";
 // Photos the owner of an event adds (Your events > Edit): at most 4, JPG, PNG or WebP (checked by their first bytes, not the file name), under 6 MB each (the browser shrinks them first).
 // Stored in R2 as e/<event id>/<name> (public, cached for a year), listed in events.owner_photos. <name> is a millisecond timestamp plus the extension and is never reused on the same
 // event, because photos are cached for a year. The picture found on the event's web page (events.image / events.images) is untouched: the owner's photos are shown first, and
 // when they are all removed that picture comes back. Same rules as a home's photos (homephotos.js).
 // Kept free of imports on purpose: util.js (which almost everything loads) reads these helpers, so importing contests code here could make a loop.
 const MAX_BYTES = 6 * 1024 * 1024;
-function sniff(bytes) { // the same check as entryphotos.js: the first bytes decide the type, never the file name
-  const b = new Uint8Array(bytes.slice(0, 12));
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { ext: "jpg", type: "image/jpeg" };
-  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { ext: "png", type: "image/png" };
-  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return { ext: "webp", type: "image/webp" };
-  return null;
-}
 
 export const MAX_EVENT_PHOTOS = 4;
 export const EVENT_KEY_RE = /^e\/[A-Za-z0-9_-]{4,64}\/\d{1,14}\.(jpg|png|webp)$/;

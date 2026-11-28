@@ -23,18 +23,11 @@ const AUTO_HOMES_PER_DAY = 60; // safety valve: past this many in a day, new hom
 import { needsReview } from "../_lib/moderation.js"; // the same "needs a person to look" rule the edit sheet uses
 import { getContest, windows, isStaff, judgeOf } from "../_lib/contests.js";
 import { homeKey } from "../_lib/homes.js";
+import { sniffImage as sniff } from "../_lib/imgsniff.js";
 
 const MAX_PHOTOS = 8;
 const MAX_BYTES = 6 * 1024 * 1024; // the browser resizes photos first, so real uploads are far smaller
 
-function sniff(bytes) {
-  const b = new Uint8Array(bytes.slice(0, 12));
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { ext: "jpg", type: "image/jpeg" };
-  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { ext: "png", type: "image/png" };
-  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50)
-    return { ext: "webp", type: "image/webp" };
-  return null;
-}
 
 export async function onRequestPost({ request, env, waitUntil }) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";

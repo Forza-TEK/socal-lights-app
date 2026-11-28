@@ -1,3 +1,4 @@
+import { sameKey } from "./util.js";
 // "Act as the owner": an Admin can do anything a signed-in person can do, on that person's behalf, through /api/admin/as/... (functions/api/admin/as/[[path]].js).
 // The Admin route (behind the Cloudflare Access login) signs a short-lived header naming the person; getUser() in auth.js accepts the header ONLY when its signature is valid,
 // so the public user routes (/api/me/..., /api/contests/..., /api/installers/...) run exactly as they do for that person: same checks, same limits, same emails and logs.
@@ -23,7 +24,7 @@ export async function readActAs(request, env, now = Date.now()) {
   const h = request.headers.get(HEADER);
   if (!h || !actAsSecret(env)) return null;
   const [payload, sig] = h.split(".");
-  if (!payload || !sig || (await mac(env, payload)) !== sig) return null;
+  if (!payload || !sig || !sameKey(await mac(env, payload), sig)) return null;
   let p; try { p = JSON.parse(unb64(payload)); } catch { return null; }
   if (!p || typeof p.x !== "number" || p.x < Math.floor(now / 1000)) return null;
   let u = null;
