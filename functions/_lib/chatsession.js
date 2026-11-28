@@ -1,5 +1,6 @@
 // The signed 30-minute chat cookie: proof that this browser passed the "I am human" check, with no identity in it. Shared by /api/chat and /api/chat/act.
 import { readCookie } from "./auth.js";
+import { sameKey } from "./util.js";
 
 export const COOKIE = "scl_chat", TTL = 1800;
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -12,6 +13,6 @@ export const mint = async (env) => { const exp = Math.floor(Date.now() / 1000) +
 export async function validSession(env, request) {
   const v = readCookie(request, COOKIE), [exp, sig] = v.split(".");
   if (!exp || !sig || !/^\d{9,12}$/.test(exp) || Number(exp) < Date.now() / 1000) return false;
-  return (await sign(env, exp)) === sig;
+  return sameKey(await sign(env, exp), sig);
 }
 export const cookieHeader = (request, value) => `${COOKIE}=${value}; Path=/api/chat; HttpOnly; SameSite=Lax; Max-Age=${TTL}${new URL(request.url).protocol === "https:" ? "; Secure" : ""}`;

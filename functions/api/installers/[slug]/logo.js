@@ -1,14 +1,8 @@
 // GET /api/installers/<slug>/logo — the company's logo. POST (owner, raw image body) replaces it; DELETE removes it.
 import { json, err } from "../../../_lib/util.js";
 import { getUser, sameOrigin } from "../../../_lib/auth.js";
+import { sniffImage as sniff } from "../../../_lib/imgsniff.js";
 
-function sniff(bytes) {
-  const b = new Uint8Array(bytes.slice(0, 12));
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { ext: "jpg", type: "image/jpeg" };
-  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { ext: "png", type: "image/png" };
-  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45) return { ext: "webp", type: "image/webp" };
-  return null;
-}
 export async function onRequestGet({ params, env }) {
   const inst = await env.DB.prepare("SELECT logo FROM installers WHERE slug = ? AND status = 'active'").bind(params.slug).first();
   const obj = inst && inst.logo && (await env.PHOTOS.get(inst.logo));

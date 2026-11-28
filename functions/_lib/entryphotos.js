@@ -6,6 +6,8 @@
 // posts.photos = the visible keys, posts.photos_hidden = names of hidden photos, posts.photos_org = names of the photos the organizer uploaded.
 import { todayPT } from "./contests.js";
 import { sizeProblem, MAX_TOTAL_BYTES } from "./imgsniff.js";
+import { sniffImage } from "./imgsniff.js";
+export const sniff = sniffImage; // other files import it from here
 
 export const MAX_PHOTOS = 8;   // visible and hidden together
 export const MAX_BYTES = 6 * 1024 * 1024;
@@ -13,13 +15,6 @@ export const TOKEN_RE = /^[A-Za-z0-9_-]{20,64}$/;
 export const NAME_RE = /^\d{1,14}\.(jpg|png|webp)$/;
 export const KEY_RE = /^p\/[a-z0-9]{8,32}\/\d{1,14}\.(jpg|png|webp)$/;
 
-export function sniff(bytes) {
-  const b = new Uint8Array(bytes.slice(0, 12));
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { ext: "jpg", type: "image/jpeg" };
-  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { ext: "png", type: "image/png" };
-  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return { ext: "webp", type: "image/webp" };
-  return null;
-}
 export const newPhotoToken = () => { const b = crypto.getRandomValues(new Uint8Array(24)); return btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 export const photoLink = (origin, token) => `${origin}/photos/${token}`;
 

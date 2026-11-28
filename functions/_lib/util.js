@@ -127,9 +127,11 @@ export async function verifyTurnstile(env, token, ip) {
   body.append("secret", env.TURNSTILE_SECRET);
   body.append("response", token);
   if (ip) body.append("remoteip", ip);
-  const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-  const d = await r.json().catch(() => ({}));
-  return !!d.success;
+  try { // if Cloudflare cannot be reached the check fails (the visitor is asked to try again) instead of the whole form returning a 500
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body, signal: AbortSignal.timeout(5000) });
+    const d = await r.json().catch(() => ({}));
+    return !!d.success;
+  } catch { return false; }
 }
 
 /* ---------- Cloudflare Access (admin) ----------
