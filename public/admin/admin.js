@@ -46,7 +46,8 @@ const TITLES = { dashboard: "Dashboard", pending: "Houses waiting", subs: "Submi
 const groupOf = (t) => { const b = document.querySelector(`#side [data-tab="${t}"]`); if (!b) return ""; let n = b.closest(".grp"); n = n && n.previousElementSibling; while (n && !n.classList.contains("gh")) n = n.previousElementSibling; return n ? (n.dataset.grp || n.textContent.trim()) : ""; };
 let detailOpen = false, NOBACK = false, DEEP = "";
 // Which variable holds the open record on each page that has full-record pages, and how a link to one is opened
-const RECORD_OPEN = { pending: () => HOPEN, contests: () => COPEN, subs: () => SUBOPEN, orders: () => OORDER, reports: () => RMOPEN };
+let INSTCUR = "", UCUR = ""; // the installer / user whose record page is open (the address names it)
+const RECORD_OPEN = { pending: () => HOPEN, contests: () => COPEN, subs: () => SUBOPEN, orders: () => OORDER, reports: () => RMOPEN, installers: () => INSTCUR, users: () => UCUR };
 const RECORD_SET = { pending: (v) => (HOPEN = v), contests: (v) => (COPEN = v), subs: (v) => (SUBOPEN = v), orders: (v) => (OORDER = v), reports: (v) => (RMOPEN = v), installers: (v) => (INSTOPEN = v), users: (v) => (UOPEN = v) };
 const setDetail = (name) => {
   const d = $("#pdetail"); if (d) d.innerHTML = name ? `<span class="csep" aria-hidden="true">/</span><b>${esc(name)}</b>` : "";
@@ -1094,6 +1095,7 @@ function buysSection(p) {
   return psec("Purchases", n, rows, "Nothing bought yet.", "buys") + (p.rows.length ? `<p class="meta" style="margin:6px 0 14px">Paid and kept: <b>${esc(money(p.paid_cents) || "$0.00")}</b> across ${p.rows.length} order${p.rows.length === 1 ? "" : "s"}. Refunds are made in Stripe; open <a href="#orders">Orders</a> for the full record.</p>` : "");
 }
 async function openUser(id, sec = "") {
+  UCUR = id;
   const m = pageHost("users", renderUsers), close = () => { m.hidden = true; m.innerHTML = ""; };
   m.hidden = false; m.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="empty">Loading…</div></div>`;
   let d; try { d = await api("/api/admin/users/" + id); } catch (e) { m.innerHTML = `<div class="card"><p>${esc(e.message)}</p><button class="btn ghost" type="button" id="mClose">Close</button></div>`; m.querySelector("#mClose").onclick = close; return; }
@@ -1207,6 +1209,7 @@ document.addEventListener("click", (e) => {
 
 // The installer's profile: who they are, everything linked to them, then the edit form
 async function openInstaller(id) {
+  INSTCUR = id;
   const m = pageHost("installers", renderInstallers), close = () => { m.hidden = true; m.innerHTML = ""; };
   m.hidden = false; m.innerHTML = `<div class="card wide"><div class="empty">Loading…</div></div>`;
   if (!INST.length) INST = await api("/api/admin/installers").catch(() => []);

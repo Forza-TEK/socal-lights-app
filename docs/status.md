@@ -2181,3 +2181,6 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 - Impersonation ("act as") and chat-session signatures are compared with `sameKey` (constant time), not `!==`. Turnstile: a network error or timeout (5 s) now fails the check ("try again") instead of a 500. NOT changed: `TURNSTILE_REQUIRED` in production (production has `TURNSTILE_SECRET` set; turning it on would also make local dev forms fail closed). `CHAT_SESSION_SECRET` still falls back; set it in Pages secrets if wanted.
 - New tests: `tests/submit-limits.test.mjs` (5 homes / 8 events a day, 5 an hour, 30 a network), `tests/turnstile-hardening.test.mjs`.
 - Left from the audit: edge-caching the sitemap, photos and home page HTML; the bigger first-screen idea (load the photo viewer and filters on tap).
+
+## Admin: Installers and Users records have their own addresses
+- `#installers/<id>` and `#users/<id>` now work like the other record pages (opening a record writes the address, Back restores the list, a pasted link opens the record). admin.js `?v=20261128q`. Checked in a browser with the local installer and user.

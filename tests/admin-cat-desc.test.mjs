@@ -77,3 +77,8 @@ test("shopSeasons in site-config.js and the keys of shop-data.js are the same li
   assert.deepEqual([...SITE.shopSeasons].sort(), Object.keys(SHOP).sort());
   for (const k of SITE.shopSeasons) assert.ok(Array.isArray(SHOP[k]) && SHOP[k].length > 3, k + " has more than three categories");
 });
+
+test("Admin: installer and user records write their own address (#installers/<id>, #users/<id>)", () => {
+  const js = readFileSync("public/admin/admin.js", "utf8");
+  assert.match(js, /installers: \(\) => INSTCUR, users: \(\) => UCUR/); assert.match(js, /async function openUser\(id, sec = ""\) \{\n  UCUR = id;/); assert.match(js, /async function openInstaller\(id\) \{\n  INSTCUR = id;/);
+});
