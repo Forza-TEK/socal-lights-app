@@ -16,3 +16,27 @@ status: open
 6. enjoyorangecounty.com now serves a "please wait… verifying" bot-check page to the box. Please add it to blocked-sites.md as browser-only (it's an OC lights/neighborhood guide).
 7. Watchlist note: home-display listing sites (tackylighttour, bigredbulb) are still not usable. tackylighttour's "Lights On Quarter Horse" entry shows Calvary Chapel's address (3715 Oceanic Way) instead of 5596 Quarter Horse Cir. Keep confirming those displays on their own social pages.
 8. Hours estimates: g13-chula-vista-christmas-circle now has 2026 dates (Dec 11–26, applied today), but its hours are still "Expected nightly ~5–10pm; check site". The 2026 source only says "about 5–10 p.m.", so I didn't change the hours.
+
+## 6. Browser pass results (2026-11-28)
+
+One browser batch was run on 10 queue items: 7 NYE leads and 3 confirms. Social media was not touched.
+
+### Published (3 new events)
+- `grok-the-gatsby-gala-nye-at-j-6a5ca3`: The Gatsby Gala NYE at Jamul Casino. Thu Dec 31, 8pm–12:30am, The Rooftop, 14145 Campo Road, Jamul. This is **Jamul's first event**.
+- `grok-new-year-s-eve-tease-at-bc1212`: New Year's Eve Tease, Fly Room, Jamul Casino. Dec 31, 7pm–1am, $30.
+- `grok-new-year-s-eve-dinner-at-acf7ee`: New Year's Eve Dinner at Harvest, The Ranch at Laguna Beach. Dec 31, 5–9:30pm (bar open until 12:30am), 31106 Coast Highway.
+
+### Not published (missing required fields on official page)
+- Sycuan NYE Celebration (sycuan.com/promotions/bng-new-years-eve-celebration-26/): Dec 31 is confirmed, but there is no time or address. The search-snippet time of 9:30pm–1:30am is not confirmed.
+- Wild Artichoke NYE (Yorba Linda): the date is on the page, but there are no hours, seatings, address or price.
+- Mayor's Table NYE Soiree (Lido House): there is no NYE experience on OpenTable, and lidohouse.com gave a certificate error.
+- Palenque Kitchen NYE (Costa Mesa): the Early Bird is $69 and the Gala is $110, at 1749 Newport Blvd, but no times are given.
+- NYE at VIEW, VEA Newport Beach: 5–10pm prix fixe is listed, but the page gives no year, address or price. The Marriott page did load.
+
+### Confirms not resolved
+- `duarte-snow-nite`: the city news page now says "This news has expired". Encanto Park and 5–8pm are still unconfirmed, so the address change request (item 4 above) still stands.
+- `whittier-uptown-grand-illumination`: whittieruptown.com returned ERR_CONNECTION_CLOSED and /events timed out. Dec 4 vs Dec 5 is still unresolved.
+- `g17-colton-tree-lighting`: a coltonca.gov site search found no 2026 tree-lighting page. Dec 1 is unverified.
+
+### Photos
+None collected.
