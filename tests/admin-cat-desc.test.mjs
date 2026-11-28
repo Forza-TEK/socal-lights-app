@@ -32,3 +32,8 @@ test("Home page: Near me chip, zoom to about 10 miles only when asked or already
   assert.match(css, /\.panel>\.sponsor:not\(:has\(\.sp-pill:not\(\.sp-empty\)\)\)\{display:none\}/);
   assert.match(css, /body:has\(#panel:not\(\[data-sheet="peek"\]\)\) #welcome\{display:none\}/);
 });
+
+test("Home page: wide screens show a word beside the plus (Add); the button keeps its accessible name", () => {
+  assert.match(readFileSync("public/index.html", "utf8"), /id="addbtn"[^>]*aria-label="Add an event, a contest or a home"[\s\S]*?<span class="addlbl">Add<\/span>/);
+  assert.match(readFileSync("public/styles.css", "utf8"), /@media \(min-width:1100px\) and \(min-height:501px\)\{#addbtn\.iconbtn/);
+});
