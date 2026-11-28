@@ -111,7 +111,7 @@ export function updateBanner(regions, evIds = new Set()) {
   lastKey = key; cur = next; paint(); tagText();
 }
 
-export const bannerHeight = () => (el && !el.hidden ? el.offsetHeight + parseFloat(getComputedStyle(el).marginBottom || 0) + parseFloat(getComputedStyle(el).marginTop || 0) : 0);
+export const bannerHeight = () => (el && !el.hidden && el.offsetHeight ? el.offsetHeight + parseFloat(getComputedStyle(el).marginBottom || 0) + parseFloat(getComputedStyle(el).marginTop || 0) : 0);
 
 // place(): moves the strip to the right spot (desktop: under the search row; phone: above the list).
 // The label at the start of the strip: "Sponsor" while any installer is in it (and when it is empty), "Featured" when it holds only events. Event pills also carry their own "Featured" label.

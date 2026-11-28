@@ -13,7 +13,7 @@ import { fmtPhone, telHref } from "/norm.js?v=20261102b";
 import { openRouteSheet, legs as routeLegs } from "/tour.js?v=20261125a";
 import { MAPS, getMaps, setMaps, routeUrl, navAttr, mapsNow } from "/maps.js?v=20261121a";
 import { contestImage } from "/contesticon.js?v=20261111a";
-import { initBanner, updateBanner, regionKey, bannerHeight, topSponsors, sponsorCard, watchTopCards } from "/banner.js?v=20261126a";
+import { initBanner, updateBanner, regionKey, bannerHeight, topSponsors, sponsorCard, watchTopCards } from "/banner.js?v=20261128a";
 
 /* ---------- constants & helpers ---------- */
 // Day mode is the default; night mode uses a dark base map. The choice is remembered per device (set in index.html).
@@ -312,7 +312,7 @@ function startMap() {
     if (Date.now() - listAt > 30000) { listAt = Date.now(); scheduleList(); } // distances and the nearest sort refresh every 30 s, not on every GPS tick
   });
   map.on("style.load", initLayers);
-  map.on("load", initLayers);
+  map.on("load", initLayers); map.once("load", () => { if (pendingNear) zoomNear(); }); // location can arrive before the map exists
   // Tile server unreachable: say so (the pins and the list still work) instead of leaving a blank white map; the note goes away when tiles arrive
   map.on("error", (e) => { if (e && e.sourceId && navigator.onLine !== false) mapNote("maptiles", "Map tiles are unavailable right now. The list still works."); });
   map.on("sourcedata", (e) => { if (e && e.isSourceLoaded && e.sourceId) mapNote("maptiles", ""); });
@@ -393,7 +393,7 @@ function initLayers() {
   }
   map.on("mouseenter", "clusters", () => (map.getCanvas().style.cursor = "pointer"));
   map.on("mouseleave", "clusters", () => (map.getCanvas().style.cursor = ""));
-  map.on("dragstart", () => { state.keep = null; }); map.on("moveend", scheduleList); map.on("move", placePin);
+  map.on("dragstart", () => { state.keep = null; mapTouched = true; }); map.on("zoomstart", (e) => { if (e.originalEvent) mapTouched = true; }); map.on("moveend", scheduleList); map.on("move", placePin);
   mapReady = true;
   if (state.city) fitCity(state.city, false); else fitSoCal(false); // a city link (#city-...) opens zoomed on the city
   drawMap();
@@ -460,18 +460,23 @@ function routeOrigin() {
   if (state.start && CITY[state.start]) return { lat: CITY[state.start][0], lng: CITY[state.start][1] };
   return null;
 }
+// "Near me": the map zooms to about a 10-mile area around the person. It does so when they tap the chip, and on its own at load only when they already allowed location for this
+// site and have not touched the map yet (nothing is ever asked up front).
+const NEAR_ZOOM = 10.5; let nearWanted = false, autoNear = false, mapTouched = false;
+let pendingNear = false;
+function zoomNear() { nearWanted = false; if (!state.me) return; if (!map) { pendingNear = true; return; } pendingNear = false; map.easeTo({ center: [state.me.lng, state.me.lat], zoom: NEAR_ZOOM, padding: padding(), duration: 900 }); }
 let locating = false;
 function locateMe(force) {
   if (locating || (!force && (state.me || state.meErr))) return;
   if (!navigator.geolocation) { state.meErr = "Your browser can't share its location."; renderPanel(); return; }
   locating = true;
   navigator.geolocation.getCurrentPosition(
-    (pos) => { locating = false; state.me = { lat: pos.coords.latitude, lng: pos.coords.longitude }; state.meErr = ""; if (state.tab === "plan") { renderPanel(); drawMap(); fitRoute(); } else scheduleList(); const wel = document.getElementById("welcome"); if (wel) wel.remove(); },
-    (err) => { locating = false; state.meErr = err.code === 1 ? "Location is blocked for this site, so the route starts at your first stop. Google Maps will still start from where you are." : "Couldn't find your location right now."; if (state.tab === "plan") renderPanel(); },
+    (pos) => { locating = false; state.me = { lat: pos.coords.latitude, lng: pos.coords.longitude }; state.meErr = ""; if (state.tab === "plan") { renderPanel(); drawMap(); fitRoute(); } else scheduleList(); if (nearWanted || (autoNear && !mapTouched)) { autoNear = false; zoomNear(); } const wel = document.getElementById("welcome"); if (wel) wel.remove(); },
+    (err) => { locating = false; if (nearWanted) { nearWanted = false; toast(err.code === 1 ? "Location is blocked for this site. Allow it in your browser settings to see what is near you." : "Couldn't find your location right now."); } state.meErr = err.code === 1 ? "Location is blocked for this site, so the route starts at your first stop. Google Maps will still start from where you are." : "Couldn't find your location right now."; if (state.tab === "plan") renderPanel(); },
     { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
 }
 // Distances use your own location. Nothing is asked up front: if you already allowed it for this site we read it quietly; otherwise it starts when you tap the locate button (or open Favorites).
-try { navigator.permissions && navigator.permissions.query({ name: "geolocation" }).then((r) => { if (r.state === "granted") locateMe(false); }).catch(() => {}); } catch {}
+try { navigator.permissions && navigator.permissions.query({ name: "geolocation" }).then((r) => { if (r.state === "granted") { autoNear = !state.shared && !/^#[ehm]-/.test(location.hash); locateMe(false); } }).catch(() => {}); } catch {}
 function routeStops() {
   // starred events plus starred houses (a house becomes a stop with its pin position and street address)
   const ids = state.shared || favs; // a plan someone shared, until it is added to Favorites or closed
@@ -819,7 +824,7 @@ const sortHtml = () => `<label class="sortl"><span class="sortw">Sort</span> <se
 function quickPicks() {
   const q = [["date", TODAY, "Tonight"], ["weekend", "1", "This weekend"], ["cost", "free", "Free"]];
   const nf = activeFilters().length;
-  return `<div class="quick" role="group" aria-label="Quick picks">${q.map(([f, v, l]) => `<button type="button" data-quick="${f}" data-v="${v}" aria-pressed="${f === "weekend" ? state.weekend : state[f] === v}">${l}</button>`).join("")}<button type="button" class="qf${fOpen ? " open" : ""}" data-openfilters aria-haspopup="dialog" aria-expanded="${fOpen}">Filters${nf ? ` <span class="fn">${nf}</span>` : ""}</button>${isPhone() ? "" : sortHtml()}</div>`;
+  return `<div class="quick" role="group" aria-label="Quick picks"><button type="button" class="qnear" data-near aria-label="Zoom the map to places near me"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Near me</button>${q.map(([f, v, l]) => `<button type="button" data-quick="${f}" data-v="${v}" aria-pressed="${f === "weekend" ? state.weekend : state[f] === v}">${l}</button>`).join("")}<button type="button" class="qf${fOpen ? " open" : ""}" data-openfilters aria-haspopup="dialog" aria-expanded="${fOpen}">Filters${nf ? ` <span class="fn">${nf}</span>` : ""}</button>${isPhone() ? "" : sortHtml()}</div>`;
 }
 const LIST_PAGE = 60; let listVis = [], listShown = 0, listSig = "", listPageSig = "", listIO = null;
 // Paid installer cards go at the top of the list, right behind the Featured places (which sort first).
@@ -1047,6 +1052,7 @@ $("#phead").addEventListener("click", (e) => {
   const cl = e.target.closest("[data-clear]"); if (cl) { clearFilter(cl.dataset.clear); return; }
   const sc = e.target.closest("[data-pop=shopseason]"); if (sc) { toggleSeasonPick(sc, "shop"); return; }
   const sb = e.target.closest("[data-shop]"); if (sb) { state.shopCat = +sb.dataset.shop; renderPanel(); scroller().scrollTop = 0; return; }
+  const nb = e.target.closest("[data-near]"); if (nb) { nearWanted = true; if (state.me) zoomNear(); else locateMe(true); return; }
   const b = e.target.closest("[data-quick]"); if (!b) return;
   const f = b.dataset.quick, v = b.dataset.v;
   if (f === "date") { state.date = state.date === v ? "" : v; if (state.date) state.weekend = false; } else if (f === "weekend") { state.weekend = !state.weekend; if (state.weekend) state.date = ""; } else state.cost = state.cost === v ? "all" : v;
