@@ -44,3 +44,8 @@ test("Night glow (Medium): halos behind clusters in the map layer, an edge vigne
   assert.match(css, /html\[data-theme="dark"\] #map::after/); assert.match(css, /html\[data-theme="dark"\] #panel::before/);
   assert.match(css, /prefers-reduced-motion:reduce\)\{html\[data-theme="dark"\] #panel::before\{animation:none/);
 });
+
+test("Day mode gets the same idea: a season-coloured cluster halo and a static string of bulbs on the list edge", () => {
+  assert.match(readFileSync("public/app.js", "utf8"), /else \{ \/\/ by day: a soft halo in the season's colour/);
+  assert.match(readFileSync("public/styles.css", "utf8"), /html:not\(\[data-theme="dark"\]\) #panel::before/);
+});

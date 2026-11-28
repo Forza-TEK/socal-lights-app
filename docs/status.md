@@ -2144,3 +2144,4 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 
 ## Night glow (Medium)
 - Night mode only: warm blurred halos behind map clusters (and a faint one behind single pins) in the map layer, a soft vignette on the map edges, and a twinkling light string along the top edge of the phone list (off on detail pages; static when the visitor prefers reduced motion). Day mode untouched. Checked in Chromium: phone night/day, switching day↔night twice (layers come back), SE landscape night, desktop night. Not on a real phone. app.js/styles.css `?v=20261128c`.
+- Day mode gets the same idea without glow: a soft season-coloured halo behind the clusters and a static string of colored bulbs on the phone list edge (no twinkle). Checked in Chromium, phone day. Not on a real phone.
