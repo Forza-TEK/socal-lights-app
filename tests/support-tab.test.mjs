@@ -6,8 +6,8 @@ const app = readFileSync("public/app.js", "utf8"), html = readFileSync("public/i
 
 test("the website has the Shop tab; the apps never do (no Support tab either)", () => {
   assert.match(html, /id="t-shop"/); assert.match(html, /data-tab="shop"/);
-  assert.match(app, /const shopCats = \(\) => \(SITE\.amazonTag && !IN_APP \?/, "no Amazon shop inside the app wrapper");
-  assert.match(app, /const on = shopCats\(\)\.length > 0;/, "the tab follows the shop list only: hidden in the apps");
+  assert.match(app, /const shopOn = \(\) => !!SITE\.amazonTag && !IN_APP/, "no Amazon shop inside the app wrapper");
+  assert.match(app, /const on = shopOn\(\);/, "the tab follows the shop switch only: hidden in the apps");
   assert.doesNotMatch(app, /const SUPPORT = |data-supp-share|state\.tab === "shop" && IN_APP|const GIFT/, "no in-app Support tab");
 });
 test("the web Shop's first card is a Donate link straight to the tip page", () => {

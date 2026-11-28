@@ -2156,3 +2156,9 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 
 ## Ponytail installed (skills only)
 - `.claude/skills/ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`: plain prompts from DietrichGebert/ponytail v5.3.3 (commit 7801d061), no hooks/band/board, level full. Provenance and the rules that win over it are in `.claude/skills/ponytail/README-SOCAL.md`; one line added to CLAUDE.md. First read-only audit is running; findings go to the owner before anything is changed.
+
+## First-screen weight: Shop data moved out, dead code deleted (from the Ponytail audit)
+- The Shop tab's categories and Amazon search words (about 38 KB) are now `public/shop-data.js`, fetched the first time the Shop tab or its season menu is opened; `site-config.js` keeps only `shopSeasons`. A failed fetch can be retried; a test keeps the season list and the data keys the same. First-screen files: 453,593 bytes (was about 492,700); the test budget was LOWERED to 460,000. Offline, the Shop tab shows "could not load" (the file is not pre-cached by the service worker).
+- Deleted dead code: `openPop` and its `#pop` wiring, `datetile` (app.js), `postCard` in admin.js (about 4 KB, never called; its copy of the "Held for a look" note was never shown, the list row table does not show it). Unused CSS (`.pop`, `.datetile`) left in place on purpose: `.pop` shares a rule with `.toggle`.
+- `/ponytail-review` run on the change before the PR: fixed a stuck retry after a failed load and a stale header while loading.
+- Audit items not done yet (owner to choose): cache `/api/posts` + `/api/config` at the edge; lights-on abuse limit; sign-in per-network limit 12 is tight for crowds; upload size check before sign-in on /api/submit; indexes for sign-in cleanup (needs a migration); image-type check duplicated six times; two untested limit rules.

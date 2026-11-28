@@ -64,3 +64,16 @@ test("Season strings: Halloween pumpkins, Valentine's hearts, Spring flowers, Su
   for (const k of ["halloween", "valentines", "spring", "summer"]) assert.match(css, new RegExp(`html\\[data-season="${k}"\\] #panel::before\\{background:url\\("data:image/svg\\+xml`));
   assert.doesNotMatch(css, /html\[data-season="(christmas|newyear)"\] #panel::before\{background:url/);
 });
+
+test("Shop data is a separate file loaded on first use, not part of the first screen", () => {
+  const cfg = readFileSync("public/site-config.js", "utf8"), app = readFileSync("public/app.js", "utf8");
+  assert.doesNotMatch(cfg, /halloween: \[\s*\[/); assert.match(cfg, /shopSeasons: \[/);
+  assert.match(readFileSync("public/shop-data.js", "utf8"), /export const SHOP = \{/);
+  assert.match(app, /import\("\/shop-data\.js\?v=/);
+});
+
+test("shopSeasons in site-config.js and the keys of shop-data.js are the same list (a listed season with no data would crash the Shop tab)", async () => {
+  const { SITE } = await import("../public/site-config.js"), { SHOP } = await import("../public/shop-data.js");
+  assert.deepEqual([...SITE.shopSeasons].sort(), Object.keys(SHOP).sort());
+  for (const k of SITE.shopSeasons) assert.ok(Array.isArray(SHOP[k]) && SHOP[k].length > 3, k + " has more than three categories");
+});

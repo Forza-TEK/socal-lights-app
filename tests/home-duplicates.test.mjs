@@ -75,6 +75,6 @@ test("F-04: an address the Census matches to two places is held for Admin with b
 
 test("Admin shows the note; the note is not shown once the home is approved", () => {
   const js = readFileSync("public/admin/admin.js", "utf8");
-  assert.equal((js.match(/Held for a look\./g) || []).length, 2, "record page and list row");
+  assert.equal((js.match(/Held for a look\./g) || []).length, 1, "record page (the old list-row card was dead code and is gone)");
   assert.match(readFileSync("functions/api/admin/posts/index.js", "utf8"), /r\.review_note && r\.status === "pending"/);
 });
