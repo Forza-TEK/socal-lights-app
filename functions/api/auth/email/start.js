@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   if (await isSuspended(env, email)) return err(403, SUSPENDED_MSG);
   const { n: perEmail } = await env.DB.prepare("SELECT COUNT(*) AS n FROM login_codes WHERE email = ? AND created_at > datetime('now','-1 hour')").bind(email).first();
   const { n: perIp } = await env.DB.prepare("SELECT COUNT(*) AS n FROM login_codes WHERE ip = ? AND created_at > datetime('now','-1 hour')").bind(ip).first();
-  if (perEmail >= 4 || perIp >= 12) return err(429, "Too many codes requested. Try again in an hour.");
+  if (perEmail >= 4 || perIp >= 30) return err(429, "Too many codes requested. Try again in an hour.");
 
   const reviewCode = appReviewCode(env, email); // App Store reviewer: the fixed code and no mail (see appReviewCode in _lib/auth.js)
   const code = reviewCode || String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");

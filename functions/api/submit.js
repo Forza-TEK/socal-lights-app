@@ -9,7 +9,7 @@ import { CITY } from "../../public/cities.js";
 import { SEASONS } from "../../public/seasons.js";
 import { fmtDate } from "../../public/contestfmt.js";
 import { getUser, sameOrigin } from "../_lib/auth.js";
-import { sizeProblem, MAX_TOTAL_BYTES } from "../_lib/imgsniff.js";
+import { sizeProblem, MAX_TOTAL_BYTES, formTooBig } from "../_lib/imgsniff.js";
 import { logOp } from "../_lib/oplog.js";
 import { checkThrottle, hashKey } from "../_lib/throttle.js";
 import { findOrCreateInstaller } from "../_lib/installers.js";
@@ -39,6 +39,7 @@ function sniff(bytes) {
 export async function onRequestPost({ request, env, waitUntil }) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (!sameOrigin(request)) return err(403, "Not allowed."); // L7: the same second lock every other signed-in write has (the cookie is SameSite=Lax too)
+  if (formTooBig(request)) return err(413, "That is too much to send at once. Photos can add up to 24 MB: send fewer or smaller ones.");
 
   let form;
   try { form = await request.formData(); } catch { return err(400, "The form couldn't be read. Please try again."); }
