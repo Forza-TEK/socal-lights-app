@@ -58,3 +58,9 @@ test("Pricing, Tutorials and Help: phone-friendly simplifications stay in place"
   assert.match(tu, /\.tcard \.play\{position:absolute;left:12px;bottom:12px/); assert.doesNotMatch(tu, /\$\{v\.length \? ` · \$\{esc\(v\.length\)\}` : ""\}<\/p>/);
   assert.match(hu, /export const foldScript/); assert.match(hi, /\$\{foldScript\}/);
 });
+
+test("Season strings: Halloween pumpkins, Valentine's hearts, Spring flowers, Summer suns; Christmas and New Year keep bulbs", () => {
+  const css = readFileSync("public/styles.css", "utf8");
+  for (const k of ["halloween", "valentines", "spring", "summer"]) assert.match(css, new RegExp(`html\\[data-season="${k}"\\] #panel::before\\{background:url\\("data:image/svg\\+xml`));
+  assert.doesNotMatch(css, /html\[data-season="(christmas|newyear)"\] #panel::before\{background:url/);
+});
