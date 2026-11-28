@@ -1009,7 +1009,7 @@ body:has(#seasonmenu)::after{content:"";position:fixed;inset:0;z-index:55;backgr
 @media (max-width:340px){.sortw{display:none}}
 /* Map top bar, one look at every width: the season button is always a round icon (its name is the tooltip and the screen-reader label), and a round "+" (Add) sits beside the profile
    circle. When the bar drops to two rows, the season circle is under the logo and the "+" goes under the season circle. */
-#addbtn{display:inline-grid;place-items:center;text-decoration:none;color:var(--ink)}
+#addbtn{display:inline-grid;place-items:center;text-decoration:none;color:var(--ink);border-radius:999px}
 .seasonbtn,.seasonbtn.mini{--sb:52px;width:var(--sb);height:var(--sb);padding:0;gap:0;justify-content:center;transition:width .35s cubic-bezier(.25,.1,.25,1),padding .35s cubic-bezier(.25,.1,.25,1),gap .35s cubic-bezier(.25,.1,.25,1)}
 .seasonbtn:not([aria-expanded="true"]) #seasonlbl,.seasonbtn:not([aria-expanded="true"]) .caret{max-width:0;opacity:0;margin:0}
 /* open (its season list is showing): the circle grows into the wide button with the season's name and the arrow */
@@ -1152,7 +1152,7 @@ body.detail-open .scl-chat-fab{display:none}
 
 /* Wide screens have room to say what the plus does (add a home, an event or a contest); phones keep the icon alone */
 .addlbl{display:none}
-@media (min-width:1100px) and (min-height:501px){#addbtn.iconbtn{width:auto;padding:0 18px 0 14px;gap:6px;display:inline-flex;align-items:center}.addlbl{display:inline;font-size:15px;font-weight:600}}
+@media (min-width:1100px) and (min-height:501px){#addbtn.iconbtn{width:auto;padding:0 18px 0 14px;gap:6px;display:inline-flex;align-items:center;border-radius:999px}.addlbl{display:inline;font-size:15px;font-weight:600}}
 
 /* Night glow (night mode only): a soft vignette on the map, warm halos behind the clusters (drawn in app.js), and a twinkling string of lights along the top edge of the phone list */
 html[data-theme="dark"] #map::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 38%,rgba(6,8,22,.55) 100%)}
