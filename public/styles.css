@@ -760,7 +760,13 @@ body.lb-open{overflow:hidden}
 #welcome button.no{background:none;color:var(--muted);padding:9px 6px}
 @media (min-width:701px){#welcome{left:20px;right:auto;top:96px;width:330px}}
 body.detail-open #welcome{display:none}
-@media (max-width:700px){.panel:has(>.sponsor) #back{top:82px}} /* the Back arrow sits below the sponsor strip, not on it */
+@media (max-width:700px){.panel:has(>.sponsor .sp-pill:not(.sp-empty)) #back{top:82px}}
+/* On a phone the strip is only shown when a real sponsor is in it; the empty "Advertise here" pill is a row nobody asked for (Promote is in the ••• menu) */
+@media (max-width:700px){.panel>.sponsor:not(:has(.sp-pill:not(.sp-empty))){display:none}
+  /* the location offer sits above the collapsed list, never over the filter chips of an open one */
+  body #welcome{top:auto!important;bottom:calc(var(--peek) + 66px)}
+  body:has(#panel:not([data-sheet="peek"])) #welcome{display:none}}
+.quick .qnear{display:inline-flex;align-items:center;gap:6px} /* the Back arrow sits below the sponsor strip, not on it */
 .sharedbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding:10px 12px;border-radius:16px;background:var(--season-soft);font-size:14.5px}
 .sharedbar span{flex:1 1 150px;font-weight:500}
 .sharedbar button{border:0;border-radius:999px;padding:8px 14px;background:var(--ink);color:var(--surface);font:inherit;font-weight:500;cursor:pointer}
