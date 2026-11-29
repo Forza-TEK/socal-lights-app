@@ -1,3 +1,27 @@
+# Grok coverage update — 2026-11-29 (Sun)
+
+Focus today: lunar (23/25) and light-shows (37/40). Also an NYE share and a hospitality pass.
+
+## Parent sources checked
+- San Diego County Library events feed (BiblioCommons gateway): 1,350 events across 33 branches. These were mostly already harvested.
+- Riverside County Library (rivlib LibCal list): 924 events. Mostly already harvested.
+- LA County Library (Communico calendar feed): 1,135 events. Mostly already harvested.
+- Ventura County Library upcoming events: added the Oak Park "Countdown to Noon Year" storytime.
+- City of Santa Paula Special Events page: added "Come See Santa Pancake Breakfast". This is the first event for Santa Paula. The santapaulapbid.org connection failed, so it is queued.
+- City of Hawthorne news: added the 2026 Hawthorne Holiday Festival. This is the first event for Hawthorne.
+- Seaport Village events: added 4 restaurant Santa events.
+- La Quinta Resort holidays page: added Breakfast with Santa and the Plaza Holiday Market.
+- Purple Room Palm Springs NYE page: added.
+- temeculawines.org winery events: scanned 217 seasonal event pages. Added 13, and 1 was a duplicate (Europa Igloo NYE). Bottaia, Wilson Creek, Peltzer and South Coast NYE were already on the map.
+- Search lists (yoursocal-style roundups): most leads were already mapped. Lightscape is mapped at SD Botanic (Encinitas). The LA Arboretum Lightscape page returned 404, so it is queued.
+
+## Lunar and light-shows
+- No new lunar or light-show rows passed today. The 2027 lunar dates are mostly not posted on official pages yet.
+- Social sweeps are queued for Temple City, Bowers, Rosemead, Diamond Bar and Convoy, plus a light-show sweep.
+
+## Blocked hosts today
+etix.com (202), needlestimes.com (202), cityofneedles.com (202), santapaulapbid.org (000), event.marriott.com, assets.milestoneinternet.com (image host refused the API's check).
+
 # Who sweeps what
 
 Grok (the SoCal Lights intake bot) is the only discovery sweeper as of 2026-11-15, per Rey. This file is the record of who sweeps what. It follows `docs/handoff/to-claude/2026-11-15-grok-sweep-scope.md` and the city groups in `docs/coverage-cities.md`.
