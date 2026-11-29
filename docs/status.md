@@ -2184,3 +2184,6 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 
 ## Admin: Installers and Users records have their own addresses
 - `#installers/<id>` and `#users/<id>` now work like the other record pages (opening a record writes the address, Back restores the list, a pasted link opens the record). admin.js `?v=20261128q`. Checked in a browser with the local installer and user.
+
+## Auto zoom to Near me on the first visit
+- First visit in a browser (location neither allowed nor refused): the page asks for location once, right away, and the map opens on about a 10-mile area around the person if they allow. Asked once only (`socal-near-asked` in localStorage), so a "no" is never nagged again; the Near me chip and the locate button still work. Already allowed: zooms quietly as before. Never for a shared link or a plan someone sent; the old welcome card is skipped once we asked. Checked in Chromium with a faked location API (allow, second visit, shared link, deny). The real browser prompt and the iPhone app (native prompt) have not been seen. app.js `?v=20261128f`.
