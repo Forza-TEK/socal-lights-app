@@ -484,7 +484,16 @@ function locateMe(force) {
     { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
 }
 // Distances use your own location. Nothing is asked up front: if you already allowed it for this site we read it quietly; otherwise it starts when you tap the locate button (or open Favorites).
-try { navigator.permissions && navigator.permissions.query({ name: "geolocation" }).then((r) => { if (r.state === "granted") { autoNear = !state.shared && !/^#[ehm]-/.test(location.hash); locateMe(false); } }).catch(() => {}); } catch {}
+// The map opens on the person's own area. Allowed already: read the position quietly. Never asked on this browser: ask ONCE, on the first visit (the browser shows its own prompt),
+// and remember that we asked, so a "no" is never nagged again (the Near me chip and the locate button still work). Not for a shared link or a plan someone sent.
+{
+  const direct = !!state.shared || /^#[ehm]-/.test(location.hash), asked = () => { try { return !!localStorage.getItem("socal-near-asked"); } catch { return true; } };
+  const askOnce = () => { if (direct || asked()) return; try { localStorage.setItem("socal-near-asked", "1"); localStorage.setItem("socal-welcomed", "1"); } catch {} autoNear = true; locateMe(true); }; // the welcome card is not needed once we asked
+  try {
+    if (navigator.permissions) navigator.permissions.query({ name: "geolocation" }).then((r) => { if (r.state === "granted") { autoNear = !direct; locateMe(false); } else if (r.state === "prompt") askOnce(); }).catch(askOnce);
+    else askOnce(); // an older WebView with no permissions API: ask once
+  } catch { askOnce(); }
+}
 function routeStops() {
   // starred events plus starred houses (a house becomes a stop with its pin position and street address)
   const ids = state.shared || favs; // a plan someone shared, until it is added to Favorites or closed
