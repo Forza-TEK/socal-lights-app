@@ -472,6 +472,7 @@ function routeOrigin() {
 // site and have not touched the map yet (nothing is ever asked up front).
 const NEAR_ZOOM = 10.5; let nearWanted = false, autoNear = false, mapTouched = false;
 let pendingNear = false;
+function blockedHint() { try { if (sessionStorage.getItem("socal-near-hint")) return; sessionStorage.setItem("socal-near-hint", "1"); } catch {} toast("Location is blocked for this site. In Safari tap aA, then Website Settings, and set Location to Allow. Then tap Near me.", false, 9000); }
 function zoomNear() { nearWanted = false; if (!state.me) return; if (!map) { pendingNear = true; return; } pendingNear = false; map.easeTo({ center: [state.me.lng, state.me.lat], zoom: NEAR_ZOOM, padding: padding(), duration: 900 }); }
 let locating = false;
 function locateMe(force) {
@@ -480,7 +481,7 @@ function locateMe(force) {
   locating = true;
   navigator.geolocation.getCurrentPosition(
     (pos) => { locating = false; state.me = { lat: pos.coords.latitude, lng: pos.coords.longitude }; state.meErr = ""; if (state.tab === "plan") { renderPanel(); drawMap(); fitRoute(); } else scheduleList(); if (nearWanted || (autoNear && !mapTouched)) { autoNear = false; zoomNear(); } const wel = document.getElementById("welcome"); if (wel) wel.remove(); },
-    (err) => { locating = false; if (nearWanted) { nearWanted = false; toast(err.code === 1 ? "Location is blocked for this site. Allow it in your browser settings to see what is near you." : "Couldn't find your location right now."); } state.meErr = err.code === 1 ? "Location is blocked for this site, so the route starts at your first stop. Google Maps will still start from where you are." : "Couldn't find your location right now."; if (state.tab === "plan") renderPanel(); },
+    (err) => { locating = false; if (autoNear && err.code === 1) { autoNear = false; blockedHint(); } if (nearWanted) { nearWanted = false; toast(err.code === 1 ? "Location is blocked for this site. Allow it in your browser settings to see what is near you." : "Couldn't find your location right now."); } state.meErr = err.code === 1 ? "Location is blocked for this site, so the route starts at your first stop. Google Maps will still start from where you are." : "Couldn't find your location right now."; if (state.tab === "plan") renderPanel(); },
     { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
 }
 // Distances use your own location. Nothing is asked up front: if you already allowed it for this site we read it quietly; otherwise it starts when you tap the locate button (or open Favorites).
@@ -490,7 +491,7 @@ function locateMe(force) {
   const direct = !!state.shared || /^#[ehm]-/.test(location.hash), asked = () => { try { return !!localStorage.getItem("socal-near-asked"); } catch { return true; } };
   const askOnce = () => { if (direct || asked()) return; try { localStorage.setItem("socal-near-asked", "1"); localStorage.setItem("socal-welcomed", "1"); } catch {} autoNear = true; locateMe(true); }; // the welcome card is not needed once we asked
   try {
-    if (navigator.permissions) navigator.permissions.query({ name: "geolocation" }).then((r) => { if (r.state === "granted") { autoNear = !direct; locateMe(false); } else if (r.state === "prompt") askOnce(); }).catch(askOnce);
+    if (navigator.permissions) navigator.permissions.query({ name: "geolocation" }).then((r) => { if (r.state === "granted") { autoNear = !direct; locateMe(false); } else if (r.state === "prompt") askOnce(); else if (!direct) blockedHint(); }).catch(askOnce);
     else askOnce(); // an older WebView with no permissions API: ask once
   } catch { askOnce(); }
 }

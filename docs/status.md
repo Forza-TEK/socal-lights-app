@@ -1,5 +1,8 @@
 # Status
 
+### Blocked-location hint for auto "near me" (Nov 29, branch `claude/affectionate-faraday-0w156h`)
+`public/app.js` (`?v=20261129a`): when the browser's location permission is blocked (on load, or the first auto-ask is refused), a one-time toast per session explains how to allow it (Safari: aA > Website Settings > Location). Before this, a blocked site did nothing and showed nothing. Not a shared-link visit. Checked in a phone-sized browser with location stubbed (denied, prompt-then-deny; not shown again after reload); not seen on a real iPhone.
+
 ### Release an overdue outreach follow-up (Nov 25, branch `cursor/release-overdue-outreach-4094`, not merged)
 No migration and no change to live data until the owner uses it after merge. A follow-up more than 14 days late stays `overdue_hold`. The owner can lift that hold for the step that is due now.
 - **Check:** `sequenceFor` treats a `release` event as due only when it names the current next step (1 or 2), the address is `clear`, and that step is still past 14 days. Reason becomes `released`, `due` is true. A reply, bounce, complaint, unsubscribe, suppression, registration, listing, review, undeliverable address or a finished sequence still wins. A release for a different step does nothing, and nothing offers a third follow-up. Once that step is reported `sent`, the next step uses the normal day-4 / day-10 dates and can be held again.
