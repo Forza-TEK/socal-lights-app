@@ -28,7 +28,7 @@ test("A phone turned sideways at SE size (667x375) gets a slim shell header and 
 test("Home page: Near me chip, zoom to about 10 miles on the first visit (asked once) or when already allowed, no empty sponsor row on phones", () => {
   const app = readFileSync("public/app.js", "utf8"), css = readFileSync("public/styles.css", "utf8");
   assert.match(app, /data-near/); assert.match(app, /const NEAR_ZOOM = 10\.5/);
-  assert.match(app, /socal-near-asked/); // the browser's location prompt is shown at most ONCE per browser, on the first visit
+  assert.match(app, /blockedHint/); assert.match(app, /socal-near-asked/); // the browser's location prompt is shown at most ONCE per browser, on the first visit
   assert.match(app, /const direct = !!state\.shared \|\| \/\^#\[ehm\]-\/\.test\(location\.hash\)/); // never for a shared link or a plan someone sent
   assert.match(css, /\.panel>\.sponsor:not\(:has\(\.sp-pill:not\(\.sp-empty\)\)\)\{display:none\}/);
   assert.match(css, /body:has\(#panel:not\(\[data-sheet="peek"\]\)\) #welcome\{display:none\}/);
