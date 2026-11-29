@@ -1,7 +1,7 @@
 # Status
 
 ### Blocked-location hint for auto "near me" (Nov 29, branch `claude/affectionate-faraday-0w156h`)
-`public/app.js` (`?v=20261129a`): when the browser's location permission is blocked (on load, or the first auto-ask is refused), a one-time toast per session explains how to allow it (Safari: aA > Website Settings > Location). Before this, a blocked site did nothing and showed nothing. Not a shared-link visit. Checked in a phone-sized browser with location stubbed (denied, prompt-then-deny; not shown again after reload); not seen on a real iPhone.
+`public/app.js` (`?v=20261129a`): when the browser's location permission is blocked (on load, or the first auto-ask is refused), a one-time toast per session explains how to allow it (Safari: aA > Website Settings > Location). Before this, a blocked site did nothing and showed nothing. Not a shared-link visit. Also (`?v=20261129b`): MapLibre disables its locate button for good after one "denied" answer (seen on iPhone Chrome: map zoomed near you but the button stayed crossed out). `reviveGeo()` switches it back on once a location read succeeds, and a permission change to granted re-reads location. Checked with a stubbed delayed read; not seen on a real iPhone. Checked in a phone-sized browser with location stubbed (denied, prompt-then-deny; not shown again after reload); not seen on a real iPhone.
 
 ### Release an overdue outreach follow-up (Nov 25, branch `cursor/release-overdue-outreach-4094`, not merged)
 No migration and no change to live data until the owner uses it after merge. A follow-up more than 14 days late stays `overdue_hold`. The owner can lift that hold for the step that is due now.
