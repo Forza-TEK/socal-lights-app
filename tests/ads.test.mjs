@@ -341,3 +341,15 @@ test("migration 0251 renames short-name reports, and deletes a stale short row w
   raw.exec(readFileSync(new URL("../migrations/0251_ads_reports_use_approved_ids.sql", import.meta.url), "utf8"));
   assert.deepEqual(raw.prepare("SELECT ad_id, spend_cents FROM ads_reports ORDER BY ad_id").all().map((x) => `${x.ad_id}:${x.spend_cents}`), ["ct-a-meta:100", "ev-b:900", "ev-b-meta:100", "in-a-meta:500", "zz-z:1"]);
 });
+
+test("migration 0301: the 11 live ads carry the music credit once and describe the v6 videos", () => {
+  const { raw } = mk();
+  const rows = raw.prepare("SELECT id, primary_text, visual FROM ads_items WHERE status = 'approved'").all();
+  assert.equal(rows.length, 11);
+  for (const r of rows) {
+    assert.ok(r.primary_text.endsWith("\n\nMusic: Jingle Bells by Kevin MacLeod (incompetech.com), CC BY 4.0"), r.id);
+    assert.equal(r.primary_text.split("Jingle Bells").length, 2, r.id + ": the credit is there exactly once");
+    assert.match(r.visual, /^LIVE since 2026-11-29: the v6 phone close-up video/, r.id);
+  }
+  assert.equal(raw.prepare("SELECT COUNT(*) AS n FROM ads_items WHERE status <> 'approved' AND primary_text LIKE '%Jingle Bells%'").get().n, 0, "ads not in the launch set are left alone");
+});
