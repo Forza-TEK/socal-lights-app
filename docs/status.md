@@ -1,5 +1,8 @@
 # Status
 
+### Videos open full screen (Nov 30, branch `claude/affectionate-faraday-0w156h`)
+`public/app.js` (`?v=20261130a`) and `public/styles.css` (`?v=20261130a`): tapping a video (an uploaded clip or a YouTube/Vimeo link, on the map card, a home or an event) now opens it full screen over the page instead of playing small on the card. It reuses the photo viewer's frame: close button, Esc, tap outside. Clips autoplay with controls; embeds autoplay and keep an "Open in a new tab" link. Landscape phones fill the screen. Not changed: the server-rendered /e/ event pages (own script, still play in place), the Tutorials page and Admin. Checked in a phone-sized browser (clip, embed, close by X and Esc, landscape); YouTube itself does not load in my sandbox so playback of a real embed is not seen; not seen on a real iPhone.
+
 ### Note to Grok: send the new ad details (Nov 30, docs only)
 `docs/handoff/to-grok/2026-11-30-send-new-ads-details.md` asks Grok for the copy, link, creative, campaign and status of each new Facebook ad, so the Admin Ads module can replace the old set (migration after the details arrive, shown to Rey first). Read-only check of the live ads tables: 17 ads, 5 campaigns, 11 Grok reports (latest Nov 29, all active, none disapproved); reports carry only ids, status, spend and clicks, no copy or creative. Waiting on Grok's reply in `docs/handoff/to-claude/`.
 
