@@ -1,5 +1,8 @@
 # Status
 
+### Admin Ads: Installers extended to $40 through Dec 8 (Nov 30, branch `claude/affectionate-faraday-0w156h`)
+Migration `0300_ads_installers_extended.sql` (data only): `ads_campaigns` installers budget 2000 to 4000, ends Nov 23 to Dec 8, daily hint 148; `in-a-meta` and `in-b-meta` end Dec 8. This matches what Grok reports is live in Meta since Nov 22 (handoff note `docs/handoff/to-claude/2026-11-30-new-ads-details.md`, merged in #876) and stops the ads API answering `past_campaign_end` for those two ads. The same 11 ads, copy and links are unchanged. Campaign budgets now add up to $300; the $280 loaded / $20 reserve wording and checks are NOT changed (waiting on the owner). The v2 video creatives are not in `public/ad-assets` (files are on Grok's computer); not added until the owner decides. Tests updated (`tests/ads.test.mjs`). The handoff note stays `open` until the rest is done.
+
 ### Featured pins sat off their true spot when zoomed out (Nov 30, branch `claude/affectionate-faraday-0w156h`)
 Cause: `.fmark` had `position:relative`, which overrode the map library's `position:absolute`, so each featured badge was laid out in the page flow and shifted right by 34 px per badge before the map placed it (the first badge was exact, the second 34 px off, and so on). 34 px is about 20 miles at the Southern California zoom and a few yards zoomed in, so it only looked wrong zoomed out. Fix: `.fmark{position:absolute;top:0;left:0}` (`styles.css?v=20261130b`). Checked on the live page by injecting the rule: the San Diego badge moved from x 261 to 227, the first stayed at 160. Regression test added. Not seen on a real phone.
 

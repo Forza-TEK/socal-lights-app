@@ -59,6 +59,8 @@ Paste into a Claude in Chrome session or give to Grok. The owner is signed in to
 
 ### Installers on Facebook and Instagram: budget $20, Nov 12 to Nov 23, about $1.67 a day
 
+> **Changed Nov 22 (migration 0300 on the site):** now **$40, Nov 12 to Dec 8**, about $1.48 a day. The ads are the same two. Live creatives are the v2 app-on-screen videos (see `docs/handoff/to-claude/2026-11-30-new-ads-details.md`).
+
 **in-a-meta** (A: Free company page)
 - Headline: A free page for your lighting company
 - Text: Installers: make a free SoCal Lights page with your areas, phone and website. It's linked from homes you installed.
