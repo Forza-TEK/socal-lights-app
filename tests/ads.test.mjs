@@ -31,17 +31,17 @@ const send = (env, rows) => call(report, env, "report", { method: "POST", body: 
 const withNow = async (iso, fn) => { const undo = freezeNow(iso); try { return await fn(); } finally { undo(); } };
 const codes = (r) => r.body.warnings.map((w) => w.code);
 
-test("migration: Meta only, launch set approved, six not in launch, budgets add up to $280", () => {
+test("migration: Meta only, launch set approved, six not in launch, budgets add up to $300 (installers extended to $40 by migration 0300)", () => {
   const { raw } = mk();
   const items = raw.prepare("SELECT id, status, wave, platform, audience FROM ads_items ORDER BY id").all();
   assert.deepEqual(items.filter((i) => i.status === "approved").map((i) => i.id).sort(), [...LAUNCH].sort());
   assert.deepEqual(items.filter((i) => i.status === "not_in_launch").map((i) => i.id).sort(), ["ct-c-meta", "ev-c-meta", "fa-d-meta", "fa-e-meta", "ho-c-meta", "in-c-meta"]);
   assert.ok(items.every((i) => i.platform === "meta" && /-meta$/.test(i.id)));
-  assert.equal(raw.prepare("SELECT SUM(budget_cents) AS n FROM ads_campaigns").get().n, 28000);
+  assert.equal(raw.prepare("SELECT SUM(budget_cents) AS n FROM ads_campaigns").get().n, 30000);
   const c = Object.fromEntries(raw.prepare("SELECT audience, budget_cents, starts, ends FROM ads_campaigns").all().map((r) => [r.audience, r]));
   assert.deepEqual([c.contest_organizers.budget_cents, c.contest_organizers.starts, c.contest_organizers.ends], [5500, "2026-11-12", "2026-12-08"]);
   assert.deepEqual([c.event_holders.budget_cents, c.event_holders.ends], [4500, "2026-12-01"]);
-  assert.deepEqual([c.installers.budget_cents, c.installers.ends], [2000, "2026-11-23"]);
+  assert.deepEqual([c.installers.budget_cents, c.installers.ends], [4000, "2026-12-08"]);
   assert.deepEqual([c.families.budget_cents, c.families.starts], [10000, "2026-11-24"]);
   assert.deepEqual([c.homeowners.budget_cents, c.homeowners.ends], [6000, "2026-12-08"]);
   assert.throws(() => raw.prepare("INSERT INTO ads_items (id, audience, platform, headline, primary_text, landing_url, starts, ends, status) VALUES ('x','families','google','h','p','u','a','b','approved')").run());
@@ -90,7 +90,7 @@ test("brief: only the 11 launch-set ads, campaigns, rules, budget facts and asse
   assert.ok(r.body.ads.every((a) => a.ad_id.endsWith("-meta") && a.landing_url.startsWith("https://socallights.app/") && a.ref.startsWith("mt-")));
   for (const gone of ["ct-c-meta", "ev-c-meta", "fa-d-meta", "ho-c-meta"]) assert.ok(!JSON.stringify(r.body).includes(`"${gone}"`), gone);
   assert.equal(r.body.budget.total_cents, 30000); assert.equal(r.body.budget.loaded_cents, 28000); assert.equal(r.body.budget.reserve_cents, 2000); assert.equal(r.body.budget.all_ads_end, "2026-12-08");
-  assert.equal(r.body.campaigns.length, 5); assert.equal(r.body.campaigns.reduce((s, c) => s + c.budget_cents, 0), 28000);
+  assert.equal(r.body.campaigns.length, 5); assert.equal(r.body.campaigns.reduce((s, c) => s + c.budget_cents, 0), 30000); // installers extended to $40 by 0300; the $280 loaded / $20 reserve wording waits on the owner
   assert.ok(r.body.targeting.counties.includes("Los Angeles") && r.body.targeting.type === "county only");
   assert.ok(r.body.rules.some((x) => /without the owner/.test(x)));
   const a03 = r.body.ads.find((a) => a.ad_id === "ct-a-meta").assets[0];
@@ -193,11 +193,11 @@ test("warnings: Dec 8 rule, a campaign past its own end, disapproved, not in the
     const ok = await send(env, [row({ as_of: "2026-12-08" }), row({ ad_id: "fa-a-meta", campaign: "families", as_of: "2026-11-20" })]);
     assert.equal(ok.status, 400, "as_of too far ahead is nonsense, not a warning");
     const inst = await send(env, [row({ ad_id: "in-a-meta", campaign: "installers" })]);
-    assert.deepEqual(codes(inst), [], "installers end Nov 23, today is Nov 20: not yet");
+    assert.deepEqual(codes(inst), [], "installers now end Dec 8, today is Nov 20: not yet");
   });
-  await withNow("2026-11-25T20:00:00Z", async () => {
+  await withNow("2026-12-02T20:00:00Z", async () => {
     const { env } = mk();
-    const inst = await send(env, [row({ ad_id: "in-a-meta", campaign: "installers", as_of: "2026-11-25" }), row({ ad_id: "ct-c-meta", status: "paused", as_of: "2026-11-25" }), row({ ad_id: "ev-a-meta", campaign: "event_holders", status: "disapproved", disapproval_reason: "Policy: personal attributes", as_of: "2026-11-25" })]);
+    const inst = await send(env, [row({ ad_id: "ev-b-meta", campaign: "event_holders", as_of: "2026-12-02" }), row({ ad_id: "ct-c-meta", status: "paused", as_of: "2026-12-02" }), row({ ad_id: "ev-a-meta", campaign: "event_holders", status: "disapproved", disapproval_reason: "Policy: personal attributes", as_of: "2026-12-02" })]);
     assert.deepEqual([...new Set(codes(inst))].sort(), ["disapproved", "not_in_launch_set", "past_campaign_end"]);
     assert.match(inst.body.warnings.find((w) => w.code === "disapproved").message, /personal attributes/);
   });
