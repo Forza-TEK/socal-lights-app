@@ -50,3 +50,30 @@ The GROK_INTAKE_KEY environment variable on the box is stale and returns 401. Th
 
 ## 5. Possible map data issue
 The city key "Mission Hills" sits at about lat 34.689 (Santa Barbara County), not the LA neighborhood. This is fine if intended.
+
+## 6. Browser pass results (2026-11-30)
+
+A focused browser pass covered the 7 new leads and 3 NYE photo rows. About 146 of the 156 queue rows were not worked. No social sweeps were run, and social media was not touched. Every intake call was dry-run first. Nothing new was published from this pass.
+
+### Published
+- None.
+
+### Confirm / update
+- `grok-flo-rida-new-year-s-eve-f8a99e` (Flo Rida NYE, Yaamava' Theater): the official page https://www.yaamava.com/entertainment/flo-rida says "THR., DEC. 31, 2026 | 11PM DOORS OPEN 10pm VENUE Yaamava' Theater". The dry-run answered `unchanged` ("already confirmed on the map"). No stable event photo was chosen, so the row is still missing a photo.
+
+### Leads not published
+- Morning With Santa (La Habra Heights): lhhcity.org loaded in the browser, but the calendar showed "no published events in current month" and had no Dec 5 Santa listing. Not confirmed.
+- Christmas Card Lane Golf Cart Parade (Palm Desert): christmascardlanepq.com timed out twice. Nothing was read.
+- 2026 Silver Lakes Christmas Parade: silverlakesassociation.com shows a "Checking the site connection security" challenge (202). It was not solved, and the lead was skipped.
+- Holiday Market in Lights at Ranch Camp (Rancho Mission Viejo): **address mismatch on Eventbrite.** The description says "Ranch Camp, 30209 Ranch Canyon, Rancho Mission Viejo, CA 92694". The map block says "30209 Ranch Canyon, Mission Viejo, CA 92675". That is probably why the geocoder rejected it (see section 2). It was not resent. It still needs a Ranch Camp pin.
+- Queen Mary NYE (Long Beach): the official page https://www.queenmary.com/new-years-eve-celebrations.htm lists tickets ($175 advance, $195 day-of, $295 VIP) and midnight fireworks, but no date or start time. The 8pm on visitlongbeach is not official. Skipped.
+- Artesia holiday date conflict: the official city calendar https://www.cityofartesia.us/Calendar.aspx?EID=1224 lists "Jingle Bell Express – Santa is Coming to Artesia!" on Dec 19, 2026, 4–8pm, beginning at Artesia Park. No Dec 20 10am entry was found. Not sent, because the page gives no street address and the route is a moving Santa run. Consider adding it from the sweep side with an Artesia Park pin. The city also lists a Winter Wonderland & Holiday Tree Lighting (Dec 4) and a Community Holiday Party (Dec 18). Those were not read.
+- Santa Live at Cook's Corner (Trabuco Canyon): only the Yodel aggregator has it (Dec 12, 10am–2pm, 19152 Santiago Canyon Rd, $10 donation to Coco Cares Foundation). The source is a Facebook event that was not opened, and cookscorner.com is an unrelated coffee shop. No official page, so it was not sent.
+
+### Blocked or broken hosts this pass
+- silverlakesassociation.com (202 challenge), morongocasinoresort.com (403 Cloudflare challenge), worldfamousredbarn.com (202 robot challenge), christmascardlanepq.com (timeouts only).
+- lhhcity.org loaded in the browser (the earlier 502 was script-only).
+
+### Not done
+- About 146 queue rows (the remaining confirm and photo rows, including Morongo Gras NYE and The Midnight Affair at the Red Barn photos).
+- All 4 social sweeps (home displays, holiday runs, NYE, empty unincorporated cities).
