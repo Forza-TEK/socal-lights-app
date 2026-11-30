@@ -472,7 +472,7 @@ function routeOrigin() {
 // site and have not touched the map yet (nothing is ever asked up front).
 const NEAR_ZOOM = 10.5; let nearWanted = false, autoNear = false, mapTouched = false;
 let pendingNear = false;
-// MapLibre disables its locate button for good after one "denied" answer. Once a read works the user has allowed location, so switch it back on.
+// MapLibre disables its locate button for good after one "denied"; a read that works means location is allowed, so switch it back on.
 function reviveGeo() { const gb = geo && geo._geolocateButton; if (gb && gb.disabled) { gb.disabled = false; gb.title = "Find my location"; gb.setAttribute("aria-label", "Find my location"); } }
 function blockedHint() { try { if (sessionStorage.getItem("socal-near-hint")) return; sessionStorage.setItem("socal-near-hint", "1"); } catch {} toast("Location is blocked for this site. In Safari tap aA, then Website Settings, and set Location to Allow. Then tap Near me.", false, 9000); }
 function zoomNear() { nearWanted = false; if (!state.me) return; if (!map) { pendingNear = true; return; } pendingNear = false; map.easeTo({ center: [state.me.lng, state.me.lat], zoom: NEAR_ZOOM, padding: padding(), duration: 900 }); }
@@ -1170,18 +1170,24 @@ function homeVideo(p) {
   if (v) return `<button type="button" class="vidbtn" data-vid="${esc(v.embed)}" data-watch="${esc(v.watch)}">${PLAY}<span>Watch the video</span><small>${v.kind === "vimeo" ? "Vimeo" : "YouTube"}</small></button>`;
   return p.vf ? `<button type="button" class="vidbtn" data-clip="${esc(p.vf)}">${PLAY}<span>Watch the video</span><small>Video</small></button>` : "";
 }
+// A tapped video opens full screen in the photo viewer's frame (close button, Esc, tap outside). Nothing loads from YouTube or Vimeo until the tap.
 document.addEventListener("click", (e) => {
-  const b = e.target.closest && e.target.closest("[data-clip]"); if (!b) return;
-  const v = document.createElement("video"); v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = "metadata"; v.className = "vidframe"; v.src = b.dataset.clip; v.setAttribute("aria-label", "Video");
-  const wrap = document.createElement("div"); wrap.className = "vidwrap"; wrap.appendChild(v); b.replaceWith(wrap);
+  const b = e.target.closest && e.target.closest("[data-clip],[data-vid]"); if (!b) return;
+  e.preventDefault(); openVideo(b);
 });
-document.addEventListener("click", (e) => {
-  const b = e.target.closest && e.target.closest("[data-vid]"); if (!b) return;
-  const f = document.createElement("iframe"); f.src = b.dataset.vid; f.title = "Event video"; f.loading = "lazy"; f.allow = "autoplay; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; f.className = "vidframe";
-  const wrap = document.createElement("div"); wrap.className = "vidwrap"; wrap.appendChild(f);
-  const a = document.createElement("a"); a.className = "vidlink"; a.href = b.dataset.watch; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open in a new tab"; wrap.appendChild(a);
-  b.replaceWith(wrap);
-});
+function openVideo(b) {
+  closeLightbox(); lbBack = b;
+  const clip = b.dataset.clip, embed = b.dataset.vid;
+  const media = clip ? `<video class="lbvid lbclip" controls playsinline autoplay preload="metadata" aria-label="Video"></video>` : "";
+  lbEl = document.createElement("div"); lbEl.id = "lightbox"; lbEl.className = "lbvideo"; lbEl.setAttribute("role", "dialog"); lbEl.setAttribute("aria-modal", "true"); lbEl.setAttribute("aria-label", "Video, full screen");
+  lbEl.innerHTML = `<div class="lbtrack"><div class="lbslide">${media}</div></div><button class="lbx" type="button" aria-label="Close video"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>${clip ? "" : '<a class="lbcredit" target="_blank" rel="noopener">Open in a new tab</a>'}`;
+  if (clip) { const v = lbEl.querySelector(".lbvid"); v.src = clip; const go = () => { try { const f = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (f) Promise.resolve(f.call(v)).catch(() => {}); } catch {} }; v.readyState >= 1 ? go() : v.addEventListener("loadedmetadata", go, { once: true }); } // the clip's own player goes full screen too; the viewer behind it is the fallback
+  else { const f = document.createElement("iframe"); f.className = "lbvid lbembed"; f.title = "Event video"; f.allow = "autoplay; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; f.src = embed + (embed.includes("?") ? "&" : "?") + "autoplay=1"; lbEl.querySelector(".lbslide").appendChild(f); lbEl.querySelector(".lbcredit").href = b.dataset.watch || "#"; }
+  document.body.appendChild(lbEl); document.body.classList.add("lb-open");
+  lbEl.addEventListener("click", (ev) => { if (ev.target.closest(".lbx") || !ev.target.closest(".lbvid,.lbcredit")) closeLightbox(); });
+  document.addEventListener("keydown", lbKey, true);
+  lbEl.querySelector(".lbx").focus({ preventScroll: true });
+}
 // fill a just-loaded event into the open details page without redrawing it (the photo, scroll position and buttons stay as they are)
 function showDetail(ev) {
   if (playAttr(ev) && !document.querySelector(".detail .vs")) { const sc = scroller(), y = sc.scrollTop; renderPanel(); sc.scrollTop = y; return; } // the video arrived with the details: draw it as the first slide
