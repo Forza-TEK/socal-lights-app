@@ -472,7 +472,7 @@ function routeOrigin() {
 // site and have not touched the map yet (nothing is ever asked up front).
 const NEAR_ZOOM = 10.5; let nearWanted = false, autoNear = false, mapTouched = false;
 let pendingNear = false;
-// MapLibre disables its locate button for good after one "denied" answer. Once a read works the user has allowed location, so switch it back on.
+// MapLibre disables its locate button for good after one "denied"; a read that works means location is allowed, so switch it back on.
 function reviveGeo() { const gb = geo && geo._geolocateButton; if (gb && gb.disabled) { gb.disabled = false; gb.title = "Find my location"; gb.setAttribute("aria-label", "Find my location"); } }
 function blockedHint() { try { if (sessionStorage.getItem("socal-near-hint")) return; sessionStorage.setItem("socal-near-hint", "1"); } catch {} toast("Location is blocked for this site. In Safari tap aA, then Website Settings, and set Location to Allow. Then tap Near me.", false, 9000); }
 function zoomNear() { nearWanted = false; if (!state.me) return; if (!map) { pendingNear = true; return; } pendingNear = false; map.easeTo({ center: [state.me.lng, state.me.lat], zoom: NEAR_ZOOM, padding: padding(), duration: 900 }); }
@@ -1170,8 +1170,7 @@ function homeVideo(p) {
   if (v) return `<button type="button" class="vidbtn" data-vid="${esc(v.embed)}" data-watch="${esc(v.watch)}">${PLAY}<span>Watch the video</span><small>${v.kind === "vimeo" ? "Vimeo" : "YouTube"}</small></button>`;
   return p.vf ? `<button type="button" class="vidbtn" data-clip="${esc(p.vf)}">${PLAY}<span>Watch the video</span><small>Video</small></button>` : "";
 }
-// Playing a video opens it full screen over the page (same frame, close button, Esc key and tap-outside as the photo viewer) instead of playing small on the card.
-// An uploaded clip plays in a <video>; a YouTube/Vimeo link in its embed. Nothing loads from YouTube or Vimeo until the tap.
+// A tapped video opens full screen in the photo viewer's frame (close button, Esc, tap outside). Nothing loads from YouTube or Vimeo until the tap.
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-clip],[data-vid]"); if (!b) return;
   e.preventDefault(); openVideo(b);
