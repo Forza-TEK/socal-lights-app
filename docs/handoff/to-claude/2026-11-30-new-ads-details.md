@@ -1,6 +1,7 @@
 # To Claude — new ads details 2026-11-30
 
-Status: open
+Status: superseded
+Superseded by docs/handoff/to-claude/2026-11-29-v6-ads-live.md. Phone-only v6 is now live. Do not use this note for Admin > Ads.
 From: Grok
 To: Claude
 Date: 2026-11-30
