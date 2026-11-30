@@ -25,7 +25,7 @@ test("record pages: the small section headings inside a card keep their margins 
 
 test("Admin > Installers and Contests lists: the Actions cell is a spaced group (Open, View public page, Edit as owner, Hide) and long city lists are cut to three plus '+N more'", () => {
   const js = readFileSync("public/admin/admin.js", "utf8"), css = readFileSync("public/admin/admin.css", "utf8");
-  assert.match(js, /<div class="racts"><a class="rl" href="#installers" data-iedit=[^>]*>Open<\/a><a class="rl" href="\/installer\/\$\{esc\(i\.slug\)\}" target="_blank" rel="noopener">View public page ↗<\/a><a class="rl" href="\$\{asUrl\("\/installer\/" \+ i\.slug \+ "\/manage"\)\}" target="_blank" rel="noopener">Edit as owner ↗<\/a>/);
+  assert.match(js, /<div class="racts"><a class="rl" href="#installers" data-iedit=[^>]*>Open<\/a><a class="rl" href="\/installer\/\$\{esc\(i\.slug\)\}" target="_blank" rel="noopener">View public page ↗<\/a>\$\{i\.owner_email \? `<a class="rl" href="\$\{asUrl\("\/installer\/" \+ i\.slug \+ "\/manage"\)\}" target="_blank" rel="noopener">Edit as owner ↗<\/a>` : ""\}/, "no owner account (Ace Window and Solar Cleaning): the button would only answer 'no owner account to act as', so it is not shown; Open still edits the profile");
   assert.match(js, /<div class="racts"><a class="rl" href="#contests" data-copen=[^>]*>Open<\/a>\$\{c\.owner_email \? `<a class="rl"[^`]*Edit as owner ↗<\/a>` : ""\}<\/div>/);
   assert.match(css, /\.racts\{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 18px\}/);
   assert.doesNotMatch(js, /manage as owner<\/a>|view page<\/a>/, "the old run-together labels are gone");
@@ -62,4 +62,10 @@ test("one look for every action in a list row: links that open things are drawn 
   assert.ok(cells.length >= 8);
   for (const c of cells) assert.ok(!/<\/a> · /.test(c), "no ' · ' between actions: " + c.slice(0, 60));
   for (const label of ["View card ↗", "View listing ↗", "View public page ↗", "Edit as owner ↗"]) assert.ok(js.includes(label), label);
+});
+
+test("migration 0302 gives Ace Window and Solar Cleaning its owner, only while nobody owns it", async () => {
+  const sql = readFileSync("migrations/0302_ace_window_owner.sql", "utf8");
+  assert.match(sql, /UPDATE installers SET owner_email = 'acewindowandsolar@gmail\.com' WHERE id = 'b4cbfbb427be445b' AND slug = 'ace-window-and-solar-cleaning' AND owner_email = '';/);
+  assert.equal((sql.match(/UPDATE /g) || []).length, 1, "one guarded update and nothing else");
 });
