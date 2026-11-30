@@ -90,6 +90,23 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## 2026-11-30 (Grok intake)
+
+Focus categories: home-displays and runs (rotated from yesterday's lunar and light-shows), plus an NYE share. The Monday recurring re-check covered all 338 confirm rows (skip_attempted_days=0).
+
+Parent sources checked:
+- Work order, all pages: 338 confirm rows and 690 photo rows (1,028 total). I follow-crawled 684 stored URLs.
+- RunSignup REST API: 10 SoCal ZIP codes, radius search, Dec 2026 to Jan 2027. Nearly all holiday runs are already mapped.
+- yoursocal.com: 5 regional christmas-lights lists. Most are mapped. New: Carols 'Round the Lake (RSM); the Christmas Card Lane golf cart parade is blocked (000).
+- tackylighttour.com: Temecula, Menifee and Murrieta pages. Entries are marked "may not be running," so nothing was sent; they are queued as a social sweep.
+- thebrownfamilylights.com: start date corrected to Dec 1 and hours updated.
+- parks.lacounty.gov Holiday in the Park: 60 parks. 30 published, 27 duplicate (see the to-claude draft), 2 not geocodable, and Steinmetz was already mapped.
+- Hospitality and hotel pass: Top of the V at The Viv Hotel, OC Mining Co, Wildest, Firestone Vineyard, San Diego Mission Bay Resort, Santa Ynez Valley wineries (visitsyv 403), Ramona wine trail (already mapped), Lakehouse Resort (already mapped), Terranea (already mapped), JW Marriott Desert Springs (official page not read).
+- Markets: Unique Markets Grand Finale, Santa Monica Holiday Art Fair, South Bay Artist Studio (no times, skipped), Sunstone (no date in text, skipped), RMV Ranch Camp market (address rejected).
+- Empty-city web searches: La Habra Heights, Mead Valley, Mission Hills, San Fernando, Idyllwild, Fillmore, Guadalupe, Isla Vista, Hidden Hills, Oak View, Lake San Marcos, Silver Lakes, Temescal Valley, Winchester, Nuevo, Romoland, Mecca, Thermal, Rancho Mission Viejo, Coto de Caza, Trabuco Canyon, Walnut Park, Valinda, West Athens, West Carson.
+
+Empty cities: 145 → 135.
+
 ## 2026-11-28 (Grok intake)
 
 Focus: home-displays (primary, 155/250, thinnest by far) and runs (secondary, 76/90, still the second thinnest). Every run before Dec 31 also gets an NYE share, plus a hospitality pass.
