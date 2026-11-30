@@ -83,3 +83,9 @@ test("Admin: installer and user records write their own address (#installers/<id
   const js = readFileSync("public/admin/admin.js", "utf8");
   assert.match(js, /installers: \(\) => INSTCUR, users: \(\) => UCUR/); assert.match(js, /async function openUser\(id, sec = ""\) \{\n  UCUR = id;/); assert.match(js, /async function openInstaller\(id\) \{\n  INSTCUR = id;/);
 });
+
+test("Map: featured badges are positioned by the map library, never laid out in the page flow (they sat 34 px per badge off their coordinates)", () => {
+  const css = readFileSync("public/styles.css", "utf8");
+  assert.match(css, /\.fmark\{position:absolute;top:0;left:0;/);
+  assert.doesNotMatch(css, /\.fmark\{position:relative/);
+});
