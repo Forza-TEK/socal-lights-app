@@ -20,7 +20,9 @@ const dollars = (c) => "$" + c / 100;
 import { readdirSync, readFileSync } from "node:fs";
 import { KB_CHUNKS } from "../functions/_lib/chatkb-data.js";
 const MIGRATED = readdirSync("migrations").filter((f) => f.endsWith(".sql")).map((f) => readFileSync("migrations/" + f, "utf8")).join("\n"), KBTEXT = JSON.stringify(KB_CHUNKS);
-const START = ptToday(10), END = ptToday(25).endsWith("-12-25") ? ptToday(26) : ptToday(25); // the "open on Christmas?" question must stay outside the event: on Nov 30 today + 25 days is Dec 25
+// today+10 and today+25 stay upcoming, but neither endpoint may be Dec 25. The Christmas refusal below says "Dec 25", and that date is legitimate once a year when the fixture ends on it.
+const offDec25 = (n) => { let i = n; while (ptToday(i).slice(5) === "12-25") i += 1; return ptToday(i); };
+const START = offDec25(10), END = offDec25(25);
 const WRONG = Array.from({ length: 120 }, (_, i) => ptToday(120 + i)).find((d) => { const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+d.slice(5, 7) - 1], day = +d.slice(8, 10), m = +d.slice(5, 7); return !MIGRATED.includes(d) && ![`${M} ${day}`, `${M.slice(0, 3)} ${day}`, `${day} ${M}`, `${m}/${day}`].some((x) => KBTEXT.includes(x)); }) || ptToday(300);
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const parts = (ymd) => ({ month: MONTHS[+ymd.slice(5, 7) - 1], mon: MONTHS[+ymd.slice(5, 7) - 1].slice(0, 3), day: +ymd.slice(8, 10), m: +ymd.slice(5, 7) });
