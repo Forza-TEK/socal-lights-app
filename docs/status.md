@@ -1,5 +1,8 @@
 # Status
 
+### Featured pins sat off their true spot when zoomed out (Nov 30, branch `claude/affectionate-faraday-0w156h`)
+Cause: `.fmark` had `position:relative`, which overrode the map library's `position:absolute`, so each featured badge was laid out in the page flow and shifted right by 34 px per badge before the map placed it (the first badge was exact, the second 34 px off, and so on). 34 px is about 20 miles at the Southern California zoom and a few yards zoomed in, so it only looked wrong zoomed out. Fix: `.fmark{position:absolute;top:0;left:0}` (`styles.css?v=20261130b`). Checked on the live page by injecting the rule: the San Diego badge moved from x 261 to 227, the first stayed at 160. Regression test added. Not seen on a real phone.
+
 ### Videos open full screen (Nov 30, branch `claude/affectionate-faraday-0w156h`)
 `public/app.js` (`?v=20261130a`) and `public/styles.css` (`?v=20261130a`): tapping a video (an uploaded clip or a YouTube/Vimeo link, on the map card, a home or an event) now opens it full screen over the page instead of playing small on the card. It reuses the photo viewer's frame: close button, Esc, tap outside. Clips autoplay with controls and their own player also goes full screen (`requestFullscreen`, or `webkitEnterFullscreen` on iPhone; the viewer stays behind it as the fallback if the phone refuses); embeds autoplay and keep an "Open in a new tab" link. Landscape phones fill the screen. Not changed: the server-rendered /e/ event pages (own script, still play in place), the Tutorials page and Admin. Checked in a phone-sized browser (clip, embed, close by X and Esc, landscape); YouTube itself does not load in my sandbox so playback of a real embed is not seen; not seen on a real iPhone.
 
