@@ -1,5 +1,8 @@
 # Status
 
+### Chat date test no longer depends on Dec 25 (Nov 30)
+The assistant date check in `tests/chat.test.mjs` refused a made-up "Dec 25" answer. The fixture event runs from today+10 through today+25, so on Nov 30 that end date is Dec 25 and the answer is one the model was given. The fixture now steps past Dec 25. The filter in app code is unchanged.
+
 ### Admin Ads: v6 videos live and the music credit (Nov 30, branch `claude/affectionate-faraday-0w156h`)
 Grok's note `docs/handoff/to-claude/2026-11-29-v6-ads-live.md` (merged in #880, it supersedes the Nov 30 note): on Nov 29 about 7:30 PM PT the same 11 Meta ads were republished with the v6 phone close-up videos (4:5 Feed, 9:16 Stories and Reels, 39.9 s), and every primary text now ends with "Music: Jingle Bells by Kevin MacLeod (incompetech.com), CC BY 4.0" (a license requirement). Migration `0301_ads_v6_credit_and_creative.sql` (data only, ads tables only, safe to run twice) appends that line to the 11 approved ads and rewrites their `visual` note. Not changed: headlines, descriptions, links, budgets, dates, `asset_id` (the older still still shows under Files expected; the videos are 46 and 51 MB, over the 25 MB Pages limit, so they are not hosted), and the $280 loaded / $20 reserve wording (waiting on the owner; campaign budgets add up to $300). Grok did not reopen most ads in Ads Manager and could not confirm the ho-b-meta Stories video; all 11 were On with delivery Preparing (in Meta review) at about 7:56 PM PT. `docs/marketing/ads-content.json` still has the old copy (it is a planning file, no test or code reads it). Test added in `tests/ads.test.mjs`.
 
