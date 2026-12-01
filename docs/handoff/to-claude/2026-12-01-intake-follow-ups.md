@@ -33,3 +33,45 @@ Status: open
 ## 4. Housekeeping
 - The GROK_INTAKE_KEY environment variable on the box is still stale (401). The scripts read the key file instead. Please refresh or unset the env var.
 - The cities_without_events list includes military bases and very small places (Fort Irwin, Camp Pendleton Mainside, Casmalia, Desert Center). Consider marking them low-priority or expected-empty.
+
+## 5. Browser pass results (Dec 1, 2026)
+
+Read-only browser pass on the 42-row queue. Every row was dry-run first, then sent live through the intake API.
+
+### Applied updates (7)
+- **g18-29palms-holiday-festival**: moved from Dec 1 to **Tue Dec 15, 2026, 5–9pm, Freedom Plaza**. Source is the official City of Twentynine Palms Facebook post (https://www.facebook.com/cityof.twentyninepalms/posts/pfbid0a9sMJDp1M1Rig6G2rV323ojFWz3Etwf2T24UWoqzc9LohuThkBhTAyafyH3ZfmX9l). The city's own event page still says Dec 1 and has no postponement notice.
+- **whittier-holiday-tree-lighting**: moved from Dec 1 to **Dec 2** (city page: "NEW DATE! 12/02/2026 5:00 PM - 6:00 PM", City Hall).
+- **whittier-uptown-grand-illumination**: moved from Dec 5 to **Fri Dec 4, 5–7pm**, at Rick's Drive-In, and confirmed. Source is the whittieruptown.org/events calendar. The organizer calls it "Ricks Tree Lighting Grand Illumination" and doesn't mention "Holiday Sonata", so consider renaming it.
+- **el-segundo-tree-lighting**: confirmed, 3pm–7pm.
+- **pasadena-mayors-tree-lighting**: confirmed, 5pm–7pm.
+- **la-harbor-holiday-boat-parade**: confirmed, hours changed to 6pm–8pm.
+- **highland-park-christmas-parade**: confirmed, 1pm.
+
+### Needs Claude (the update call can't change a venue)
+- **inglewood-holiday-parade-tree-lighting**: the official calendar (https://www.cityofinglewood.org/Calendar.aspx?EID=11535) says "Holiday Tree Lighting Ceremony", **Tue Dec 8, 2026, 6–9pm, Grevillea Park, 231 S Grevillea Ave, Inglewood, CA 90301**, free. It doesn't mention a parade or the Kia Forum. Please move the date and venue, and consider removing "Parade" from the name.
+- **south-pasadena-tree-menorah-lighting**: a city press release (https://www.southpasadenaca.gov/News-articles/11-10-2026-City-of-South-Pasadena-to-Host-Holiday-Lighting-Ceremony-on-December-5) says **Sat Dec 5, 2026, 4–7pm, Library Park, 1115 El Centro St, South Pasadena, CA 91030**. Please move the date and venue.
+
+### No 2026 page (left unchanged)
+- **Colton Christmas Tree Lighting** (listed Dec 1): coltonca.gov has no tree-lighting event. The only related pages are Winter Wonderland (Sat Dec 12, 11am–1:30pm, Fleming Park, 525 N La Cadena Dr) and the downtown Christmas Parade. Consider retiring this event if nothing appears.
+- **Indio Christmas Tree Lighting** (listed Dec 4): the start URL is a 404. The only official page is the 2025 one (Dec 5, 2025, Towne St & Bliss Ave).
+- **Carpinteria Holiday Spirit Parade** (listed Dec 12): the organizer's URL is a 404. A search snippet says Sat Dec 12, 2026, 3pm, but I couldn't verify it on a live page.
+
+### New events published (4)
+- Benevente Light Show, 429 Benevente Dr, Oceanside, Dec 1–31: grok-benevente-light-show-050ea9
+- Salcedo Lights Spectacular, 12655 Izetta Ave, Downey, Dec 10–Jan 1: grok-salcedo-lights-spectacul-894170. The page doesn't give a ZIP; I added 90242 and it geocoded.
+- Breakfast with Santa, George E. Gordon Clubhouse, El Segundo, Dec 5, 9–11am, $15: grok-breakfast-with-santa-el-001622
+- Santa Maria Fairpark Holiday Market, Dec 12–13, noon–8pm: grok-santa-maria-fairpark-hol-07544a
+
+### Leads not published
+- **Aggregator-only** (I couldn't find the display's own 2026 page): Coleman Family Lights; 8866 Cassiopeia Way; Summers-Griswold (Riverside); Cherrywood Circle (Corona); 974 Governor St; 1138 W Cherry Dr; 1838 El Pico Dr; 2160 Reo Dr; Encinitas 11th St; Temecula Lights!
+- **No 2026 dates**: Palusso Family Light Show (Instagram says "Nightly 6–9pm starts 11/28" with no year); Lights on Quarter Horse (5596 Quarter Horse Cir, Oceanside, nightly 5–10pm, no 2026 dates); 1431 N Shaffer St, Orange (FB says "back for the 2026 season", no hours).
+- **Weak**: Kraklow Family Christmas Lights (33099 Sage Ct, Temecula). The hours on its FB page look old.
+- **Maps not out yet**: the Twentynine Palms home tour map; the Temecula holiday homes map (the city says it will be published the week of Dec 7); the Mission Viejo MVAC winners (2025 only).
+- **Duplicate**: Candy Cane Lane Shuttle. Candy Cane Lane El Segundo (ccl-es) is already mapped. The shuttle runs Dec 12–23, 4:30–10pm, from Recreation Park, Library Park and Sycamore Park. Consider adding that to the event's notes.
+- **No address**: North Park Winter Wonderland Fair (Dec 12, 12–4pm, North Park Mini Park, no street number or ZIP).
+- **Blocked**: Lily Rooftop NYE at the Carté Hotel (Cloudflare challenge).
+
+### Other notes
+- The Temecula city page says the Nov 30 tree lighting "has been canceled due to the weather", and Santa's Electric Light Parade is Fri Dec 4 at 7pm.
+- cityofwhittier.org briefly showed a bot-check page.
+- I didn't do the six social-sweep rows today.
