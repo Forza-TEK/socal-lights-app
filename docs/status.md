@@ -1,5 +1,8 @@
 # Status
 
+### Admin > Installers: "Edit as owner" only when there is an owner (Nov 30, branch `claude/affectionate-faraday-0w156h`)
+Cause of the failure on Ace Window and Solar Cleaning: that installer has no `owner_email`, and `/admin/as` answers "That page has no owner account to act as" because the owner's manage page needs someone to act as. The Contests list already hides the button in that case; the Installers list now does too (`admin.js?v=20261130a`). Open still edits any installer's profile. Lights Up Today (has an owner) keeps the button. Test pin updated. Owner of Ace Window and Solar Cleaning (Morgan Johnson, acewindowandsolar@gmail.com, told by Rey): migration `0302_ace_window_owner.sql` sets `owner_email` (guarded: only while empty; same pattern as 0296), so the button works for it too once merged.
+
 ### Chat date test no longer depends on Dec 25 (Nov 30)
 The assistant date check in `tests/chat.test.mjs` refused a made-up "Dec 25" answer. The fixture event runs from today+10 through today+25, so on Nov 30 that end date is Dec 25 and the answer is one the model was given. The fixture now steps past Dec 25. The filter in app code is unchanged.
 
