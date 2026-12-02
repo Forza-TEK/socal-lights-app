@@ -90,6 +90,24 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## 2026-12-01 (Grok intake)
+
+Focus categories: home-displays (kept because it is still thinnest by far, 156/250) and tree-lighting (rotated in; yesterday was home-displays + runs), plus an NYE share. Work order fetched with skip_attempted_days=7 and paged to the end: 328 confirm rows + 715 photo rows (1,043). I follow-crawled 676 stored URLs.
+
+Parent sources checked:
+- **Idyllwild-Pine Cove**: The Rustic Theatre (Santa at the Rustic) and Idyllwild Master Chorale. These are good parent sources for the empty city.
+- **Fillmore**: the Fillmore Lions Club Christmas event page; the Fillmore USD page is 403.
+- **Guadalupe**: the OLG church page is 403 and the city calendar had nothing usable.
+- **Oak View / Piru / Saticoy**: Ventura County Library branch calendars had nothing usable for the holidays.
+- **Temecula wine country**: the temeculawines.org event list. I scanned all holiday events; 4 new published (Wiens Santa Soiree, Europa Naughty List Lounge, Europa Snow Day, Raúl Ramírez Fiesta de Navidad). Breakfast with Santa at Europa, Elf-ish, Night in Norway, Very Country Christmas, Parisian NYE, Igloo and the Peltzer rink were already mapped. Jingle & Mingle is members-only and was skipped. Winery addresses come from /winery/<slug>/ pages.
+- **Hotel pass (tree lightings)**: Fairmont Miramar, La Valencia, Hotel Hermosa (published); Biltmore LA NYE (published); Carté Hotel / Lily Rooftop (403, queued).
+- **NYE**: Zachari Dunes, Hotel Californian, The Saguaro, Crowne Plaza Ventura and Agua Caliente were already mapped. EDR Hotel Palm Springs was skipped (adult resort, not family content).
+- **Home displays**: tackylighttour and bigredbulb. Dates there are auto-rolled, so nothing was published from them; 14 home leads are queued for the browser. One display with its own page was published (JZ Light Show, Long Beach). The Mission Viejo MVAC tour PDF is the 2025 edition only; the 2026 winners are expected around Dec 11.
+- **Lunar 2027**: no new official pages beyond what is already mapped.
+- **Storm Dec 1**: Apple Valley moved to Dec 3 (applied); Twentynine Palms reportedly moved to Dec 15 (news only, queued).
+
+Empty cities: 135 → 133 (Fillmore, Idyllwild-Pine Cove).
+
 ## 2026-11-30 (Grok intake)
 
 Focus categories: home-displays and runs (rotated from yesterday's lunar and light-shows), plus an NYE share. The Monday recurring re-check covered all 338 confirm rows (skip_attempted_days=0).
