@@ -1,6 +1,6 @@
 // POST /api/contest-remind — called daily by a GitHub workflow with the shared key (the same ALERT_CRON_KEY as the weekly email).
 // For each live contest it emails: when voting opens (entrants), and two days before voting closes (entrants and everyone who has voted).
-// Each reminder is sent once per contest (remind_open / remind_close). The day after voting ends it also emails the organizer to announce the winners (remind_announce).
+// Each reminder is sent once per contest (remind_open / remind_close). It also emails the organizer when entries have waited 3 and 7 days for approval (entry_remind). The day after voting ends it also emails the organizer to announce the winners (remind_announce).
 import { json, err, sameKey } from "../_lib/util.js";
 import { enqueueMail, drainMail } from "../_lib/mailbatch.js";
 import { logOp } from "../_lib/oplog.js";
@@ -50,6 +50,24 @@ export async function onRequestPost({ request, env }) {
       }
     } catch (e) { await logOp(env, "mail", `announce reminder for contest ${c.id} could not be queued (will retry tomorrow): ` + (e && e.message)); }
   }
+  // Entries waiting for the organizer's OK: one email once the oldest has waited 3 days, one more at 7 days (entry_remind remembers "<oldest entry id>:<round>"; a later batch starts over).
+  // Not once the winners are announced (entries are locked then). The entrant's own emails (approved, declined) are sent when the organizer acts, not here.
+  const waiting = { contests: 0, queued: 0 };
+  const open = (await env.DB.prepare("SELECT * FROM contests WHERE status = 'live' AND announced = 0 AND contact_email != ''").all()).results;
+  for (const c of open) {
+    try {
+      const w = await env.DB.prepare("SELECT COUNT(*) AS n, MIN(created_at) AS oldest_at FROM posts WHERE contest_id = ? AND status = 'pending'").bind(c.id).first();
+      if (!w || !w.n) continue;
+      const oldest = await env.DB.prepare("SELECT id FROM posts WHERE contest_id = ? AND status = 'pending' ORDER BY created_at, id LIMIT 1").bind(c.id).first();
+      const days = Math.floor((Date.now() - Date.parse(String(w.oldest_at).replace(" ", "T") + "Z")) / 86400000), round = days >= 7 ? 2 : days >= 3 ? 1 : 0;
+      if (!round || !oldest) continue;
+      const [prevId, prevRound] = String(c.entry_remind || "").split(":");
+      if (prevId === oldest.id && Number(prevRound) >= round) continue;
+      const n = await enqueueMail(env, [{ id: "entry_waiting_reminder", to: c.contact_email, dedupe: `entrywait:${c.id}:${oldest.id}:${round}`, vars: { contest: c.name, count: String(w.n), days: String(days), link: `https://socallights.app/c/${c.slug}/manage` } }]);
+      waiting.contests++; waiting.queued += n;
+      await env.DB.prepare("UPDATE contests SET entry_remind = ? WHERE id = ?").bind(`${oldest.id}:${round}`, c.id).run();
+    } catch (e) { await logOp(env, "mail", `entry reminder for contest ${c.id} could not be queued (will retry tomorrow): ` + (e && e.message)); }
+  }
   const sent = await drainMail(env);
-  return json({ contests: cs.length, queued, failed, announce, sent: sent.sent, retrying: sent.retrying });
+  return json({ contests: cs.length, queued, failed, announce, waiting, sent: sent.sent, retrying: sent.retrying });
 }
