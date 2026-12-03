@@ -88,18 +88,23 @@ export async function record(spec) {
   if (!DRY) texts.forEach((t, n) => { copyFileSync(`${cacheDir}/${keyOf(t)}.wav`, `${w}/wav/${n}.wav`); });
   const soft = KOKORO ? "highpass=f=60,loudnorm=I=-17:TP=-2:LRA=9" : "highpass=f=70,lowpass=f=7000,equalizer=f=250:t=q:w=1:g=2.5,equalizer=f=5000:t=q:w=1:g=-2,aecho=0.8:0.4:35:0.1,loudnorm=I=-17:TP=-2:LRA=9";
   const audio = plan.map(() => []); items.forEach((it, n) => { if (DRY) { audio[it.i][it.j] = { f: null, d: 0.3, text: it.text }; return; } const o = `${w}/wav/s${n}.wav`; execFileSync("ffmpeg", ["-v", "error", "-y", "-i", `${w}/wav/${n}.wav`, "-af", soft, "-ar", "44100", o]); audio[it.i][it.j] = { f: o, d: dur(o), text: it.text }; const cps = it.text.length / audio[it.i][it.j].d; if (it.text.length >= 25 && (cps < 8.5 || cps > 26)) throw new Error(`voice clip does not fit its text (${cps.toFixed(1)} characters a second): "${it.text.slice(0, 60)}"; delete its cached clip in ${cacheDir} and record again`); });
-  const vp = MOB ? { width: 360, height: 640 } : spec.phone ? { width: 390, height: 680 } : { width: 1280, height: 720 };
+  const SHOTMODE = process.env.SHOTS === "1" && process.env.DRY === "1"; // clean screens for a designer: 1280 x 720 (computer) and 390 x 844 at 2x = 780 x 1688 (phone), no cursor, ring or caption, a before and an after for each step
+  const vp = SHOTMODE ? (MOB || spec.phone ? { width: 390, height: 844 } : { width: 1280, height: 720 }) : MOB ? { width: 360, height: 640 } : spec.phone ? { width: 390, height: 680 } : { width: 1280, height: 720 };
   const br = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
-  const SC = MOB || spec.phone ? 3 : 2; // device pixels per CSS pixel: desktop frames are 2560x1440, phone frames 1170x2040
+  const SC = SHOTMODE ? (MOB || spec.phone ? 2 : 1) : MOB || spec.phone ? 3 : 2; // device pixels per CSS pixel: desktop frames are 2560x1440, phone frames 1170x2040
   const ctx = await br.newContext({ ...(spec.ua ? { userAgent: spec.ua } : {}), viewport: vp, deviceScaleFactor: SC, colorScheme: "light", hasTouch: MOB, isMobile: MOB, permissions: ["clipboard-read", "clipboard-write", ...(spec.geo && !spec.lateGeo ? ["geolocation"] : [])], geolocation: spec.geo });
   const until = Date.now() + 864e5;
   await ctx.addInitScript(`try{localStorage.setItem("socal-theme","light");${spec.welcome ? "" : 'localStorage.setItem("socal-welcomed","1");'}localStorage.setItem("socal-theme-until","${until}")}catch(e){}`);
+  if (SHOTMODE) await ctx.addInitScript(`(() => { const st = document.createElement("style"); st.textContent = "html[data-shot] #__cap,html[data-shot] #__cur,html[data-shot] #__hl,html[data-shot] #__rip{display:none!important}"; const add = () => { if (!document.head) return setTimeout(add, 20); document.head.appendChild(st); }; add(); })();`);
   await ctx.addInitScript(OVERLAY.replaceAll("__BOT__", MOB ? "150" : spec.phone ? "92" : "22") + (MOB ? MOBCSS : ""));
   for (const rt of spec.routes || (spec.route ? [spec.route] : [])) await ctx.route(rt.url, (r) => r.fulfill({ json: rt.json })); // e.g. hide the Turnstile widget locally, or stand in for the mail service
   if (spec.cookie) await ctx.addCookies([{ name: "scl_session", value: spec.cookie, url: BASE }]);
   if (spec.warm) { const wp = await ctx.newPage(); await wp.goto(BASE + "/", { waitUntil: "networkidle" }); await sleep(2500); await wp.reload({ waitUntil: "networkidle" }); await sleep(3000); await wp.close(); } // lets the app's offline cache fill, like a phone that has used the app before
   const page = await ctx.newPage();
   const h = new Helper(page); h.ctx = ctx; const marks = []; let poster = null;
+  const nn = (i) => String(i).padStart(2, "0");
+  // a clean screen: overlays hidden; add-flow pages (a Next or "Put it on the map" button) are taken full height so the button is never cut off
+  const shot = async (name) => { const full = (await page.locator("#nextbtn").count().catch(() => 0)) > 0; await page.evaluate(() => document.documentElement.setAttribute("data-shot", "1")).catch(() => {}); await sleep(120); await page.screenshot({ path: `${w}/${name}.png`, fullPage: full }).catch(() => {}); await page.evaluate(() => document.documentElement.removeAttribute("data-shot")).catch(() => {}); return full; };
   const card = (c) => page.evaluate((c) => { const o = document.getElementById("__card"); if (o) o.remove(); if (!c) return; const d = document.createElement("div"); d.id = "__card"; d.innerHTML = `<img src="/img/badge-160.webp" alt=""><div class="wm">SoCal <b>Lights</b></div><div class="ey">${c.ey}</div><h1>${c.title}</h1>${c.urlbar ? `<div class="ub"><svg viewBox="0 0 24 24" fill="none" stroke="#6b6760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${c.urlbar}</div>` : ""}<p>${c.sub || ""}</p>${c.list ? `<ul>${c.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`; document.body.appendChild(d); }, c);
   await page.goto(BASE + (spec.start || "/"), { waitUntil: "networkidle" }); await sleep(spec.start === "/" ? 4500 : 600); // the map needs a moment to draw its tiles
   await card(spec.steps[0] && spec.steps[0].card ? { ...spec.steps[0].card, first: true } : null); // the first thing on screen is the title card, never the loading map
@@ -120,6 +125,7 @@ export async function record(spec) {
     const end = t0 + 0.4 + (A?.d || 0) + (B ? 0.1 : (s.pad ?? 0.5));
     await sleep(900);
     if (s.pre) await s.pre(page, h);
+    if (SHOTMODE && !s.card) await shot(`s${nn(i)}-before`);
     if (s.do) { try { await s.do(page, h); } catch (e) { await page.screenshot({ path: `${w}/fail-${i}.png` }); throw e; } }
     if (MOB && s.target && s.optional && await page.evaluate(() => { const p = document.querySelector(".panel"); return !!p && p.getBoundingClientRect().top > innerHeight * 0.45; })) { await h.click('#bnav [data-tab="events"]', { after: 1200 }); }
     if (process.env.DBG && s.optional) console.log('optional', i, await page.evaluate(() => { const p = document.querySelector('.panel'); return p ? p.getBoundingClientRect().top + ' / ' + innerHeight : 'nopanel'; }), await page.locator(s.target).count());
@@ -128,8 +134,8 @@ export async function record(spec) {
     { const bad = await page.evaluate(() => [...document.querySelectorAll(".err, [role=alert]")].filter((e) => e.offsetParent && /couldn.t|can.t|didn.t|enter a |should |invalid|wrong|try again|isn.t|not allowed|too many/i.test(e.textContent)).map((e) => e.textContent.trim()).join(" | ")).catch(() => ""); if (bad) { await page.screenshot({ path: `${w}/error-${i}.png` }); throw new Error(`The page showed an error on step ${i} (${s.cap || "card"}): ${bad}`); } } // a recording must never show a failed action
     if (s.poster) poster = T();
     const left = end - T(); if (left > 0) await sleep(left * 1000);
-    if (s.target) { await sleep(250); if (s.beforeClick) await s.beforeClick(page, h); await h.click(s.target, { after: 0 }); await page.evaluate(() => { const c = document.getElementById("__cap"); if (c) c.remove(); }).catch(() => {}); await sleep(s.after ?? 1500); } // the caption goes the moment the screen changes, so it never describes the old screen
-    if (process.env.SHOTS) await page.screenshot({ path: `${w}/s${String(i).padStart(2, '0')}.png` }).catch(() => {});
+    if (s.target) { await sleep(250); if (s.beforeClick) await s.beforeClick(page, h); if (SHOTMODE) { try { const bx = await page.locator(s.target).first().boundingBox(), sy = await page.evaluate(() => scrollY); const full = (await page.locator("#nextbtn").count()) > 0; writeFileSync(`${w}/s${nn(i)}.json`, JSON.stringify({ target: String(s.target), viewport: vp, full_page: full, box_in_image: bx ? { x: Math.round(bx.x), y: Math.round(bx.y + (full ? sy : 0)), width: Math.round(bx.width), height: Math.round(bx.height) } : null })); } catch {} } await h.click(s.target, { after: 0 }); await page.evaluate(() => { const c = document.getElementById("__cap"); if (c) c.remove(); }).catch(() => {}); await sleep(s.after ?? 1500); } // the caption goes the moment the screen changes, so it never describes the old screen
+    if (SHOTMODE) await shot(`s${nn(i)}`); else if (process.env.SHOTS) await page.screenshot({ path: `${w}/s${nn(i)}.png` }).catch(() => {});
     if (s.post) { try { await s.post(page, h); } catch (e) { await page.screenshot({ path: `${w}/fail-post-${i}.png` }); throw e; } }
     if (B) { const tb = T() + 0.3; marks.push({ t: tb, f: B.f, d: B.d, text: B.text }); const left2 = tb + B.d + (s.pad ?? 0.5) - T(); if (left2 > 0) await sleep(left2 * 1000); } // the explanation after the tap is spoken over the new screen
   }
