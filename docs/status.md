@@ -2221,3 +2221,8 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 
 ## Auto zoom to Near me on the first visit
 - First visit in a browser (location neither allowed nor refused): the page asks for location once, right away, and the map opens on about a 10-mile area around the person if they allow. Asked once only (`socal-near-asked` in localStorage), so a "no" is never nagged again; the Near me chip and the locate button still work. Already allowed: zooms quietly as before. Never for a shared link or a plan someone sent; the old welcome card is skipped once we asked. Checked in Chromium with a faked location API (allow, second visit, shared link, deny). The real browser prompt and the iPhone app (native prompt) have not been seen. app.js `?v=20261128f`.
+
+## Claude Design handoff packs for all 44 tutorials (2026-12-03)
+- `scripts/tutorials/handoff-pack.mjs` builds, per video, a storyboard (JSON and table), the narration and real screens (computer 1280 wide, phone 780 wide, before and after, full height on Next pages, tap boxes in image pixels). `docs/claude-design/HANDOFF-all-tutorials.md` is the brief for the Claude Design session. Six zips were handed to the owner (Run a contest is two parts). Brand files unchanged since the pilot.
+- Recorder changes: `SHOTS=1` screen mode, the new first-visit steps (browser location prompt, then distances), per-video fixes for the new app (judge buttons, ownership checkbox, video link box, More menu).
+- Known: sponsor phone version partial; narration is the live recorder script plus fixes, not approved wording; some videos are over the 2:30 target; live videos still show the old first-visit flow. Next: owner approves narration, then re-record with corrected scripts.
