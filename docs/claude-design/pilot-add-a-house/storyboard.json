@@ -1,0 +1,165 @@
+{
+  "video": "post-house",
+  "title": "Show off your home",
+  "subtitle": "Put your lights on the map",
+  "group": "Post events and homes",
+  "narration_status": "PROPOSED: rewritten from the live app (2026-12-03); owner approves before recording",
+  "estimated_seconds": 125,
+  "voice": "Kokoro af_heart; say 'SO-cal Lights dot app'; short pause after 'free'",
+  "scenes": [
+    {
+      "id": "title",
+      "screen": null,
+      "narration": "In this video, you will put your home on the map, so families can find your lights. You need to be signed in, and we already are.",
+      "onscreen": "Show off your home",
+      "label": "POST EVENTS AND HOMES",
+      "sub": "Put your lights on the map",
+      "design": "Title scene: logo, small spaced-out label above a big light headline, subtitle. Soft fade in.",
+      "words": 27,
+      "seconds_estimate": 11.8
+    },
+    {
+      "id": "add",
+      "screen": "02-add-choices",
+      "narration": "On the map, tap Add, then A lighting display. It is for your own home, or one you decorated for a customer.",
+      "onscreen": "Tap Add, then A lighting display",
+      "label": "STEP 1",
+      "sub": "",
+      "design": "Real map screen with the + Add button in the top bar highlighted (screen 01), then the Add choices screen (02) with 'A lighting display' highlighted. Zoom to the highlighted item.",
+      "words": 22,
+      "seconds_estimate": 9.8
+    },
+    {
+      "id": "who",
+      "screen": "03-who-is-posting",
+      "narration": "Tap A homeowner, then Next. A professional installer is for a home your company did.",
+      "onscreen": "A homeowner",
+      "label": "STEP 2",
+      "sub": "Who is posting?",
+      "design": "Two option cards; highlight A homeowner, show the Next button press.",
+      "words": 15,
+      "seconds_estimate": 7.0
+    },
+    {
+      "id": "name",
+      "screen": "04-name",
+      "narration": "Type the name to show, like the Kim family. It does not have to be your full name.",
+      "onscreen": "The Kim family",
+      "label": "STEP 3",
+      "sub": "Name to show",
+      "design": "Typing animation in the field; the live preview card on the right updates as it types (real feature: 'This is how it will look to people').",
+      "words": 18,
+      "seconds_estimate": 8.2
+    },
+    {
+      "id": "installer",
+      "screen": "05-company-installed",
+      "narration": "Did a company install your lights? We did it ourselves, so tap No, then Next.",
+      "onscreen": "No, I put them up myself",
+      "label": "STEP 4",
+      "sub": "Did a professional install your lights?",
+      "design": "Two option cards; highlight No.",
+      "words": 15,
+      "seconds_estimate": 7.0
+    },
+    {
+      "id": "season",
+      "screen": "06-season",
+      "narration": "Pick the season your lights are for. Tap Thanksgiving and Christmas Lights.",
+      "onscreen": "Thanksgiving & Christmas Lights",
+      "label": "STEP 5",
+      "sub": "Which season is this display for?",
+      "design": "List of six seasons; highlight the last one.",
+      "words": 12,
+      "seconds_estimate": 5.8
+    },
+    {
+      "id": "about",
+      "screen": "07-about",
+      "narration": "Give the display a name, and tell families what makes it special, like the music or the number of lights.",
+      "onscreen": "Kim Family Christmas Lights",
+      "label": "STEP 6",
+      "sub": "Tell us about the display",
+      "design": "Two fields typing in; preview card shows the text.",
+      "words": 20,
+      "seconds_estimate": 9.0
+    },
+    {
+      "id": "address",
+      "screen": "08-address",
+      "narration": "Add the address. This is where the pin goes, and visitors see it, so only add a home you want people to visit.",
+      "onscreen": "460 Maple Street, Irvine 92602",
+      "label": "STEP 7",
+      "sub": "Where is it?",
+      "design": "City, street and ZIP fill in.",
+      "words": 23,
+      "seconds_estimate": 10.2
+    },
+    {
+      "id": "permission",
+      "screen": "09-address-confirmed",
+      "narration": "Tick the box to confirm this is your home, or that you have the owner's permission. You cannot go on without it.",
+      "onscreen": "This is my home, or I have its owner's permission",
+      "label": "STEP 7",
+      "sub": "",
+      "design": "Zoom to the checkbox; tick animation; Next button becomes usable. NOTE: the live tutorial skips this step; the app requires it (since 2026-11-26).",
+      "words": 22,
+      "seconds_estimate": 9.8
+    },
+    {
+      "id": "visit",
+      "screen": "10-plan-a-visit",
+      "narration": "Say when the lights are on and how to see them: drive by, walk by, or both. Parking and wheelchair access are optional.",
+      "onscreen": "5 to 10 pm nightly. Drive or walk.",
+      "label": "STEP 8",
+      "sub": "Help families plan their visit",
+      "design": "Fields fill; option tile 'Drive or walk' selected; parking options visible.",
+      "words": 23,
+      "seconds_estimate": 10.2
+    },
+    {
+      "id": "photos",
+      "screen": "12-photos-added",
+      "narration": "Add photos, up to eight, taken at night with the lights on. The first photo is the cover on the map. You can add a short video too.",
+      "onscreen": "Photos: the first is the cover",
+      "label": "STEP 9",
+      "sub": "Add photos",
+      "design": "Empty drop area (screen 11), then two photos appear with COVER on the first (screen 12).",
+      "words": 28,
+      "seconds_estimate": 12.2
+    },
+    {
+      "id": "review",
+      "screen": "13-review-put-it-on-the-map",
+      "narration": "Check everything, and tap Edit to change anything. Then tap Put it on the map. It usually goes live right away. If it is held for a quick check, it appears once the owner has looked it over.",
+      "onscreen": "Put it on the map",
+      "label": "LAST STEP",
+      "sub": "Check everything, then send it",
+      "design": "Summary list with Edit links; the Put it on the map button pulses. Do NOT submit in the video.",
+      "words": 38,
+      "seconds_estimate": 16.2
+    },
+    {
+      "id": "recap",
+      "screen": null,
+      "narration": "That is how you put your home on the map.",
+      "onscreen": "That's it",
+      "label": "RECAP",
+      "sub": "",
+      "design": "Recap scene: four short lines slide in one at a time with arrows or check marks.",
+      "words": 10,
+      "seconds_estimate": 5.0
+    },
+    {
+      "id": "next",
+      "screen": null,
+      "narration": "Next: find lights near me.",
+      "onscreen": "Next: Find lights near me",
+      "label": "NEXT",
+      "sub": "Use the map, filters, seasons and All seasons to find what is on near you",
+      "design": "Next-up scene.",
+      "words": 5,
+      "seconds_estimate": 3.0
+    }
+  ]
+}
