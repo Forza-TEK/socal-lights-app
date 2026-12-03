@@ -67,6 +67,10 @@ for (const g of tut.groups) {
     index.push({ id: v.id, file: spec.file, group: g.title, groupId: g.id, title: v.title, scenes: scenes.length, screens: shotsFound, estimated_seconds: Math.round(t), dir: dir.slice(out.length + 1) });
   }
 }
-writeFileSync(`${out}/index.json`, JSON.stringify(index, null, 2));
+// several runs can fill one folder (screens of different videos may sit in different dry-run folders): keep the entries of earlier runs, in the order of tutorials.json
+const old = existsSync(`${out}/index.json`) ? JSON.parse(readFileSync(`${out}/index.json`, "utf8")) : [], byId = new Map(old.map((x) => [x.id, x]));
+for (const x of index) byId.set(x.id, x);
+const order = tut.groups.flatMap((g) => g.videos.map((v) => v.id));
+writeFileSync(`${out}/index.json`, JSON.stringify([...byId.values()].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)), null, 2));
 console.log(index.length, "videos;", index.filter((x) => x.error).length, "without a spec;", index.reduce((a, x) => a + (x.screens || 0), 0), "screens");
 process.exit(0);
