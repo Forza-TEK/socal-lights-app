@@ -3,6 +3,7 @@
 Part of `docs/claude-design-video-plan.md` (Phase 1 and 2). Video: `showcase`, file `post-house`, title "Show off your home", group "Post events and homes".
 
 ## What is in this folder
+- `HANDOFF-claude-design.md`: **the one file to give a Claude Design session** (with the `screens/` folder and `brand/`). It has the goal, deliverables, hard rules, look and feel, and every scene.
 - `storyboard.md` and `storyboard.json`: 14 scenes with proposed narration, what appears on screen, which real screen goes with it, and a design note. About 2:05 long.
 - `narration.txt`: the narration alone, one scene per paragraph.
 - `screens/`: real screens of the app, captured from the code running locally with invented demo data (signed in as a made-up homeowner). `desktop-*` are 1280x720; `phone-*` are 390x844 at 2x. Numbered in the order they appear.
