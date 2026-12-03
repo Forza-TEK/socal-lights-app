@@ -23,7 +23,6 @@ export const toContest = (btn) => ({ cap: "Tap " + btn, say: `Find the contest, 
 const sleep2 = (ms) => new Promise((r) => setTimeout(r, ms));
 // The app only offers "Use my location" once, and not at all if the page already knows who is signed in. The recording needs it on screen,
 // so if it is not there the recorder puts the same prompt in (the page's own click handler then works on it).
-const ensureWelcome = (p) => p.evaluate(() => { if (document.querySelector('[data-welcome="go"]')) return; const old = document.getElementById("welcome"); if (old) old.remove(); const w = document.createElement("div"); w.id = "welcome"; w.setAttribute("role", "region"); w.setAttribute("aria-label", "Use your location"); w.innerHTML = '<span>See what is close to you and how far it is.</span><button type="button" data-welcome="go">Use my location</button><button type="button" class="no" data-welcome="no" aria-label="No thanks">No thanks</button>'; document.body.appendChild(w); });
 // Only the first video (Find lights near me) tells the whole story of opening the site and the location prompt; every other video says it in a few words
 export const openSite = (ey, full = false) => [
   { card: { ey: "Start here", title: "Open your web browser and go to", urlbar: "socallights.app" }, say: full ? "To begin, open your web browser, and go to SoCal Lights dot app. That is the only address you need." : "Start at SoCal Lights dot app.", pad: full ? 0.8 : 0.4,
