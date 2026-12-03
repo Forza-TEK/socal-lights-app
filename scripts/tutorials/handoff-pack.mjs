@@ -8,6 +8,7 @@
 // with the account-menu rewrite the recorder applies. Writes <outDir>/<group>/<video-file>/{storyboard.json, storyboard.md, narration.txt, screens/}.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { S } from "./videos.mjs";
 import "./videos2.mjs";
 import { accountMenuSteps } from "./record.mjs";
@@ -20,7 +21,9 @@ const words = (t) => String(t || "").split(/\s+/).filter(Boolean).length;
 const nn = (i) => String(i).padStart(2, "0");
 const code = (s) => [s.pre, s.post, s.beforeClick, s.do].map((f) => String(f || "")).join(" ");
 const special = (s) => s.mail ? "mock email (the recorder draws the app's real email text inside a made-up inbox)" : /showSheet/.test(code(s)) ? "printed sample sheet (a picture of the real print layout)" : /showPerm/.test(code(s)) ? "browser location prompt (drawn by the recorder, because a browser's own prompt cannot be captured)" : "";
-const jpg = (src, dst) => { const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-q:v", "4", dst]); return r.status === 0; };
+const jpg = (src, dst) => { const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-q:v", "5", dst]); return r.status === 0; };
+const md5 = (f) => createHash("md5").update(readFileSync(f)).digest("hex");
+const size = (f) => { const r = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", f], { encoding: "utf8" }); const [w, h] = String(r.stdout).trim().split(",").map(Number); return { width: w, height: h }; };
 const index = [];
 for (const g of tut.groups) {
   for (const v of g.videos) {
@@ -31,10 +34,12 @@ for (const g of tut.groups) {
     const dir = `${out}/${g.id}-${g.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/${spec.file}`;
     mkdirSync(`${dir}/screens`, { recursive: true });
     let t = 0, shotsFound = 0;
-    const scenes = steps.map((s, i) => {
+    // silent steps (no narration, no caption, no card: the recorder's optional "Show all" tap) are not scenes; scenes are numbered in order, and scene n uses screens numbered n - 1
+    const kept = steps.map((s, i) => ({ s, i })).filter(({ s }) => s.say || s.cap || s.card);
+    const scenes = kept.map(({ s, i: src }, i) => {
       const say = s.say || "";
       const dur = Math.round((words(say) / 2.5 + 1.0) * 10) / 10 || 1.5;
-      const sc = { n: i + 1, kind: s.card ? (i === 0 ? "title" : s.card.list ? "recap" : "card") : "screen",
+      const sc = { n: i + 1, kind: s.card ? (src === 0 ? "title" : s.card.list ? "recap" : "card") : "screen",
         headline: s.card ? strip(s.card.title) : (s.cap || ""), label: s.card ? (s.card.ey || "") : "", sub: s.card ? strip(s.card.sub || (s.card.list || []).join(" · ")) : "",
         list: s.card && s.card.list ? s.card.list : undefined, narration: say, start: Math.round(t * 10) / 10, seconds_estimate: dur,
         special: special(s) || undefined, screens: {}, tap: {} };
@@ -42,9 +47,13 @@ for (const g of tut.groups) {
       if (!s.card) for (const kind of ["desktop", "phone"]) {
         const d = dirs[kind] && `${dirs[kind]}/${v.id}`; if (!d) continue;
         const files = {};
-        for (const [which, name, outName] of [["after", `s${nn(i)}.png`, `${kind}-${nn(i)}.jpg`], ["before", `s${nn(i)}-before.png`, `${kind}-${nn(i)}-before.jpg`]]) if (existsSync(`${d}/${name}`) && jpg(`${d}/${name}`, `${dir}/screens/${outName}`)) { files[which] = `screens/${outName}`; shotsFound++; }
+        for (const [which, name, outName] of [["after", `s${nn(src)}.png`, `${kind}-${nn(i)}.jpg`], ["before", `s${nn(src)}-before.png`, `${kind}-${nn(i)}-before.jpg`]]) {
+          if (!existsSync(`${d}/${name}`)) continue;
+          if (which === "before" && files.after && existsSync(`${d}/s${nn(src)}.png`) && md5(`${d}/${name}`) === md5(`${d}/s${nn(src)}.png`)) { files.before = files.after; continue; } // nothing changed in this step: one file serves as both
+          if (jpg(`${d}/${name}`, `${dir}/screens/${outName}`)) { files[which] = `screens/${outName}`; shotsFound++; }
+        }
         if (Object.keys(files).length) sc.screens[kind] = files;
-        if (existsSync(`${d}/s${nn(i)}.json`)) { try { const j = JSON.parse(readFileSync(`${d}/s${nn(i)}.json`, "utf8")); sc.tap[kind] = { selector: j.target, box_in_image: j.box_in_image, image_size: j.viewport, full_page_image: j.full_page }; } catch {} }
+        if (existsSync(`${d}/s${nn(src)}.json`)) { try { const j = JSON.parse(readFileSync(`${d}/s${nn(src)}.json`, "utf8")); const im = files.after ? size(`${dir}/${files.after}`) : j.viewport, k = im.width / j.viewport.width, b = j.box_in_image; sc.tap[kind] = { selector: j.target, box_in_image: b ? { x: Math.round(b.x * k), y: Math.round(b.y * k), width: Math.round(b.width * k), height: Math.round(b.height * k) } : null, image_size: im, full_page_image: j.full_page }; } catch {} }
       }
       if (!Object.keys(sc.screens).length) delete sc.screens; if (!Object.keys(sc.tap).length) delete sc.tap;
       return sc;
