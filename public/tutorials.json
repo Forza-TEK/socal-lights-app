@@ -593,14 +593,14 @@
           "title": "Sponsor your installer company",
           "desc": "Banner, Top of the list, or both: pick your company, check the dates, and stop at the secure payment page.",
           "url": "/tutorials/sponsors-sponsor.mp4",
-          "length": "2:39",
+          "length": "2:29",
           "captions": "/tutorials/sponsors-sponsor.vtt",
           "poster": "/tutorials/sponsors-sponsor.jpg",
           "mobile": {
             "url": "/tutorials/sponsors-sponsor-mobile.mp4",
             "poster": "/tutorials/sponsors-sponsor-mobile.jpg",
             "captions": "/tutorials/sponsors-sponsor-mobile.vtt",
-            "length": "2:39"
+            "length": "2:29"
           }
         }
       ]
