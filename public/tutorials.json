@@ -10,14 +10,14 @@
           "title": "Find lights near me",
           "desc": "Use your location, the seasons, city search and filters to find what is on near you.",
           "url": "/tutorials/find-map.mp4",
-          "length": "2:55",
+          "length": "2:29",
           "captions": "/tutorials/find-map.vtt",
           "poster": "/tutorials/find-map.jpg",
           "mobile": {
             "url": "/tutorials/find-map-mobile.mp4",
             "poster": "/tutorials/find-map-mobile.jpg",
             "captions": "/tutorials/find-map-mobile.vtt",
-            "length": "2:54"
+            "length": "2:29"
           }
         },
         {
@@ -25,14 +25,14 @@
           "title": "Plan a night of lights",
           "desc": "Save favorites, build a route and share it.",
           "url": "/tutorials/find-night.mp4",
-          "length": "2:37",
+          "length": "2:20",
           "captions": "/tutorials/find-night.vtt",
           "poster": "/tutorials/find-night.jpg",
           "mobile": {
             "url": "/tutorials/find-night-mobile.mp4",
             "poster": "/tutorials/find-night-mobile.jpg",
             "captions": "/tutorials/find-night-mobile.vtt",
-            "length": "2:28"
+            "length": "2:20"
           }
         },
         {
@@ -40,14 +40,14 @@
           "title": "Get the weekly lights email",
           "desc": "Sign up for the weekly email and unsubscribe any time.",
           "url": "/tutorials/find-email.mp4",
-          "length": "1:30",
+          "length": "1:26",
           "captions": "/tutorials/find-email.vtt",
           "poster": "/tutorials/find-email.jpg",
           "mobile": {
             "url": "/tutorials/find-email-mobile.mp4",
             "poster": "/tutorials/find-email-mobile.jpg",
             "captions": "/tutorials/find-email-mobile.vtt",
-            "length": "1:31"
+            "length": "1:26"
           }
         },
         {
@@ -55,14 +55,14 @@
           "title": "Get the SoCal Lights app",
           "desc": "Get the free iPhone and iPad app on the App Store, then use the map, hearts, and Route these. The same steps work on the website.",
           "url": "/tutorials/find-app.mp4",
-          "length": "1:44",
+          "length": "1:38",
           "captions": "/tutorials/find-app.vtt",
           "poster": "/tutorials/find-app.jpg",
           "mobile": {
             "url": "/tutorials/find-app-mobile.mp4",
             "poster": "/tutorials/find-app-mobile.jpg",
             "captions": "/tutorials/find-app-mobile.vtt",
-            "length": "1:43"
+            "length": "1:38"
           }
         },
         {
@@ -70,14 +70,14 @@
           "title": "Find a contest to vote in or enter",
           "desc": "Live now, Mine and Past results, and the Enter or vote button on a map card.",
           "url": "/tutorials/find-contests.mp4",
-          "length": "1:55",
+          "length": "1:46",
           "captions": "/tutorials/find-contests.vtt",
           "poster": "/tutorials/find-contests.jpg",
           "mobile": {
             "url": "/tutorials/find-contests-mobile.mp4",
             "poster": "/tutorials/find-contests-mobile.jpg",
             "captions": "/tutorials/find-contests-mobile.vtt",
-            "length": "1:53"
+            "length": "1:46"
           }
         },
         {
@@ -85,14 +85,14 @@
           "title": "Find professionally installed homes",
           "desc": "Use the Professionally installed filter, then open an installer's profile.",
           "url": "/tutorials/find-pro.mp4",
-          "length": "1:27",
+          "length": "1:20",
           "captions": "/tutorials/find-pro.vtt",
           "poster": "/tutorials/find-pro.jpg",
           "mobile": {
             "url": "/tutorials/find-pro-mobile.mp4",
             "poster": "/tutorials/find-pro-mobile.jpg",
             "captions": "/tutorials/find-pro-mobile.vtt",
-            "length": "1:27"
+            "length": "1:20"
           }
         },
         {
@@ -102,12 +102,12 @@
           "captions": "/tutorials/find-calendar-share.vtt",
           "url": "/tutorials/find-calendar-share.mp4",
           "poster": "/tutorials/find-calendar-share.jpg",
-          "length": "1:30",
+          "length": "1:28",
           "mobile": {
             "url": "/tutorials/find-calendar-share-mobile.mp4",
             "poster": "/tutorials/find-calendar-share-mobile.jpg",
             "captions": "/tutorials/find-calendar-share-mobile.vtt",
-            "length": "1:29"
+            "length": "1:28"
           }
         },
         {
@@ -117,12 +117,12 @@
           "captions": "/tutorials/find-location.vtt",
           "url": "/tutorials/find-location.mp4",
           "poster": "/tutorials/find-location.jpg",
-          "length": "1:44",
+          "length": "1:26",
           "mobile": {
             "url": "/tutorials/find-location-mobile.mp4",
             "poster": "/tutorials/find-location-mobile.jpg",
             "captions": "/tutorials/find-location-mobile.vtt",
-            "length": "1:42"
+            "length": "1:26"
           }
         },
         {
@@ -132,12 +132,12 @@
           "captions": "/tutorials/find-pricing.vtt",
           "url": "/tutorials/find-pricing.mp4",
           "poster": "/tutorials/find-pricing.jpg",
-          "length": "2:14",
+          "length": "2:09",
           "mobile": {
             "url": "/tutorials/find-pricing-mobile.mp4",
             "poster": "/tutorials/find-pricing-mobile.jpg",
             "captions": "/tutorials/find-pricing-mobile.vtt",
-            "length": "2:15"
+            "length": "2:09"
           }
         }
       ]
@@ -152,14 +152,14 @@
           "title": "Enter your home in a contest",
           "desc": "Sign in, add photos, your address and agree to the rules.",
           "url": "/tutorials/enter.mp4",
-          "length": "2:54",
+          "length": "2:38",
           "captions": "/tutorials/enter.vtt",
           "poster": "/tutorials/enter.jpg",
           "mobile": {
             "url": "/tutorials/enter-mobile.mp4",
             "poster": "/tutorials/enter-mobile.jpg",
             "captions": "/tutorials/enter-mobile.vtt",
-            "length": "2:49"
+            "length": "2:38"
           }
         },
         {
@@ -169,12 +169,12 @@
           "captions": "/tutorials/enter-city-home.vtt",
           "url": "/tutorials/enter-city-home.mp4",
           "poster": "/tutorials/enter-city-home.jpg",
-          "length": "1:32",
+          "length": "1:28",
           "mobile": {
             "url": "/tutorials/enter-city-home-mobile.mp4",
             "poster": "/tutorials/enter-city-home-mobile.jpg",
             "captions": "/tutorials/enter-city-home-mobile.vtt",
-            "length": "1:32"
+            "length": "1:28"
           }
         },
         {
@@ -182,14 +182,14 @@
           "title": "Edit or withdraw your entry",
           "desc": "Change your entry's name and description, or take it out.",
           "url": "/tutorials/edit-entry.mp4",
-          "length": "1:33",
+          "length": "1:23",
           "captions": "/tutorials/edit-entry.vtt",
           "poster": "/tutorials/edit-entry.jpg",
           "mobile": {
             "url": "/tutorials/edit-entry-mobile.mp4",
             "poster": "/tutorials/edit-entry-mobile.jpg",
             "captions": "/tutorials/edit-entry-mobile.vtt",
-            "length": "1:31"
+            "length": "1:23"
           }
         },
         {
@@ -197,14 +197,14 @@
           "title": "Your profile: drafts, contests, badges and your account",
           "desc": "Drafts, contests, badges and deleting your account.",
           "url": "/tutorials/profile.mp4",
-          "length": "2:20",
+          "length": "2:10",
           "captions": "/tutorials/profile.vtt",
           "poster": "/tutorials/profile.jpg",
           "mobile": {
             "url": "/tutorials/profile-mobile.mp4",
             "poster": "/tutorials/profile-mobile.jpg",
             "captions": "/tutorials/profile-mobile.vtt",
-            "length": "2:21"
+            "length": "2:10"
           }
         }
       ]
@@ -219,14 +219,14 @@
           "title": "Vote in a contest",
           "desc": "Use the category tabs, pick one favorite in each, and share the contest.",
           "url": "/tutorials/vote.mp4",
-          "length": "2:07",
+          "length": "1:56",
           "captions": "/tutorials/vote.vtt",
           "poster": "/tutorials/vote.jpg",
           "mobile": {
             "url": "/tutorials/vote-mobile.mp4",
             "poster": "/tutorials/vote-mobile.jpg",
             "captions": "/tutorials/vote-mobile.vtt",
-            "length": "2:04"
+            "length": "1:56"
           }
         },
         {
@@ -234,14 +234,14 @@
           "title": "Judge a contest",
           "desc": "Open your judge link, score each home, and recuse yourself when you know the household.",
           "url": "/tutorials/judge.mp4",
-          "length": "2:01",
+          "length": "1:52",
           "captions": "/tutorials/judge.vtt",
           "poster": "/tutorials/judge.jpg",
           "mobile": {
             "url": "/tutorials/judge-mobile.mp4",
             "poster": "/tutorials/judge-mobile.jpg",
             "captions": "/tutorials/judge-mobile.vtt",
-            "length": "2:01"
+            "length": "1:52"
           }
         }
       ]
@@ -256,14 +256,14 @@
           "title": "Create a contest with Quick start",
           "desc": "The short setup: seven screens.",
           "url": "/tutorials/run-quick.mp4",
-          "length": "4:54",
+          "length": "4:32",
           "captions": "/tutorials/run-quick.vtt",
           "poster": "/tutorials/run-quick.jpg",
           "mobile": {
             "url": "/tutorials/run-quick-mobile.mp4",
             "poster": "/tutorials/run-quick-mobile.jpg",
             "captions": "/tutorials/run-quick-mobile.vtt",
-            "length": "4:53"
+            "length": "4:32"
           }
         },
         {
@@ -271,14 +271,14 @@
           "title": "Create a contest with Customize",
           "desc": "Judges, prizes, categories, vote counts and your own rules.",
           "url": "/tutorials/run-custom.mp4",
-          "length": "7:07",
+          "length": "6:38",
           "captions": "/tutorials/run-custom.vtt",
           "poster": "/tutorials/run-custom.jpg",
           "mobile": {
             "url": "/tutorials/run-custom-mobile.mp4",
             "poster": "/tutorials/run-custom-mobile.jpg",
             "captions": "/tutorials/run-custom-mobile.vtt",
-            "length": "7:05"
+            "length": "6:38"
           }
         },
         {
@@ -286,14 +286,14 @@
           "title": "Contest passes: what running a contest costs",
           "desc": "What the pass picker shows when you run a contest, and how to choose a pass.",
           "url": "/tutorials/run-passes.mp4",
-          "length": "4:16",
+          "length": "3:53",
           "captions": "/tutorials/run-passes.vtt",
           "poster": "/tutorials/run-passes.jpg",
           "mobile": {
             "url": "/tutorials/run-passes-mobile.mp4",
             "poster": "/tutorials/run-passes-mobile.jpg",
             "captions": "/tutorials/run-passes-mobile.vtt",
-            "length": "4:13"
+            "length": "3:53"
           }
         },
         {
@@ -303,12 +303,12 @@
           "captions": "/tutorials/run-pass-app.vtt",
           "url": "/tutorials/run-pass-app.mp4",
           "poster": "/tutorials/run-pass-app.jpg",
-          "length": "3:54",
+          "length": "3:30",
           "mobile": {
             "url": "/tutorials/run-pass-app-mobile.mp4",
             "poster": "/tutorials/run-pass-app-mobile.jpg",
             "captions": "/tutorials/run-pass-app-mobile.vtt",
-            "length": "3:53"
+            "length": "3:30"
           }
         },
         {
@@ -318,12 +318,12 @@
           "captions": "/tutorials/run-founder.vtt",
           "url": "/tutorials/run-founder.mp4",
           "poster": "/tutorials/run-founder.jpg",
-          "length": "1:59",
+          "length": "1:53",
           "mobile": {
             "url": "/tutorials/run-founder-mobile.mp4",
             "poster": "/tutorials/run-founder-mobile.jpg",
             "captions": "/tutorials/run-founder-mobile.vtt",
-            "length": "1:57"
+            "length": "1:53"
           }
         },
         {
@@ -333,12 +333,12 @@
           "captions": "/tutorials/run-logo.vtt",
           "url": "/tutorials/run-logo.mp4",
           "poster": "/tutorials/run-logo.jpg",
-          "length": "1:46",
+          "length": "1:42",
           "mobile": {
             "url": "/tutorials/run-logo-mobile.mp4",
             "poster": "/tutorials/run-logo-mobile.jpg",
             "captions": "/tutorials/run-logo-mobile.vtt",
-            "length": "1:48"
+            "length": "1:42"
           }
         },
         {
@@ -346,14 +346,14 @@
           "title": "Share your contest: link, QR code, poster, yard sign",
           "desc": "Link, QR code, entry poster and yard sign.",
           "url": "/tutorials/run-share.mp4",
-          "length": "3:19",
+          "length": "3:08",
           "captions": "/tutorials/run-share.vtt",
           "poster": "/tutorials/run-share.jpg",
           "mobile": {
             "url": "/tutorials/run-share-mobile.mp4",
             "poster": "/tutorials/run-share-mobile.jpg",
             "captions": "/tutorials/run-share-mobile.vtt",
-            "length": "3:16"
+            "length": "3:08"
           }
         },
         {
@@ -361,14 +361,14 @@
           "title": "Approve and decline entries",
           "desc": "Approve, decline with a reason, add homes yourself, and undo a decline.",
           "url": "/tutorials/run-approve.mp4",
-          "length": "2:16",
+          "length": "2:01",
           "captions": "/tutorials/run-approve.vtt",
           "poster": "/tutorials/run-approve.jpg",
           "mobile": {
             "url": "/tutorials/run-approve-mobile.mp4",
             "poster": "/tutorials/run-approve-mobile.jpg",
             "captions": "/tutorials/run-approve-mobile.vtt",
-            "length": "2:13"
+            "length": "2:01"
           }
         },
         {
@@ -376,14 +376,14 @@
           "title": "Add your city's homes yourself",
           "desc": "Paste a list of addresses, check them, and put every home on the ballot.",
           "url": "/tutorials/run-add-homes.mp4",
-          "length": "2:18",
+          "length": "2:08",
           "captions": "/tutorials/run-add-homes.vtt",
           "poster": "/tutorials/run-add-homes.jpg",
           "mobile": {
             "url": "/tutorials/run-add-homes-mobile.mp4",
             "poster": "/tutorials/run-add-homes-mobile.jpg",
             "captions": "/tutorials/run-add-homes-mobile.vtt",
-            "length": "2:18"
+            "length": "2:08"
           }
         },
         {
@@ -393,12 +393,12 @@
           "captions": "/tutorials/run-edit-home.vtt",
           "url": "/tutorials/run-edit-home.mp4",
           "poster": "/tutorials/run-edit-home.jpg",
-          "length": "1:45",
+          "length": "1:40",
           "mobile": {
             "url": "/tutorials/run-edit-home-mobile.mp4",
             "poster": "/tutorials/run-edit-home-mobile.jpg",
             "captions": "/tutorials/run-edit-home-mobile.vtt",
-            "length": "1:44"
+            "length": "1:40"
           }
         },
         {
@@ -408,12 +408,12 @@
           "captions": "/tutorials/run-home-photos.vtt",
           "url": "/tutorials/run-home-photos.mp4",
           "poster": "/tutorials/run-home-photos.jpg",
-          "length": "2:03",
+          "length": "2:01",
           "mobile": {
             "url": "/tutorials/run-home-photos-mobile.mp4",
             "poster": "/tutorials/run-home-photos-mobile.jpg",
             "captions": "/tutorials/run-home-photos-mobile.vtt",
-            "length": "2:05"
+            "length": "2:01"
           }
         },
         {
@@ -421,14 +421,14 @@
           "title": "Edit your contest and change the dates",
           "desc": "Change the details any time before winners are announced.",
           "url": "/tutorials/run-edit.mp4",
-          "length": "2:26",
+          "length": "2:16",
           "captions": "/tutorials/run-edit.vtt",
           "poster": "/tutorials/run-edit.jpg",
           "mobile": {
             "url": "/tutorials/run-edit-mobile.mp4",
             "poster": "/tutorials/run-edit-mobile.jpg",
             "captions": "/tutorials/run-edit-mobile.vtt",
-            "length": "2:26"
+            "length": "2:16"
           }
         },
         {
@@ -436,14 +436,14 @@
           "title": "Run voting: pause, check results and void a vote",
           "desc": "Start now, pause, review votes and void a vote.",
           "url": "/tutorials/run-voting.mp4",
-          "length": "2:13",
+          "length": "2:02",
           "captions": "/tutorials/run-voting.vtt",
           "poster": "/tutorials/run-voting.jpg",
           "mobile": {
             "url": "/tutorials/run-voting-mobile.mp4",
             "poster": "/tutorials/run-voting-mobile.jpg",
             "captions": "/tutorials/run-voting-mobile.vtt",
-            "length": "2:12"
+            "length": "2:02"
           }
         },
         {
@@ -451,14 +451,14 @@
           "title": "Unpublish a contest and publish it again",
           "desc": "Hide your contest from the public, then bring it back.",
           "url": "/tutorials/run-unpublish.mp4",
-          "length": "1:58",
+          "length": "1:48",
           "captions": "/tutorials/run-unpublish.vtt",
           "poster": "/tutorials/run-unpublish.jpg",
           "mobile": {
             "url": "/tutorials/run-unpublish-mobile.mp4",
             "poster": "/tutorials/run-unpublish-mobile.jpg",
             "captions": "/tutorials/run-unpublish-mobile.vtt",
-            "length": "1:54"
+            "length": "1:48"
           }
         },
         {
@@ -466,14 +466,14 @@
           "title": "Add co-organizers and judges",
           "desc": "Invite people to help run the contest.",
           "url": "/tutorials/run-team.mp4",
-          "length": "2:25",
+          "length": "2:09",
           "captions": "/tutorials/run-team.vtt",
           "poster": "/tutorials/run-team.jpg",
           "mobile": {
             "url": "/tutorials/run-team-mobile.mp4",
             "poster": "/tutorials/run-team-mobile.jpg",
             "captions": "/tutorials/run-team-mobile.vtt",
-            "length": "2:22"
+            "length": "2:09"
           }
         },
         {
@@ -481,14 +481,14 @@
           "title": "Announce winners",
           "desc": "Close voting, announce, export results and see the archive.",
           "url": "/tutorials/run-announce.mp4",
-          "length": "2:37",
+          "length": "2:03",
           "captions": "/tutorials/run-announce.vtt",
           "poster": "/tutorials/run-announce.jpg",
           "mobile": {
             "url": "/tutorials/run-announce-mobile.mp4",
             "poster": "/tutorials/run-announce-mobile.jpg",
             "captions": "/tutorials/run-announce-mobile.vtt",
-            "length": "2:42"
+            "length": "2:03"
           }
         },
         {
@@ -496,14 +496,14 @@
           "title": "Read your contest activity",
           "desc": "Visits, QR scans, voters and votes per day.",
           "url": "/tutorials/run-activity.mp4",
-          "length": "1:37",
+          "length": "1:30",
           "captions": "/tutorials/run-activity.vtt",
           "poster": "/tutorials/run-activity.jpg",
           "mobile": {
             "url": "/tutorials/run-activity-mobile.mp4",
             "poster": "/tutorials/run-activity-mobile.jpg",
             "captions": "/tutorials/run-activity-mobile.vtt",
-            "length": "1:35"
+            "length": "1:30"
           }
         }
       ]
@@ -518,14 +518,14 @@
           "title": "Add sponsors and logos to your contest",
           "desc": "Record a sponsor and show it on the contest page.",
           "url": "/tutorials/sponsors-add.mp4",
-          "length": "2:04",
+          "length": "1:54",
           "captions": "/tutorials/sponsors-add.vtt",
           "poster": "/tutorials/sponsors-add.jpg",
           "mobile": {
             "url": "/tutorials/sponsors-add-mobile.mp4",
             "poster": "/tutorials/sponsors-add-mobile.jpg",
             "captions": "/tutorials/sponsors-add-mobile.vtt",
-            "length": "2:04"
+            "length": "1:54"
           }
         },
         {
@@ -533,14 +533,14 @@
           "title": "Add sponsors to your contest",
           "desc": "Share one private link, then review and approve the request.",
           "url": "/tutorials/sponsors-invite.mp4",
-          "length": "2:14",
+          "length": "1:56",
           "captions": "/tutorials/sponsors-invite.vtt",
           "poster": "/tutorials/sponsors-invite.jpg",
           "mobile": {
             "url": "/tutorials/sponsors-invite-mobile.mp4",
             "poster": "/tutorials/sponsors-invite-mobile.jpg",
             "captions": "/tutorials/sponsors-invite-mobile.vtt",
-            "length": "2:16"
+            "length": "1:56"
           }
         },
         {
@@ -548,14 +548,14 @@
           "title": "Add a presenting installer and quote requests",
           "desc": "How the Get a quote button works.",
           "url": "/tutorials/sponsors-installer.mp4",
-          "length": "2:32",
+          "length": "2:19",
           "captions": "/tutorials/sponsors-installer.vtt",
           "poster": "/tutorials/sponsors-installer.jpg",
           "mobile": {
             "url": "/tutorials/sponsors-installer-mobile.mp4",
             "poster": "/tutorials/sponsors-installer-mobile.jpg",
             "captions": "/tutorials/sponsors-installer-mobile.vtt",
-            "length": "2:33"
+            "length": "2:19"
           }
         },
         {
@@ -563,14 +563,14 @@
           "title": "Installer profiles and \"Installed by\"",
           "desc": "How a company gets a profile, how a home links to it, and how to confirm or claim yours.",
           "url": "/tutorials/sponsors-profile.mp4",
-          "length": "1:46",
+          "length": "1:40",
           "captions": "/tutorials/sponsors-profile.vtt",
           "poster": "/tutorials/sponsors-profile.jpg",
           "mobile": {
             "url": "/tutorials/sponsors-profile-mobile.mp4",
             "poster": "/tutorials/sponsors-profile-mobile.jpg",
             "captions": "/tutorials/sponsors-profile-mobile.vtt",
-            "length": "1:46"
+            "length": "1:40"
           }
         },
         {
@@ -580,12 +580,12 @@
           "captions": "/tutorials/sponsors-dashboard.vtt",
           "url": "/tutorials/sponsors-dashboard.mp4",
           "poster": "/tutorials/sponsors-dashboard.jpg",
-          "length": "1:31",
+          "length": "1:28",
           "mobile": {
             "url": "/tutorials/sponsors-dashboard-mobile.mp4",
             "poster": "/tutorials/sponsors-dashboard-mobile.jpg",
             "captions": "/tutorials/sponsors-dashboard-mobile.vtt",
-            "length": "1:32"
+            "length": "1:28"
           }
         },
         {
@@ -615,14 +615,14 @@
           "title": "Add an event to the map",
           "desc": "Share a tree lighting, market, parade or haunted house.",
           "url": "/tutorials/post-event.mp4",
-          "length": "2:42",
+          "length": "2:25",
           "captions": "/tutorials/post-event.vtt",
           "poster": "/tutorials/post-event.jpg",
           "mobile": {
             "url": "/tutorials/post-event-mobile.mp4",
             "poster": "/tutorials/post-event-mobile.jpg",
             "captions": "/tutorials/post-event-mobile.vtt",
-            "length": "2:37"
+            "length": "2:25"
           }
         },
         {
@@ -637,7 +637,7 @@
             "url": "/tutorials/post-manage-events-mobile.mp4",
             "poster": "/tutorials/post-manage-events-mobile.jpg",
             "captions": "/tutorials/post-manage-events-mobile.vtt",
-            "length": "1:57"
+            "length": "1:58"
           }
         },
         {
@@ -645,14 +645,14 @@
           "title": "Show off your home on the map",
           "desc": "Put your lights on the map so families can find your home. You do not need a contest.",
           "url": "/tutorials/post-house.mp4",
-          "length": "2:56",
+          "length": "2:45",
           "captions": "/tutorials/post-house.vtt",
           "poster": "/tutorials/post-house.jpg",
           "mobile": {
             "url": "/tutorials/post-house-mobile.mp4",
             "poster": "/tutorials/post-house-mobile.jpg",
             "captions": "/tutorials/post-house-mobile.vtt",
-            "length": "2:50"
+            "length": "2:45"
           }
         },
         {
@@ -660,14 +660,14 @@
           "title": "Is this your home? Claim it",
           "desc": "Is this your home? Replace the automatic listing with your own photos and details.",
           "url": "/tutorials/post-claim.mp4",
-          "length": "2:09",
+          "length": "2:04",
           "captions": "/tutorials/post-claim.vtt",
           "poster": "/tutorials/post-claim.jpg",
           "mobile": {
             "url": "/tutorials/post-claim-mobile.mp4",
             "poster": "/tutorials/post-claim-mobile.jpg",
             "captions": "/tutorials/post-claim-mobile.vtt",
-            "length": "2:08"
+            "length": "2:04"
           }
         },
         {
@@ -675,14 +675,14 @@
           "title": "Feature an event or a home",
           "desc": "Pick a plan, pick your event or winning home, check the dates. Stops at the secure payment page.",
           "url": "/tutorials/post-feature.mp4",
-          "length": "2:33",
+          "length": "2:27",
           "captions": "/tutorials/post-feature.vtt",
           "poster": "/tutorials/post-feature.jpg",
           "mobile": {
             "url": "/tutorials/post-feature-mobile.mp4",
             "poster": "/tutorials/post-feature-mobile.jpg",
             "captions": "/tutorials/post-feature-mobile.vtt",
-            "length": "2:34"
+            "length": "2:27"
           }
         },
         {
@@ -692,12 +692,12 @@
           "captions": "/tutorials/post-partner.vtt",
           "url": "/tutorials/post-partner.mp4",
           "poster": "/tutorials/post-partner.jpg",
-          "length": "2:55",
+          "length": "2:48",
           "mobile": {
             "url": "/tutorials/post-partner-mobile.mp4",
             "poster": "/tutorials/post-partner-mobile.jpg",
             "captions": "/tutorials/post-partner-mobile.vtt",
-            "length": "2:56"
+            "length": "2:48"
           }
         }
       ]
