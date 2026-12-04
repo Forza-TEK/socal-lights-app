@@ -1,0 +1,528 @@
+{
+ "title": "Why the West Is Drawn With a Ruler",
+ "out": "geo_long_west_ruler.mp4",
+ "endcard": [
+  "Why America Is Shaped",
+  "A new U.S. map every day, a full story every Friday",
+  "Voice: AI-generated narration"
+ ],
+ "scenes": [
+  {
+   "view": {
+    "focus": [
+     -96,
+     38
+    ],
+    "zoom": 1.0
+   },
+   "caption": "Two kinds of borders"
+  },
+  {
+   "view": {
+    "focus": [
+     -84,
+     38
+    ],
+    "zoom": 2.0
+   },
+   "caption": "East: borders wiggle"
+  },
+  {
+   "view": {
+    "focus": [
+     -108,
+     41
+    ],
+    "zoom": 1.8
+   },
+   "caption": "West: borders look ruled"
+  },
+  {
+   "view": {
+    "focus": [
+     -108,
+     41
+    ],
+    "zoom": 1.8
+   },
+   "caption": "Drawn almost with a ruler"
+  },
+  {
+   "view": {
+    "focus": [
+     -105.5,
+     39
+    ],
+    "zoom": 3.4
+   },
+   "caption": "Start with Colorado",
+   "hl": [
+    {
+     "fips": 8,
+     "name": "Colorado",
+     "rgb": [
+      60,
+      190,
+      170
+     ],
+     "label": [
+      -105.6,
+      39.0
+     ]
+    }
+   ]
+  },
+  {
+   "view": {
+    "focus": [
+     -105.5,
+     39
+    ],
+    "zoom": 3.4
+   },
+   "caption": "1861: latitude and longitude\n37 N to 41 N"
+  },
+  {
+   "view": {
+    "focus": [
+     -105.5,
+     39
+    ],
+    "zoom": 3.4
+   },
+   "caption": "Numbers on a page,\nnot features of the land"
+  },
+  {
+   "view": {
+    "focus": [
+     -107,
+     41
+    ],
+    "zoom": 2.6
+   },
+   "caption": "Wyoming: 41 N to 45 N",
+   "hl": [
+    {
+     "fips": 56,
+     "name": "Wyoming",
+     "rgb": [
+      242,
+      170,
+      60
+     ],
+     "label": [
+      -107.5,
+      43.0
+     ]
+    }
+   ]
+  },
+  {
+   "view": {
+    "focus": [
+     -109,
+     41
+    ],
+    "zoom": 2.6
+   },
+   "caption": "Utah follows lines too",
+   "hl": [
+    {
+     "fips": 49,
+     "name": "Utah",
+     "rgb": [
+      150,
+      120,
+      232
+     ],
+     "label": [
+      -111.6,
+      39.3
+     ]
+    }
+   ]
+  },
+  {
+   "view": {
+    "focus": [
+     -109,
+     41
+    ],
+    "zoom": 2.6
+   },
+   "caption": "Colorado, Wyoming, Utah:\nlines of latitude and longitude"
+  },
+  {
+   "view": {
+    "focus": [
+     -109,
+     41
+    ],
+    "zoom": 2.6
+   },
+   "caption": "But it gets more interesting"
+  },
+  {
+   "view": {
+    "focus": [
+     -105.5,
+     39
+    ],
+    "zoom": 3.4
+   },
+   "caption": "Longitude lines converge\ntoward the pole"
+  },
+  {
+   "view": {
+    "focus": [
+     -105.5,
+     39
+    ],
+    "zoom": 3.4
+   },
+   "caption": "Northern border shorter:\na trapezoid"
+  },
+  {
+   "view": {
+    "focus": [
+     -105.5,
+     39
+    ],
+    "zoom": 3.4
+   },
+   "caption": "Marked by hand in the 1800s\nby one count, 697 sides"
+  },
+  {
+   "view": {
+    "focus": [
+     -105.5,
+     39
+    ],
+    "zoom": 3.4
+   },
+   "caption": "Even straight states\nare a little crooked"
+  },
+  {
+   "view": {
+    "focus": [
+     -93,
+     37
+    ],
+    "zoom": 2.8
+   },
+   "caption": "36 degrees 30 minutes north",
+   "hl": [
+    {
+     "fips": 29,
+     "name": "Missouri",
+     "rgb": [
+      242,
+      170,
+      60
+     ],
+     "label": [
+      -92.5,
+      38.4
+     ]
+    },
+    {
+     "fips": 5,
+     "name": "Arkansas",
+     "rgb": [
+      236,
+      102,
+      102
+     ],
+     "label": [
+      -92.4,
+      34.9
+     ]
+    }
+   ],
+   "clear": true
+  },
+  {
+   "view": {
+    "focus": [
+     -93,
+     37
+    ],
+    "zoom": 2.8
+   },
+   "caption": "1820: Missouri Compromise line",
+   "hl": [
+    {
+     "fips": 40,
+     "name": "Oklahoma",
+     "rgb": [
+      90,
+      160,
+      240
+     ],
+     "label": [
+      -97.5,
+      35.6
+     ]
+    }
+   ]
+  },
+  {
+   "view": {
+    "focus": [
+     -96,
+     36.6
+    ],
+    "zoom": 2.8
+   },
+   "caption": "Missouri's southern border\nand the Oklahoma Panhandle"
+  },
+  {
+   "view": {
+    "focus": [
+     -84,
+     36.8
+    ],
+    "zoom": 3.0
+   },
+   "caption": "Older: a 1665 colonial boundary",
+   "hl": [
+    {
+     "fips": 21,
+     "name": "Kentucky",
+     "rgb": [
+      60,
+      190,
+      170
+     ],
+     "label": [
+      -85.3,
+      37.5
+     ]
+    },
+    {
+     "fips": 47,
+     "name": "Tennessee",
+     "rgb": [
+      150,
+      120,
+      232
+     ],
+     "label": [
+      -86.4,
+      35.8
+     ]
+    }
+   ],
+   "clear": true
+  },
+  {
+   "view": {
+    "focus": [
+     -86.5,
+     36.6
+    ],
+    "zoom": 3.4
+   },
+   "caption": "Kentucky and Tennessee"
+  },
+  {
+   "view": {
+    "focus": [
+     -88,
+     36.6
+    ],
+    "zoom": 3.4
+   },
+   "caption": "Surveyors drifted about\n10 minutes north"
+  },
+  {
+   "view": {
+    "focus": [
+     -88,
+     36.6
+    ],
+    "zoom": 3.4
+   },
+   "caption": "A surveying error\nstill on the map"
+  },
+  {
+   "view": {
+    "focus": [
+     -90,
+     37
+    ],
+    "zoom": 2.6
+   },
+   "caption": "Rivers: the other half"
+  },
+  {
+   "view": {
+    "focus": [
+     -90,
+     37
+    ],
+    "zoom": 2.6
+   },
+   "caption": "Mississippi River borders",
+   "hl": [
+    {
+     "fips": 29,
+     "name": "Missouri",
+     "rgb": [
+      242,
+      170,
+      60
+     ],
+     "label": [
+      -92.5,
+      38.4
+     ]
+    },
+    {
+     "fips": 5,
+     "name": "Arkansas",
+     "rgb": [
+      236,
+      102,
+      102
+     ],
+     "label": [
+      -92.4,
+      34.9
+     ]
+    },
+    {
+     "fips": 21,
+     "name": "Kentucky",
+     "rgb": [
+      60,
+      190,
+      170
+     ],
+     "label": [
+      -85.3,
+      37.5
+     ]
+    },
+    {
+     "fips": 47,
+     "name": "Tennessee",
+     "rgb": [
+      150,
+      120,
+      232
+     ],
+     "label": [
+      -86.4,
+      35.8
+     ]
+    }
+   ],
+   "clear": true
+  },
+  {
+   "view": {
+    "focus": [
+     -96,
+     38
+    ],
+    "zoom": 1.4
+   },
+   "caption": "Rivers: nature drew them\nLines: people planned them",
+   "clear": true
+  },
+  {
+   "view": {
+    "focus": [
+     -109.05,
+     37
+    ],
+    "zoom": 4.2
+   },
+   "caption": "Four Corners: the only quadripoint",
+   "hl": [
+    {
+     "fips": 4,
+     "name": "Arizona",
+     "rgb": [
+      242,
+      170,
+      60
+     ],
+     "label": [
+      -111.7,
+      34.2
+     ]
+    },
+    {
+     "fips": 8,
+     "name": "Colorado",
+     "rgb": [
+      60,
+      190,
+      170
+     ],
+     "label": [
+      -105.6,
+      39.0
+     ]
+    },
+    {
+     "fips": 35,
+     "name": "New Mexico",
+     "rgb": [
+      236,
+      102,
+      102
+     ],
+     "label": [
+      -106.1,
+      34.4
+     ]
+    },
+    {
+     "fips": 49,
+     "name": "Utah",
+     "rgb": [
+      150,
+      120,
+      232
+     ],
+     "label": [
+      -111.6,
+      39.3
+     ]
+    }
+   ],
+   "clear": true,
+   "marker": {
+    "lonlat": [
+     -109.0452,
+     36.999
+    ],
+    "label": "Four Corners Monument"
+   }
+  },
+  {
+   "view": {
+    "focus": [
+     -96,
+     38
+    ],
+    "zoom": 1.0
+   },
+   "caption": "Curves are geography\nStraight lines are decisions",
+   "clear": true
+  },
+  {
+   "view": {
+    "focus": [
+     -96,
+     38
+    ],
+    "zoom": 1.0
+   },
+   "caption": "New maps every day\nA longer story every Friday"
+  }
+ ]
+}
