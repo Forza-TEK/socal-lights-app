@@ -90,6 +90,47 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## 2026-12-04 (Grok intake)
+
+Focus categories this run: **tree-lighting** (deep pass, storm-postponement corrections), **runs**, plus the NYE / first-day-hike share. Dec 3's focus was menorah + home displays.
+
+Parent sources checked (small places):
+- **LA County Library** (Communico feed, `lacountylibrary.libnet.info/eeventcaldata`, Dec 4 to Jan 3, 1,023 events). Firsts for El Monte and Maywood. Other empty LA places have no branch events.
+- **Riverside County Library** (LibCal `rivlib.libcal.com/ajax/calendar/list`, Dec 4 to Jan 1, 835 events). First for Mecca. Canyon Lake now has 2.
+- **San Diego County Library** (BiblioCommons gateway `sdcl/events`, 1,145 events, 33 branches). Crest and Jacumba branches have no seasonal events (only card games, painting and the food pantry). Descanso, Valley Center and Rancho Santa Fe library items are already on the map.
+- **Valley-Wide Recreation** 2026 Fall/Winter Activity Guide PDF (gorecreation.org). First for Winchester (Grinch Christmas, Dec 9). Breakfast with Santa and Valle Vista Gingerbread sent.
+- **Ojai Valley News** Dec 2 holiday-markets roundup. First for Oak View (Moose Lodge market). Also Design x Vintage market in Ojai.
+- Press-Enterprise Dec 1 IE holiday roundup; coacta.com run lists; Eventbrite (bar crawls, runs, NYE).
+- Storm (Dec 1 to 3) postponement searches: Oceanside, Temple City, La Jolla, El Segundo and Monterey Park re-dated.
+- "Check site / Evening" hours sweep on map rows Dec 5 to 14: Hesperia, La Verne, Buellton, Solvang, Paradise Point and Ventura Santa Paddle filled in from official or organizer pages.
+
+Empty cities: 135 → **129**.
+New firsts: South Pasadena, Mecca, El Monte, Maywood, Winchester, Oak View.
+Checked with no qualifying public event:
+- Crest and Jacumba (library only).
+- Laguna Woods: the Village tree lighting Dec 5 is in a gated, residents-and-guests community, so not sent.
+- Grand Terrace (Dec 3, past) and Port Hueneme (Dec 3, past).
+- Indian Wells: no 2026 listing.
+- Guadalupe: no 2026 parade date.
+- Summerland, Somis, Saticoy, Oak Hills, Piñon Hills, Silver Lakes and Lytle Creek: nothing.
+- Needles: Dec 5 lighting and parade, but no official time reachable; in the browser queue.
+- Silverado (Cook's Corner Santa) and La Palma: in the browser queue.
+
+Category counts (work order, before → after):
+- tree-lighting 109 → 112 (min 150, LOW)
+- runs 76 → 79 (min 90, LOW)
+- markets 59 → 60+ (min 60, no longer listed as thin)
+- home-displays 160 → 160 (min 250). No address-published displays with 2026 dates/hours were found. Temecula and Twentynine Palms maps publish the week of Dec 7.
+- concerts-choirs 59/60, light-shows 39/40, lunar 23/25: unchanged.
+- thanksgiving 1/30 (out of season).
+
+Next run suggestions:
+- Rotate focus to **home displays** (city maps publishing Dec 7+) and **concerts/choirs** (one away from min).
+- Keep the NYE / first-day-hike share.
+- Re-check Needles, La Palma and Silverado.
+
+Watchlist and blocked-site requests from this run are in `docs/handoff/to-claude/2026-12-04-intake-follow-ups.md`. The blocked-site list is not confirmed until the browser pass.
+
 ## 2026-12-03 (Grok intake)
 
 Focus categories today: menorah (Hanukkah starts Dec 4) + home displays (still thinnest by far), plus the NYE/first-day-hike share and a hospitality pass.
