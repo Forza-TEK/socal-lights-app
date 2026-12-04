@@ -89,7 +89,7 @@ export async function record(spec) {
   const soft = KOKORO ? "highpass=f=60,loudnorm=I=-17:TP=-2:LRA=9" : "highpass=f=70,lowpass=f=7000,equalizer=f=250:t=q:w=1:g=2.5,equalizer=f=5000:t=q:w=1:g=-2,aecho=0.8:0.4:35:0.1,loudnorm=I=-17:TP=-2:LRA=9";
   const audio = plan.map(() => []); items.forEach((it, n) => { if (DRY) { audio[it.i][it.j] = { f: null, d: 0.3, text: it.text }; return; } const o = `${w}/wav/s${n}.wav`; execFileSync("ffmpeg", ["-v", "error", "-y", "-i", `${w}/wav/${n}.wav`, "-af", soft, "-ar", "44100", o]); audio[it.i][it.j] = { f: o, d: dur(o), text: it.text }; const cps = it.text.length / audio[it.i][it.j].d; if (it.text.length >= 25 && (cps < 8.5 || cps > 26)) throw new Error(`voice clip does not fit its text (${cps.toFixed(1)} characters a second): "${it.text.slice(0, 60)}"; delete its cached clip in ${cacheDir} and record again`); });
   const SHOTMODE = process.env.SHOTS === "1" && process.env.DRY === "1"; // clean screens for a designer: 1280 x 720 (computer) and 390 x 844 at 2x = 780 x 1688 (phone), no cursor, ring or caption, a before and an after for each step
-  const vp = SHOTMODE ? (MOB || spec.phone ? { width: 390, height: 844 } : { width: 1280, height: 720 }) : MOB ? { width: 360, height: 640 } : spec.phone ? { width: 390, height: 680 } : { width: 1280, height: 720 };
+  const vp = SHOTMODE ? (MOB || spec.phone ? { width: 390, height: 844 } : { width: +process.env.DESK_W || 1280, height: +process.env.DESK_H || 720 }) : MOB ? { width: 360, height: 640 } : spec.phone ? { width: 390, height: 680 } : { width: 1280, height: 720 };
   const br = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   const SC = SHOTMODE ? (MOB || spec.phone ? 2 : 1) : MOB || spec.phone ? 3 : 2; // device pixels per CSS pixel: desktop frames are 2560x1440, phone frames 1170x2040
   const ctx = await br.newContext({ ...(spec.ua ? { userAgent: spec.ua } : {}), viewport: vp, deviceScaleFactor: SC, colorScheme: "light", hasTouch: MOB, isMobile: MOB, permissions: ["clipboard-read", "clipboard-write", ...(spec.geo && !spec.lateGeo ? ["geolocation"] : [])], geolocation: spec.geo });
@@ -125,6 +125,9 @@ export async function record(spec) {
     const end = t0 + 0.4 + (A?.d || 0) + (B ? 0.1 : (s.pad ?? 0.5));
     await sleep(900);
     if (s.pre) await s.pre(page, h);
+    // phones: the list sheet opens by itself after the location is allowed; fold it away before a clean screen is taken, unless the step is about the list
+    const peekIfIdle = async () => { if (!MOB || s.card || needsSheet(s) || s.list) return; await page.evaluate(() => { const pn = document.querySelector("#panel"), g = document.querySelector("#grab"), busy = /^#[a-z]-/.test(location.hash) || [...document.querySelectorAll("button,[data-sp]")].some((b) => b.offsetParent && (b.matches("[data-sp]") || /^Show \d+ places?$/.test(b.textContent.trim()))); if (!busy && innerWidth < 700 && pn && g && pn.dataset.sheet === "full") { const r = g.getBoundingClientRect(), o = { bubbles: true, pointerId: 1, pointerType: "touch", isPrimary: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 }; g.dispatchEvent(new PointerEvent("pointerdown", o)); g.dispatchEvent(new PointerEvent("pointerup", o)); } }).catch(() => {}); await sleep(700); };
+    if (SHOTMODE) await peekIfIdle();
     if (SHOTMODE && !s.card) await shot(`s${nn(i)}-before`);
     if (s.do) { try { await s.do(page, h); } catch (e) { await page.screenshot({ path: `${w}/fail-${i}.png` }); throw e; } }
     if (MOB && s.target && s.optional && await page.evaluate(() => { const p = document.querySelector(".panel"); return !!p && p.getBoundingClientRect().top > innerHeight * 0.45; })) { await h.click('#bnav [data-tab="events"]', { after: 1200 }); }
@@ -135,7 +138,7 @@ export async function record(spec) {
     if (s.poster) poster = T();
     const left = end - T(); if (left > 0) await sleep(left * 1000);
     if (s.target) { await sleep(250); if (s.beforeClick) await s.beforeClick(page, h); if (SHOTMODE) { try { const bx = await page.locator(s.target).first().boundingBox(), sy = await page.evaluate(() => scrollY); const full = (await page.locator("#nextbtn").count()) > 0; writeFileSync(`${w}/s${nn(i)}.json`, JSON.stringify({ target: String(s.target), viewport: vp, full_page: full, box_in_image: bx ? { x: Math.round(bx.x), y: Math.round(bx.y + (full ? sy : 0)), width: Math.round(bx.width), height: Math.round(bx.height) } : null })); } catch {} } await h.click(s.target, { after: 0 }); await page.evaluate(() => { const c = document.getElementById("__cap"); if (c) c.remove(); }).catch(() => {}); await sleep(s.after ?? 1500); } // the caption goes the moment the screen changes, so it never describes the old screen
-    if (SHOTMODE) await shot(`s${nn(i)}`); else if (process.env.SHOTS) await page.screenshot({ path: `${w}/s${nn(i)}.png` }).catch(() => {});
+    if (SHOTMODE) { await peekIfIdle(); await shot(`s${nn(i)}`); } else if (process.env.SHOTS) await page.screenshot({ path: `${w}/s${nn(i)}.png` }).catch(() => {});
     if (s.post) { try { await s.post(page, h); } catch (e) { await page.screenshot({ path: `${w}/fail-post-${i}.png` }); throw e; } }
     if (B) { const tb = T() + 0.3; marks.push({ t: tb, f: B.f, d: B.d, text: B.text }); const left2 = tb + B.d + (s.pad ?? 0.5) - T(); if (left2 > 0) await sleep(left2 * 1000); } // the explanation after the tap is spoken over the new screen
   }
