@@ -105,9 +105,12 @@ export function rowToEvent(r) {
 export const DETAIL_ONLY = ["b", "u", "vid", "vf"];
 // The map's "Contests" type filter also matches a contest or competition named in the blurb, so the list carries that answer as ct: 1 instead of the blurb. Same pattern as public/app.js.
 export const CONTEST_RE = /\b(contests?|competitions?)\b/i;
+// The "Posadas" type filter matches the same way: ps: 1 on an event whose name or blurb says posada (Las Posadas, Posada Navideña, ¡Posadas!). Same pattern as public/app.js.
+export const POSADA_RE = /\bposadas?\b/i;
 export function rowToListEvent(r) {
   const e = rowToEvent(r);
   if (CONTEST_RE.test(e.n + " " + e.b)) e.ct = 1;
+  if (POSADA_RE.test(e.n + " " + e.b)) e.ps = 1;
   for (const k of DETAIL_ONLY) delete e[k];
   return e;
 }

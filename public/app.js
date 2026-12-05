@@ -228,7 +228,7 @@ function evMatch(ev) {
   if (state.cost === "paid" && ev.free) return false;
   if (state.vis.size) return false; // visiting filters are about posted homes only
   if (state.type === "pro") return false; // "Professionally installed" is about posted homes only; events carry no installer
-  if (state.type === "contest" ? !isContest(ev) : state.type === "house" ? !isHome(ev) : state.type && ev.t !== state.type) return false;
+  if (state.type === "contest" ? !isContest(ev) : state.type === "posada" ? !isPosada(ev) : state.type === "house" ? !isHome(ev) : state.type && ev.t !== state.type) return false;
   if (state.conf && ev.st !== "c") return false;
   if (state.date && (state.date < ev.s || state.date > ev.e || unsureTonight(ev))) return false;
   if (state.weekend) { const [a, b] = weekendRange(); if (ev.e < a || ev.s > b || unsureTonight(ev)) return false; }
@@ -247,6 +247,8 @@ function weekendRange() {
 }
 // The list has no blurb: the server marks an event whose blurb names a contest or competition with ct: 1 (same pattern); a full object is tested here
 const isContest = (ev) => ev._ct ?? (ev._ct = !!ev.ct || CONTEST_RE.test(ev.n + " " + (ev.b || "")));
+// "Posadas" is not a stored type either: every event whose name or description says posada (the list carries ps: 1 for the description).
+const isPosada = (ev) => ev._ps ?? (ev._ps = !!ev.ps || /\bposadas?\b/i.test(ev.n + " " + (ev.b || "")));
 // Home displays have no dates or ticket prices, so the date, cost and confirmed filters pass them (they only narrow events);
 // a Type other than "Homes" leaves them out.
 function instMatch(p) {
@@ -1315,7 +1317,7 @@ function activeFilters() {
   if (state.city) a.push(["city", "Near " + state.city + (state.radius !== 10 ? " · " + state.radius + " mi" : "")]);
   state.counties.forEach((c) => a.push(["county:" + c, c + " County"]));
   if (state.cost === "paid") a.push(["cost", "Ticketed only"]);
-  if (state.type) a.push(["type", state.type === "house" ? "Homes" : state.type === "pro" ? "Professionally installed" : state.type === "contest" ? "Contests" : TYPE_SHORT[state.type] || "Type"]);
+  if (state.type) a.push(["type", state.type === "house" ? "Homes" : state.type === "pro" ? "Professionally installed" : state.type === "contest" ? "Contests" : state.type === "posada" ? "Posadas" : TYPE_SHORT[state.type] || "Type"]);
   if (state.conf) a.push(["conf", "Confirmed dates"]);
   state.vis.forEach((v) => a.push(["vis:" + v, { drive: "Drive by", walk: "Walk by", free: "Free parking", acc: "Stroller friendly" }[v]]));
   return a;
@@ -1339,7 +1341,7 @@ function filtersHtml() {
       ${state.city ? "" : `<p class="fhint">Pick a city, then choose how far from it to look.</p>`}<div class="fseg${state.city ? "" : " off"}" role="group" aria-label="Distance from the city">${[5, 10, 25].map((r) => `<button type="button" data-rad="${r}" ${state.city ? "" : "disabled"} class="${state.radius === r ? "on" : ""}">${r} mi</button>`).join("")}</div></section>
     <section><h3>County</h3><div class="fchips">${COUNTIES.map((c) => ch(state.counties.has(c), `data-county="${esc(c)}"`, esc(c.replace(/^Los Angeles$/, "LA")))).join("")}</div></section>
     <section><h3>Cost</h3><div class="fseg" role="group" aria-label="Cost">${[["all", "All"], ["free", "Free"], ["paid", "Ticketed"]].map(([v, l]) => `<button type="button" data-fcost="${v}" class="${state.cost === v ? "on" : ""}">${l}</button>`).join("")}</div></section>
-    <section><h3>Type</h3><div class="fchips">${ch(!state.type, 'data-ftype=""', "All")}${Object.entries(S.types).filter(([v]) => v !== "drive").map(([v, l]) => ch(state.type === v, `data-ftype="${v}"`, esc(l))).join("")}${ch(state.type === "house", 'data-ftype="house"', "Homes")}${ch(state.type === "contest", 'data-ftype="contest"', "Contests")}${ch(state.type === "pro", 'data-ftype="pro"', "Professionally installed")}</div></section>
+    <section><h3>Type</h3><div class="fchips">${ch(!state.type, 'data-ftype=""', "All")}${Object.entries(S.types).filter(([v]) => v !== "drive").map(([v, l]) => ch(state.type === v, `data-ftype="${v}"`, esc(l))).join("")}${ch(state.type === "house", 'data-ftype="house"', "Homes")}${ch(state.type === "contest", 'data-ftype="contest"', "Contests")}${state.all || state.season === "christmas" ? ch(state.type === "posada", 'data-ftype="posada"', "Posadas") : ""}${ch(state.type === "pro", 'data-ftype="pro"', "Professionally installed")}</div></section>
     <section><h3>Visiting a home</h3><div class="fchips">${[["drive", "Drive by"], ["walk", "Walk by"], ["free", "Free parking"], ["acc", "Stroller friendly"]].map(([v, l]) => ch(state.vis.has(v), `data-fvis="${v}"`, l)).join("")}</div></section>
     <section class="frow"><span><b>Confirmed dates only</b></span><button type="button" class="sw${state.conf ? " on" : ""}" role="switch" aria-checked="${state.conf}" data-fconf aria-label="Confirmed dates only"><i></i></button></section>
   </div>
