@@ -90,6 +90,56 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Grok coverage update: 2026-12-05
+
+### Focus categories (count vs min, before → after, from the work order)
+
+| Category | Before | After |
+|---|---|---|
+| tree-lighting | 69/150 | 73/150 (still THIN) |
+| posada-kwanzaa | 10/12 | at or above min (off the thin list; +10 rows) |
+| concerts-choirs | 58/60 | at or above min (+15 rows incl. dinner shows) |
+| markets | 56/60 | at or above min (+~17 markets) |
+| lunar | 23/25 | at or above min (+2) |
+| light-shows | 36/40 | 36/40 |
+| home-displays | 160/250 | 160/250 (0 added) |
+| runs | 79/90 | 80/90 |
+| thanksgiving | 1/30 | 1/30 (season over, ignore) |
+
+### Empty cities
+- **First events:** Indian Wells and Grand Terrace.
+- **Count:** 136 → 134 still empty.
+- **Checked with no usable result:**
+  - Irwindale: past event.
+  - Indian Wells tree lighting: cancelled.
+  - Guadalupe: cancelled.
+  - Sierra Madre, Banning: no 2026 date.
+  - Eastvale, Sun City, Wildomar: no time.
+  - Malibu: permit window only.
+  - Monrovia: 2025 only.
+  - Hawaiian Gardens: past, host blocked.
+  - Leona Valley: aggregator only, so it's a lead.
+
+### Parent sources checked
+- **Eventbrite search pages** (`/d/<region>/<keyword>/`, JSON-LD): 1215 SoCal events scanned, then filtered and deduped.
+  - Searches covered posada, kwanzaa, three kings, tree lighting, christmas concert, holiday market, NYE, first day hike and lunar new year.
+  - Region slugs: LA, OC, SD, IE, Ventura, SB and Coachella Valley, plus empty-city slugs.
+- **Work-order pages:** 606 URLs fetched (502 OK).
+- **City PDFs:** now parsed with pdftotext (Los Alamitos).
+- **Old Town Temecula events.**
+- **Not re-pulled today:** library feeds and the Monday recurring check (it's Saturday).
+
+### Hospitality pass
+- **New rows (15):** Hyatt Regency LAX, Sheraton SD, DoubleTree Ontario, Top of the Hyatt, Yamashiro, Quiet Cannon, Golden Village Palms (Hemet), Crowne Plaza Ventura, Indian Wells Resort Hotel, Loud Burger, Hotel Figueroa, Zachari Dunes, Crawford's Social, Cork & Stem and WetStone.
+- **Photos:** 5 Ritz-Carlton Rancho Mirage photos.
+
+### Next run suggestions
+1. Tree-lighting stays the main gap (73/150). Mid-December lightings are thinning, so try chamber and HOA calendars.
+2. Home displays (0 added for several runs). Work the browser social sweep (Nextdoor/Facebook posts with addresses), plus the city light maps expected the week of Dec 7 (Temecula, Twentynine Palms).
+3. Light-shows (36/40): zoos, gardens and drive-throughs in IE and the desert.
+4. Keep the NYE / First Day Hike share. State Parks first-day hikes should post soon.
+5. Runs (80/90): New Year's Day runs on RunSignup.
+
 ## 2026-12-04 (Grok intake)
 
 Focus categories this run: **tree-lighting** (deep pass, storm-postponement corrections), **runs**, plus the NYE / first-day-hike share. Dec 3's focus was menorah + home displays.
