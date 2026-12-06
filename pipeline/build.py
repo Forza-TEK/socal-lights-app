@@ -14,9 +14,9 @@ lg=Image.open("frames/logo_shot.jpg").convert("RGB").crop((210,420,330,540)).res
 m=Image.new("L",(420,420),0); ImageDraw.Draw(m).ellipse((6,6,414,414),fill=255)
 logo=Image.new("RGBA",(420,420),(0,0,0,0)); logo.paste(lg,(0,0),m)
 # segments: (start,end,frame,caption)
-segs=[(0,4.9,"f1_map","Free holiday lights in\nDowntown L.A."),
+segs=[(0,4.9,"f1_map","Free lights at the\nMission Inn, Riverside"),
       (4.9,7.0,"f2_search","Find events near you"),
-      (7.0,11.0,"f3_listing","Free · Thru Jan 4"),
+      (7.0,11.0,"f3_listing","Free · Thru Jan 3"),
       (11.0,12.9,"f4_saved","Tap the heart to save it")]
 taps=[(5.7,7.0,(270,94)),(11.35,12.6,(44,920))]  # time window, app coords (540x960)
 def bg(t):
