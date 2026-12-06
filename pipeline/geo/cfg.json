@@ -1,5 +1,5 @@
-{"title": "Michigan Traded Toledo for the Upper Peninsula", "out": "geo_toledo_strip.mp4", "focus": [-83.54, 41.66], "zoom": 2.7, "zoom_window": [1.0, 4.6],
-"highlights": [{"fips": 26, "name": "Michigan", "rgb": [60, 190, 170], "t": 1.4, "label": [-84.6, 43.6]}, {"fips": 39, "name": "Ohio", "rgb": [236, 102, 102], "t": 5.4, "label": [-82.7, 39.1]}],
-"marker": {"t": 6.0, "label": "Toledo Strip: 468 sq mi"},
-"captions": ["Michigan traded a strip\nnear Toledo", "Just 468 square miles\nalong the Ohio border", "1837: Michigan gets the western\nUpper Peninsula, 9,000 sq mi", "Nineteen times more land,\none nonfatal stabbing", "New U.S. map every day"],
+{"title": "Oklahoma Panhandle: Once Part of No State", "out": "geo_no_mans_land.mp4", "focus": [-101.5, 36.75], "zoom": 2.7, "zoom_window": [1.0, 4.6],
+"highlights": [{"fips": 40, "name": "Oklahoma", "rgb": [60, 190, 170], "t": 1.4, "label": [-97.6, 34.9]}, {"fips": 20, "name": "Kansas", "rgb": [236, 102, 102], "t": 13.0, "label": [-97.2, 38.6]}, {"fips": 48, "name": "Texas", "rgb": [240, 190, 70], "t": 17.0, "label": [-99.0, 33.3]}],
+"marker": {"t": 6.0, "label": "No Man's Land: 1850-1890"},
+"captions": ["For 40 years, part of\nOklahoma was in no state", "A strip 166 miles long,\n34 miles wide", "Kansas moved north in 1854,\nTexas stopped at 36°30'", "Its first post office was\nlisted as Tarbox, Texas", "New U.S. map every day"],
 "endcard": ["Why America Is Shaped", "A new U.S. map every day", "Voice: AI-generated narration"], "tail": 2.6}
