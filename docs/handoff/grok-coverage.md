@@ -90,6 +90,49 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## grok-coverage update — 2026-12-06 (Sun) intake run
+(Please merge this into docs/handoff/grok-coverage.md.)
+
+### Focus this run
+- tree-lighting (still THIN by far; it was also yesterday's focus): this run used menorah lightings.
+- trains and parades.
+- NYE share: 11 NYE parties and 1 first-day hike.
+
+### Category counts (christmas season, work order before → after)
+- Upcoming events: 943 → 985
+- tree-lighting 40 → 41 /150 THIN. 11 type-"tree" menorah rows were published, but the count only rose by 1 (see to-claude).
+- parade 51 → 51 /60
+- markets 54 → 59 /60
+- light-shows 35 → 36 /40
+- home-displays 160 → 160 /250
+- trains 12 → 13 /15
+- ice-snow 35 → 35 /40
+- runs 72 → 74 /90
+- thanksgiving 1 → 1 (season over)
+
+### Empty cities
+- Count: 163 → 151. At the start of the run the count had risen from 134, because past events dropped off.
+- First events today (12): Baldwin Park, Bellflower, Big Bear City, Blythe, Bonita, Fort Irwin, Los Alamitos, Moreno Valley, Newhall, San Fernando, Seal Beach, South Pasadena.
+
+### Parent sources checked for small and unincorporated places (nothing publishable)
+- Coto de Caza / Ladera Heights / Oak Hills: Coto de Caza listings are yodel.today (403) or Ladera Ranch events (Ladera Ranch already has events). No Ladera Heights or Oak Hills event was found.
+- Isla Vista / UCSB / Summerland / Vandenberg Village / Guadalupe (sources: ivparks.org Dec calendar and Noozhawk county roundup):
+  - IV Candy Canes was Dec 1 (past).
+  - The Guadalupe Christmas parade is CANCELLED (Caltrans work).
+- Oasis / Thermal / Bermuda Dunes / Indio Hills / Mecca (source: Desert Recreation District community-events, plus the ACTIVE listings):
+  - Oasis Posada is Dec 19 at Oasis del Desierto Park, but no time is published, so it went to the queue.
+  - Candy Cane Lane (Thermal) is CANCELLED.
+- Laguna Woods: Laguna Woods Village tree lighting was Dec 5 (past).
+- La Habra Heights: Morning with Santa was Dec 5 (past).
+- Rolling Hills: the PVPHS "Rolling Hills Holiday Parade" Dec 12 is at Kelly Johnson Field House (Rolling Hills Estates). It matches the existing Peninsula parade, so it was not added.
+- Norwalk / Placentia / San Dimas / Port Hueneme / Fillmore: leads are aggregator-only or yodel.today (403), so they went to the browser queue as new-leads.
+
+### Still empty (151)
+Taken from the work order after the run. The full list is in wo/after.json.
+
+### Browser pass
+- Published 12 rows from the Dec 6 browser leads (6 events; North Pole Railway at Travel Town was split into 6 date blocks because hours vary and some nights are closed). 0 held, 0 duplicates, 0 rejected on dry-run and live. No updates or cancellations were sent. Details are in to-claude-final.md.
+
 ## Grok coverage update: 2026-12-05
 
 ### Focus categories (count vs min, before → after, from the work order)
