@@ -1571,7 +1571,7 @@ async function renderOutreach() {
 /* ---------- Ads: what Grok reported for the Facebook and Instagram ads, against the $300 budget. Read-only; copy and status change only by migration. ---------- */
 const usd = (c) => "$" + (Number(c || 0) / 100).toFixed(2);
 const ADPILL = { draft: "", in_review: "warn", active: "ok", paused: "", disapproved: "bad", ended: "" };
-const ADWARN = { over_total_budget: "Over $300", over_loaded_budget: "Over $280", campaign_over_budget: "Campaign over budget", not_in_launch_set: "Not in launch set", active_after_dec8: "Running past Dec 8", past_campaign_end: "Past campaign end", disapproved: "Disapproved", stale_report: "No report in 48 hours", spend_decreased: "Spend went down" };
+const ADWARN = { over_total_budget: "Over $300", over_loaded_budget: "Over loaded amount", campaign_over_budget: "Campaign over budget", not_in_launch_set: "Not in launch set", active_after_dec8: "Running past Dec 8", past_campaign_end: "Past campaign end", disapproved: "Disapproved", stale_report: "No report in 48 hours", spend_decreased: "Spend went down" };
 // The ads table, built with the DOM and textContent only (no HTML from data). Each ad id links to the ad Grok reported; a button expands the approved copy.
 const adEl = (tag, text, cls, attrs = {}) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 const adSafeUrl = (u) => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
@@ -1669,7 +1669,7 @@ const ADPANELS = {
     f.append(adPara("Grok builds the Facebook and Instagram ads and reports status every 2 days through a key-protected API. This page is read-only: ad copy and status change only by migration, and budgets are set by you in Meta Ads Manager."));
     const card = adEl("article", null, "ucard " + (t.spend_cents > t.budget_cents ? "u-limit" : t.spend_cents > t.loaded_cents ? "u-warning" : "u-ok"), { "aria-label": "Total spend" });
     const uh = adEl("div", null, "uh"); uh.append(adEl("h3", "Total spend"), adEl("span", d.configured ? "Key set" : "No key: API is off", "tag " + (d.configured ? "ok" : "bad")));
-    const num = adEl("p", null, "unum"); num.append(adEl("b", usd(t.spend_cents)), adEl("span", ` of ${usd(t.budget_cents)} (loaded ${usd(t.loaded_cents)}, reserve ${usd(t.reserve_cents)})`, "meta"));
+    const num = adEl("p", null, "unum"); num.append(adEl("b", usd(t.spend_cents)), adEl("span", ` of ${usd(t.budget_cents)}${t.reserve_cents ? ` (loaded ${usd(t.loaded_cents)}, reserve ${usd(t.reserve_cents)})` : ""}`, "meta"));
     const lp = adEl("p", `${fmt(t.impressions)} impressions, ${fmt(t.clicks)} clicks. Last report: ${adUtc(d.last_report_at)}.`, "meta"); lp.style.margin = "6px 0 0";
     card.append(uh, num, adBar("Spend against the $300 budget", pct), lp);
     const h = adEl("h2", "Alerts", "dh");

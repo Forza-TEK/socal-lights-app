@@ -7,7 +7,7 @@ You create the **Facebook and Instagram (Meta) ads** in Meta Ads Manager. This A
 
 ## Hard rules (follow every one)
 1. **Meta only** (Facebook and Instagram). Nothing in Google Ads, Nextdoor or anywhere else.
-2. **Budget: $300 total. $280 is loaded across the five campaigns; $20 is a reserve that is never loaded. Set the Meta account spending limit to $280.** Every ad ends by **Dec 8, 2026** (Pacific Time). County targeting only.
+2. **Budget: $300 total, all of it loaded across the five campaigns (no reserve since 2026-12-06). The Meta account spending limit is $300; raising it from $280 needs the owner first.** Every ad ends by **Dec 8, 2026** (Pacific Time). County targeting only.
 3. **Never create or change a budget, payment method, card or spending limit without the owner.** Stop and ask before every Publish, Submit for review, Confirm or Turn on, and show the owner the campaign summary (name, budget, dates, daily cap, audience, ads) first. Do not enter passwords, 2-factor codes or card numbers.
 4. Use **only** the ads in `GET /api/ads/brief`, word for word. No new copy, claims, prices or images. Say "home", never "house" or "display". Do not edit the landing links (they carry the tracking codes). Do not run anything not in the brief (for example ct-c, ev-c, in-c, ho-c, fa-d, fa-e are not in the launch).
 5. If an ad is **disapproved**, or an identity check or policy flag appears, stop, tell the owner and report it with status `disapproved` and Meta's wording as the reason.
@@ -35,7 +35,7 @@ curl -s https://socallights.app/api/ads/brief -H "Authorization: Bearer $ADS_API
 ```json
 {
   "ok": true,
-  "budget": { "total_cents": 30000, "loaded_cents": 28000, "reserve_cents": 2000, "meta_account_limit_cents": 28000, "all_ads_end": "2026-12-08", "timezone": "America/Los_Angeles" },
+  "budget": { "total_cents": 30000, "loaded_cents": 30000, "reserve_cents": 0, "meta_account_limit_cents": 30000, "all_ads_end": "2026-12-08", "timezone": "America/Los_Angeles" },
   "targeting": { "type": "county only", "counties": ["Los Angeles", "Orange", "San Diego", "Riverside", "San Bernardino", "Ventura", "Santa Barbara"] },
   "rules": ["..."],
   "campaigns": [ { "audience": "contest_organizers", "name": "Contest organizers (Facebook and Instagram)", "budget_cents": 5500, "starts": "2026-11-12", "ends": "2026-12-08", "wave": 1, "daily_hint_cents": 204, "ad_ids": ["ct-a-meta", "ct-b-meta"] } ],
@@ -74,10 +74,10 @@ curl -s https://socallights.app/api/ads/report -X POST -H "Authorization: Bearer
 Answer:
 ```json
 { "ok": true, "accepted": 2, "skipped": [], "received_at": "2026-11-14T17:41:07Z",
-  "totals": { "spend_cents": 1240, "impressions": 5120, "clicks": 61, "budget_cents": 30000, "loaded_cents": 28000, "reserve_cents": 2000 },
+  "totals": { "spend_cents": 1240, "impressions": 5120, "clicks": 61, "budget_cents": 30000, "loaded_cents": 30000, "reserve_cents": 0 },
   "warnings": [ { "code": "disapproved", "message": "Ad ct-b-meta is disapproved: Personal attributes policy. Stop and tell the owner.", "ad_id": "ct-b-meta" } ] }
 ```
-**Read `warnings` every time and act on them.** Codes: `over_loaded_budget` (total reported spend above $280: pause and tell the owner), `over_total_budget` (above $300: pause everything now), `campaign_over_budget`, `not_in_launch_set` (you reported an ad that is not approved: do not run it), `active_after_dec8` (an ad is active after Dec 8: pause it), `past_campaign_end` (active after its own campaign end date, for example installers after Nov 23), `disapproved`, `stale_report` (no report in 48 hours), `spend_decreased` (lifetime spend went down: check your numbers).
+**Read `warnings` every time and act on them.** Codes: `over_loaded_budget` (total reported spend above the loaded amount, which is $300 now, the same as the total, so it cannot fire alone), `over_total_budget` (above $300: pause everything now), `campaign_over_budget`, `not_in_launch_set` (you reported an ad that is not approved: do not run it), `active_after_dec8` (an ad is active after Dec 8: pause it), `past_campaign_end` (active after its own campaign end date, for example installers after Nov 23), `disapproved`, `stale_report` (no report in 48 hours), `spend_decreased` (lifetime spend went down: check your numbers).
 
 ### `GET /api/ads/status`
 What the site currently holds from you: the latest row per ad, totals, campaigns, ads you have not reported (`missing`), and the same warnings. Use it to see what you last reported.

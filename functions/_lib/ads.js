@@ -5,7 +5,8 @@
 import { sha256 } from "./auth.js";
 import { ptToday, ptDate } from "./time.js";
 
-export const TOTAL_BUDGET_CENTS = 30000, LOADED_BUDGET_CENTS = 28000, RESERVE_CENTS = 2000;
+// 2026-12-06: the $20 reserve is dropped (owner decision); the whole $300 is loaded across the campaigns, so the Meta account limit is $300 too. Loaded = total makes over_loaded_budget unreachable; it stays for a future reserve.
+export const TOTAL_BUDGET_CENTS = 30000, LOADED_BUDGET_CENTS = 30000, RESERVE_CENTS = 0;
 export const HARD_END = "2026-12-08"; // every ad ends by this date (Pacific Time)
 export const RATE_PER_MIN = 60, MAX_ROWS = 100, STALE_HOURS = 48, LOG_KEEP_DAYS = 90;
 export const STATUSES = ["draft", "in_review", "active", "paused", "disapproved", "ended"];
@@ -22,7 +23,7 @@ export const canonicalAdId = (id, known) => (known.has(id) ? id : known.has(id +
 export const RULES = [
   "Facebook and Instagram (Meta) only. Do not create anything in Google Ads, Nextdoor or anywhere else.",
   "Use ONLY the copy in this brief, word for word. No new ad copy, claims, prices or images. Say 'home', never 'house' or 'display'.",
-  "Total ad budget is $300: $280 is loaded across the campaigns below and $20 is a reserve that is never loaded. Set the Meta account spending limit to $280.",
+  "Total ad budget is $300, all of it loaded across the campaigns below (there is no reserve). The Meta account spending limit is $300: raising it from $280 needs the owner's say-so first, as every budget or limit change does.",
   "Every ad ends by Dec 8, 2026 (Pacific Time). Use a lifetime budget with an end date per ad set, equal to the campaign budget and dates below.",
   "Target by county only: " + COUNTIES.join(", ") + ". No city or ZIP targeting.",
   "Never create or change a budget, a payment method or a card without the owner. Stop and ask the owner before Publish, Submit for review, Confirm or Turn on.",
@@ -85,7 +86,7 @@ export const fileOut = (f, origin) => ({ asset_id: f.asset_id, path: f.path, url
 
 // ---------- warnings ----------
 // Pure: the same rules for the report response, the status endpoint and the admin tab.
-//   over_total_budget / over_loaded_budget : total reported spend above $300 / $280
+//   over_total_budget / over_loaded_budget : total reported spend above $300 / the loaded amount (also $300 now, so only over_total_budget can fire)
 //   campaign_over_budget                   : one audience campaign spent more than its budget
 //   not_in_launch_set                      : a reported ad is not an approved launch-set ad
 //   active_after_dec8                      : an ad is active and the report date or today is after Dec 8, 2026
@@ -99,7 +100,7 @@ export function computeWarnings({ campaigns, items, reports }, now = Date.now())
   const today = ptDate(now), total = reports.reduce((s, r) => s + r.spend_cents, 0);
   const usd = (c) => "$" + (c / 100).toFixed(2);
   if (total > TOTAL_BUDGET_CENTS) add("over_total_budget", `Reported spend ${usd(total)} is over the $300 total ad budget. Pause every ad and tell the owner.`, { spend_cents: total, limit_cents: TOTAL_BUDGET_CENTS });
-  else if (total > LOADED_BUDGET_CENTS) add("over_loaded_budget", `Reported spend ${usd(total)} is over the $280 loaded amount (the Meta account limit). Pause and tell the owner.`, { spend_cents: total, limit_cents: LOADED_BUDGET_CENTS });
+  else if (total > LOADED_BUDGET_CENTS) add("over_loaded_budget", `Reported spend ${usd(total)} is over the ${usd(LOADED_BUDGET_CENTS)} loaded amount (the Meta account limit). Pause and tell the owner.`, { spend_cents: total, limit_cents: LOADED_BUDGET_CENTS });
   const by = {};
   for (const r of reports) by[r.campaign] = (by[r.campaign] || 0) + r.spend_cents;
   for (const [a, s] of Object.entries(by)) { const c = camp.get(a); if (c && s > c.budget_cents) add("campaign_over_budget", `Campaign ${a} spent ${usd(s)}, over its ${usd(c.budget_cents)} budget.`, { campaign: a, spend_cents: s, limit_cents: c.budget_cents }); }

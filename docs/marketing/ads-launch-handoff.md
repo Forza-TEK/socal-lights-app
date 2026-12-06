@@ -5,7 +5,7 @@ Paste into a Claude in Chrome session or give to Grok. The owner is signed in to
 ## Hard rules
 - STOP and ask the owner before anything that spends money or publishes: before Publish, Submit for review, Confirm or Turn on. Show the owner the campaign summary first (name, budget, dates, daily cap, audience, ads).
 - Facebook and Instagram (Meta) only. Do NOT create anything in Google Ads or Nextdoor.
-- Budget: $280 is loaded across all Meta campaigns below ($20 reserve is held back and not loaded). Set the Meta account spending limit to $280. Every ad ends by Dec 8, 2026. Never raise a budget, change a payment method or add a card.
+- Budget: **$300** is loaded across all Meta campaigns below (no reserve since 2026-12-06; it was $280 loaded and a $20 reserve at launch). The Meta account spending limit is $300; raising it from $280 needs the owner first. Every ad ends by Dec 8, 2026. Never raise a budget, change a payment method or add a card.
 - Use lifetime budgets with an end date for each ad set, equal to the "Budget" and "Dates" shown; the daily figure is only for checking the pace.
 - Pacific Time. Target by county only (Los Angeles, Orange, San Diego, Riverside, San Bernardino, Ventura, Santa Barbara). No city or ZIP targeting.
 - Placements: Facebook feed, Instagram feed, Instagram Stories and Reels (Advantage+ placements is fine). Connect the Instagram business account to the SoCalLights.app Facebook Page so ads show under the SoCal Lights name.
