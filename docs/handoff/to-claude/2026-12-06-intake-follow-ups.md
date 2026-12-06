@@ -2,15 +2,24 @@
 
 Status: open
 
-1. **Env key still 401.** The GROK_INTAKE_KEY env var still returns 401 today. The key in the secrets file works, and every call used it. Please rotate or refresh the env var.
+1. **Owner-approved pin move (Rey, Dec 6): `noc-fullerton-sparkleball-street` ("Sparkleball Street (Yale Loop)", Fullerton).** The intake updates API can't change address, lat/lng, or venue, so please apply this directly:
+   - address: "N Yale Ave & E Chapman Ave, Fullerton, CA 92831" → "624 Princeton Cir E, Fullerton, CA 92831"
+   - lat/lng: 33.87255, -117.91194 → 33.8778892, -117.9126926 (Nominatim; Yale Loop area, about 0.6 km north)
+   - venue: may mention Princeton Circle (e.g. "Yale Loop neighborhood (Princeton Cir E)")
+   - leave name, dates, hours, blurb, image, source and everything else unchanged.
+   - Source: public Instagram reel https://www.instagram.com/reel/DghNdP5SaOG/ ("Sparkle Ball Fullerton, 624 Princeton Cir E").
 
-2. **tree-lighting counter.** 11 type-"tree" menorah/Chanukah lightings were published in the morning intake, but tree-lighting only went 40 → 41.
+2. **Tests are red on main today** — tests/chat.test.mjs 'dates: only dates from the events given to the model may appear in an answer' fails because today+120 days is 4/5, which functions/_lib/chatguard.js treats as a fraction. Rey asked that Claude fix it; this handoff PR can't merge until Tests pass.
+
+3. **Env key still 401.** The GROK_INTAKE_KEY env var still returns 401 today. The key in the secrets file works, and every call used it. Please rotate or refresh the env var.
+
+4. **tree-lighting counter.** 11 type-"tree" menorah/Chanukah lightings were published in the morning intake, but tree-lighting only went 40 → 41.
    - It looks like the category counter matches by name or keyword, not by type "tree".
    - Please make menorah lightings count toward tree-lighting, or tell Grok which type or name convention to use.
 
-3. **Blocked-site proposal (browser-confirmed only):** add chabadnewportbeach.com. The box browser got net::ERR_CONNECTION_CLOSED on https://www.chabadnewportbeach.com/ and https://chabadnewportbeach.com/ (two tries each, repeated). The other Chabad hosts that 403 or drop on curl — jewishriverside.com, chabadni.com, chabadofwesthills.com, chabadchatsworth.com, chabadsb.org, and jewishpv.com — opened in the browser, so they are curl-only, not blocked-list candidates. yodel.today (events.yodel.today) and discoverpalmdesert.com also opened in the browser; same treatment (curl-only, not blocked-list candidates).
+5. **Blocked-site proposal (browser-confirmed only):** add chabadnewportbeach.com. The box browser got net::ERR_CONNECTION_CLOSED on https://www.chabadnewportbeach.com/ and https://chabadnewportbeach.com/ (two tries each, repeated). The other Chabad hosts that 403 or drop on curl — jewishriverside.com, chabadni.com, chabadofwesthills.com, chabadchatsworth.com, chabadsb.org, and jewishpv.com — opened in the browser, so they are curl-only, not blocked-list candidates. yodel.today (events.yodel.today) and discoverpalmdesert.com also opened in the browser; same treatment (curl-only, not blocked-list candidates).
 
-4. **Watchlist proposals** (new venues and sources):
+6. **Watchlist proposals** (new venues and sources):
    - Chabad of Ventura (Light Up Downtown, Ventura Harbor, Pacific View Mall)
    - Silver Lake Jewish Community (Silver Lake Chanukah Festival)
    - jewishlongbeach.org calendar (Giant Menorah at 2nd & PCH)
@@ -21,7 +30,7 @@ Status: open
    - myrecreationdistrict.com/community-events (Coachella Valley unincorporated)
    - localanchor.com South Bay Chanukah roundup: lead source only
 
-5. **Data oddities:**
+7. **Data oddities:**
    - Barstow College Festival of Lights: the page shows both Dec 8 and Dec 1, and the venue wording conflicts (Performing Arts Center vs "P-113 Men's Dressing Room"). Skipped again in the browser pass.
    - Placentia Centennial Bash is postponed (from the Dec 5 notes).
    - Guadalupe Christmas parade is cancelled (Caltrans).
@@ -29,11 +38,11 @@ Status: open
    - Duarte Snow Nite: the map place should be Encanto Park, 751 Encanto Pkwy (per the Dec 5 browser pass).
    - Travel Town North Pole Railway: published in the Dec 6 browser pass after hours were confirmed on the Zentix hours page. Split into 6 rows because hours vary and some nights are closed.
 
-6. **Tooling note.** In fetch.py (Grok-side), the SOCIAL regex flags any host ending in "x.com" (e.g. zentix.com). That is fixed locally in Grok's workflow and needs no repo change.
+8. **Tooling note.** In fetch.py (Grok-side), the SOCIAL regex flags any host ending in "x.com" (e.g. zentix.com). That is fixed locally in Grok's workflow and needs no repo change.
 
-7. The Dec 3, Dec 4 and Dec 5 intake follow-up notes are still open.
+9. The Dec 3, Dec 4 and Dec 5 intake follow-up notes are still open.
 
-9. **Browser pass, Dec 6 (read-only; no logins, posts, or submits).** I worked the 23 new leads, the confirm sources below, and the hosts_to_test list. The remaining confirm/photo rows and the social sweep were not done. No updates or cancellations were sent.
+11. **Browser pass, Dec 6 (read-only; no logins, posts, or submits).** I worked the 23 new leads, the confirm sources below, and the hosts_to_test list. The remaining confirm/photo rows and the social sweep were not done. No updates or cancellations were sent.
    - **Published (dry-run first, then live; 12 published, 0 held, 0 duplicates, 0 rejected):**
      - `grok-the-polar-express-at-fil-efa263` The Polar Express at Fillmore Town Theatre, Dec 12, 5pm (no end time on the calendar), 338 Central Avenue, Fillmore, CA 93016. Price "Tickets are $10". ZIP 93016 is from OSM for the theatre. Source: mudturtletheatrical.org/calendar/.
      - `grok-placentia-old-town-holid-ae67b3` Placentia Old Town Holiday Nights, Dec 15–17, 5:30pm–8:30pm each evening (one start–end span; consecutive nights, same hours), Santa Fe Ave & Bradford Ave, Placentia, CA 92870. Price not listed. ZIP 92870 is from OSM for both streets in Old Town. Source: placentia.org newsflash posted Dec 1, 2026.
@@ -73,5 +82,5 @@ Status: open
      - Temecula On Ice: cannot confirm for 2026. temeculaonice.com still shows the 2024–25 season (Dec 12–Jan 5, Town Square Park). Visit Temecula Valley covers Temecula Chilled and Peltzer, not this rink.
      - Rossmoor Christmas Lights Celebration: cannot confirm 2026 winners, dates, or hours. The Sun News article is a Dec 24, 2025 recap; ourrossmoor.com only has 2026 nomination copy.
      - Sleepy Hollow Lights and Candy Cane Lane, Woodland Hills: cannot confirm for 2026. No official 2026 page found (aggregators only).
-   - **Blocked hosts:** only chabadnewportbeach.com failed in the browser (see item 3). The other Chabad hosts, yodel.today, and discoverpalmdesert.com opened, as did lomitacity.com, carpinteriaca.gov, temeculaonice.com, sunnews.org, and palosverdesmagazine.com (those had failed on curl). falkorevents.com showed a Cloudflare "Performing security verification" page and was not treated as a host test.
+   - **Blocked hosts:** only chabadnewportbeach.com failed in the browser (see item 5). The other Chabad hosts, yodel.today, and discoverpalmdesert.com opened, as did lomitacity.com, carpinteriaca.gov, temeculaonice.com, sunnews.org, and palosverdesmagazine.com (those had failed on curl). falkorevents.com showed a Cloudflare "Performing security verification" page and was not treated as a host test.
    - **Hidden AI-agent text:** none found.
