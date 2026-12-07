@@ -7,7 +7,7 @@ You create the **Facebook and Instagram (Meta) ads** in Meta Ads Manager. This A
 
 ## Hard rules (follow every one)
 1. **Meta only** (Facebook and Instagram). Nothing in Google Ads, Nextdoor or anywhere else.
-2. **Budget: $300 total, all of it loaded across the five campaigns (no reserve since 2026-12-06). The Meta account spending limit is $300; raising it from $280 needs the owner first.** Every ad ends by **Dec 8, 2026** (Pacific Time). County targeting only.
+2. **Budget: $400 total, all loaded across the five campaigns and none held in reserve (owner, 2026-12-07).** The Meta account spending limit is **$400.00**, verified 11:16 AM PT on Dec 7 after a reload. Before that there was no account spending limit. Meta made it a monthly limit that resets on the 1st, so the season cap is the lifetime ad set budgets. Contest organizers, families and homeowners end **Dec 31, 2026**. Installers end **Dec 8, 2026** (Meta will not take a Dec 31 end on a budget under $62.37). Event holders ended Dec 1. County targeting only.
 3. **Never create or change a budget, payment method, card or spending limit without the owner.** Stop and ask before every Publish, Submit for review, Confirm or Turn on, and show the owner the campaign summary (name, budget, dates, daily cap, audience, ads) first. Do not enter passwords, 2-factor codes or card numbers.
 4. Use **only** the ads in `GET /api/ads/brief`, word for word. No new copy, claims, prices or images. Say "home", never "house" or "display". Do not edit the landing links (they carry the tracking codes). Do not run anything not in the brief (for example ct-c, ev-c, in-c, ho-c, fa-d, fa-e are not in the launch).
 5. If an ad is **disapproved**, or an identity check or policy flag appears, stop, tell the owner and report it with status `disapproved` and Meta's wording as the reason.
@@ -35,14 +35,14 @@ curl -s https://socallights.app/api/ads/brief -H "Authorization: Bearer $ADS_API
 ```json
 {
   "ok": true,
-  "budget": { "total_cents": 30000, "loaded_cents": 30000, "reserve_cents": 0, "meta_account_limit_cents": 30000, "all_ads_end": "2026-12-08", "timezone": "America/Los_Angeles" },
+  "budget": { "total_cents": 40000, "loaded_cents": 40000, "reserve_cents": 0, "meta_account_limit_cents": 40000, "all_ads_end": "2026-12-31", "timezone": "America/Los_Angeles" },
   "targeting": { "type": "county only", "counties": ["Los Angeles", "Orange", "San Diego", "Riverside", "San Bernardino", "Ventura", "Santa Barbara"] },
   "rules": ["..."],
-  "campaigns": [ { "audience": "contest_organizers", "name": "Contest organizers (Facebook and Instagram)", "budget_cents": 5500, "starts": "2026-11-12", "ends": "2026-12-08", "wave": 1, "daily_hint_cents": 204, "ad_ids": ["ct-a-meta", "ct-b-meta"] } ],
-  "ads": [ { "ad_id": "ct-a-meta", "campaign": "contest_organizers", "wave": 1, "headline": "...", "primary_text": "...", "description": "...", "cta": "Learn more", "landing_url": "https://socallights.app/add-contest?ref=mt-ct-a&utm_source=meta&...", "ref": "mt-ct-a", "visual": "...", "asset_id": "a03-contest-screens", "assets": [ { "url": "https://socallights.app/ad-assets/...", "sha256": "...", "bytes": 217581, "content_type": "image/png" } ], "starts": "2026-11-12", "ends": "2026-12-08" } ]
+  "campaigns": [ { "audience": "contest_organizers", "name": "Contest organizers (Facebook and Instagram)", "budget_cents": 10500, "starts": "2026-11-12", "ends": "2026-12-31", "wave": 1, "daily_hint_cents": 210, "ad_ids": ["ct-a-meta", "ct-b-meta"] } ],
+  "ads": [ { "ad_id": "ct-a-meta", "campaign": "contest_organizers", "wave": 1, "headline": "...", "primary_text": "...", "description": "...", "cta": "Learn more", "landing_url": "https://socallights.app/add-contest?ref=mt-ct-a&utm_source=meta&...", "ref": "mt-ct-a", "visual": "...", "asset_id": "a03-contest-screens", "assets": [ { "url": "https://socallights.app/ad-assets/...", "sha256": "...", "bytes": 217581, "content_type": "image/png" } ], "starts": "2026-11-12", "ends": "2026-12-31" } ]
 }
 ```
-Budgets (all lifetime budgets with an end date; the daily figure is only to check pace): contest organizers **$55** Nov 12 to Dec 8; event holders **$45** Nov 12 to Dec 1; installers **$20** Nov 12 to Nov 23; families **$100** Nov 24 to Dec 8; homeowners **$60** Nov 24 to Dec 8. Total $280. Wave 1 (contest organizers, event holders, installers) is submitted for review by Nov 9 and starts Nov 12; wave 2 (families, homeowners) starts Nov 24.
+Budgets (lifetime, with an end date; the daily figure is only to check pace): contest organizers **$105** Nov 12 to Dec 31 (about $2.10 a day); event holders **$45** Nov 12 to Dec 1 (ended; $44.84 spent); installers **$40** Nov 12 to Dec 8 (about $1.48 a day); families **$120** Nov 24 to Dec 31 (about $3.16 a day); homeowners **$90** Nov 24 to Dec 31 (about $2.37 a day). Those rows add up to **$400**. Reserve is $0. The Meta account spending limit is **$400.00** (verified 11:16 AM PT on Dec 7). It is a monthly limit that resets on the 1st, so the season cap is these lifetime ad set budgets.
 
 ### `GET /api/ads/assets`
 The pictures and videos, with absolute URLs, `sha256`, size, and the ad ids that use each file. Download each file, check the `sha256`, and upload it to Meta. Use only these files.
@@ -74,19 +74,19 @@ curl -s https://socallights.app/api/ads/report -X POST -H "Authorization: Bearer
 Answer:
 ```json
 { "ok": true, "accepted": 2, "skipped": [], "received_at": "2026-11-14T17:41:07Z",
-  "totals": { "spend_cents": 1240, "impressions": 5120, "clicks": 61, "budget_cents": 30000, "loaded_cents": 30000, "reserve_cents": 0 },
+  "totals": { "spend_cents": 1240, "impressions": 5120, "clicks": 61, "budget_cents": 40000, "loaded_cents": 40000, "reserve_cents": 0 },
   "warnings": [ { "code": "disapproved", "message": "Ad ct-b-meta is disapproved: Personal attributes policy. Stop and tell the owner.", "ad_id": "ct-b-meta" } ] }
 ```
-**Read `warnings` every time and act on them.** Codes: `over_loaded_budget` (total reported spend above the loaded amount, which is $300 now, the same as the total, so it cannot fire alone), `over_total_budget` (above $300: pause everything now), `campaign_over_budget`, `not_in_launch_set` (you reported an ad that is not approved: do not run it), `active_after_dec8` (an ad is active after Dec 8: pause it), `past_campaign_end` (active after its own campaign end date, for example installers after Nov 23), `disapproved`, `stale_report` (no report in 48 hours), `spend_decreased` (lifetime spend went down: check your numbers).
+**Read `warnings` every time and act on them.** Codes: `over_loaded_budget` (total reported spend above the loaded amount, which is $400 now, the same as the total, so it cannot fire alone), `over_total_budget` (above $400: pause everything now), `campaign_over_budget`, `not_in_launch_set` (you reported an ad that is not approved: do not run it), `active_after_dec8` (an ad is active after Dec 31: pause it; the code name is unchanged), `past_campaign_end` (active after its own campaign end date: event holders after Dec 1, installers after Dec 8), `disapproved`, `stale_report` (no report in 48 hours), `spend_decreased` (lifetime spend went down: check your numbers).
 
 ### `GET /api/ads/status`
 What the site currently holds from you: the latest row per ad, totals, campaigns, ads you have not reported (`missing`), and the same warnings. Use it to see what you last reported.
 
 ## Cadence
-Every 2 days: `GET /api/ads/status` (what is on file), read Meta's numbers, `POST /api/ads/report` for every ad in the brief (including paused and ended ones), act on `warnings`. After Dec 8 report each ad once as `ended` and stop.
+Every 2 days: `GET /api/ads/status` (what is on file), read Meta's numbers, `POST /api/ads/report` for every ad in the brief (including paused and ended ones), act on `warnings`. Report installers as `ended` after Dec 8, and every remaining ad once as `ended` after Dec 31, then stop.
 
 ## What the owner sees
-Admin > Ads: each campaign's spend against its budget, a progress bar to $300, each ad's status (the ad id links to the ad you reported with `ad_url`; a Details button shows the approved copy, files, budget, dates and last status message), spend, clicks, last report time, landings per ref code (counted by the site, not by Meta), alerts (over budget, disapproved, running past Dec 8, no report in 48 hours) and a CSV. Ad copy and status change only by migration; there is no way to edit an ad through this API.
+Admin > Ads: each campaign's spend against its budget, a progress bar to $400, each ad's status (the ad id links to the ad you reported with `ad_url`; a Details button shows the approved copy, files, budget, dates and last status message), spend, clicks, last report time, landings per ref code (counted by the site, not by Meta), alerts (over budget, disapproved, running past Dec 31, no report in 48 hours) and a CSV. Ad copy and status change only by migration; there is no way to edit an ad through this API.
 
 ## Owner steps: create the key (once)
 1. Generate a long random value (at least 32 characters) in your password manager. Do not type it into a chat, an email or a file in the repo.
