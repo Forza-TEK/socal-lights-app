@@ -90,6 +90,81 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Run 2026-12-07 (Mon, scheduled intake)
+
+Focus: tree lightings (still thinnest by far: 34/150, kept from yesterday) and holiday runs (64/90, rotated in), markets secondary; NYE share (New Year's still LOW).
+Monday recurring-event check done with skip_attempted_days=0 (802 work-order rows over 2 pages: 269 to confirm, 533 without photo).
+
+New events: 37 published (35 in the morning intake, 2 in the browser pass; 0 held, 0 duplicate, 0 rejected live in either batch). Morning dry run dropped 1 ungeocodable mall address and 1 duplicate before sending; the browser-pass dry run and live run both had 0 rejected.
+
+First events added in: Banning, Bell Gardens, Cerritos (morning intake), and Calimesa (browser pass: Christmas at Crown Village). Empty cities 152 → 149 after the morning intake, then 149 → 148 after the browser pass.
+
+Thin categories (start → after morning intake, christmas upcoming 897 → 922; browser pass 922 → 924, no thin-category change):
+
+- tree-lighting 34→35 /150 (South Gate festival + lighting; Dec 8–13 lightings found by search were already on the map: Paradise Point, La Colonia, Poway)
+- runs 64→66 /90 (RunSignup already exhausted by earlier runs; new ones came from run-club pages and Eventbrite)
+- markets 45 /60 (+1)
+- ballet-theater 36 → off the thin list (≥40)
+- parade 47, light-shows 36, home-displays 161 (none added), ice-snow 32 unchanged
+
+Parent sources checked today:
+
+- ccpa.cerritos.gov 2026–27 events calendar (Cerritos Center for the Performing Arts) — 4 holiday shows.
+- app.dialed-health.org run-club event pages (Inland Empire) — Christmas group run.
+- Patch Banning-Beaumont; Eventbrite Banning/Bell Gardens.
+- cityofsouthgate.org Events directory.
+- santapaulapbid.org/happy-holidays + santapaulaoddfellows.org (train display; hours only on JS ticket page → browser queue).
+- Empty-city checks with nothing upcoming left at the end of the morning intake: Rialto, San Dimas, Port Hueneme, Loma Linda, Calimesa (events already past). Calimesa is no longer empty after the browser pass.
+- Tree-lighting guides: sandiegocaliving tree-lightings 2026, thethriveoc OC guide, Coachella Valley guide — all December lightings already on the map or past.
+
+Suggested watchlist additions: ccpa.cerritos.gov events calendar; cityofsouthgate.org Events-directory; santapaulapbid.org/happy-holidays; app.dialed-health.org (run clubs).
+
+### Browser pass
+- Published 2 events from the Dec 7 browser leads: Christmas at Crown Village (`grok-christmas-at-crown-villa-408abc`, Calimesa) and Old Tyme Christmas at the Ranch (`grok-old-tyme-christmas-at-th-8d9257`, Banning). 0 held, 0 duplicates, 0 rejected on dry-run and live. Both are on the map. No updates were sent (National City Kimball hours left for Claude; secondary sources only). Partial pass: 32 confirms, social sweeps, and photo rows were not checked. Details are in the to-claude note.
+
+## grok-coverage update — 2026-12-06 (Sun) intake run
+(Please merge this into docs/handoff/grok-coverage.md.)
+
+### Focus this run
+- tree-lighting (still THIN by far; it was also yesterday's focus): this run used menorah lightings.
+- trains and parades.
+- NYE share: 11 NYE parties and 1 first-day hike.
+
+### Category counts (christmas season, work order before → after)
+- Upcoming events: 943 → 985
+- tree-lighting 40 → 41 /150 THIN. 11 type-"tree" menorah rows were published, but the count only rose by 1 (see to-claude).
+- parade 51 → 51 /60
+- markets 54 → 59 /60
+- light-shows 35 → 36 /40
+- home-displays 160 → 160 /250
+- trains 12 → 13 /15
+- ice-snow 35 → 35 /40
+- runs 72 → 74 /90
+- thanksgiving 1 → 1 (season over)
+
+### Empty cities
+- Count: 163 → 151. At the start of the run the count had risen from 134, because past events dropped off.
+- First events today (12): Baldwin Park, Bellflower, Big Bear City, Blythe, Bonita, Fort Irwin, Los Alamitos, Moreno Valley, Newhall, San Fernando, Seal Beach, South Pasadena.
+
+### Parent sources checked for small and unincorporated places (nothing publishable)
+- Coto de Caza / Ladera Heights / Oak Hills: Coto de Caza listings are yodel.today (403) or Ladera Ranch events (Ladera Ranch already has events). No Ladera Heights or Oak Hills event was found.
+- Isla Vista / UCSB / Summerland / Vandenberg Village / Guadalupe (sources: ivparks.org Dec calendar and Noozhawk county roundup):
+  - IV Candy Canes was Dec 1 (past).
+  - The Guadalupe Christmas parade is CANCELLED (Caltrans work).
+- Oasis / Thermal / Bermuda Dunes / Indio Hills / Mecca (source: Desert Recreation District community-events, plus the ACTIVE listings):
+  - Oasis Posada is Dec 19 at Oasis del Desierto Park, but no time is published, so it went to the queue.
+  - Candy Cane Lane (Thermal) is CANCELLED.
+- Laguna Woods: Laguna Woods Village tree lighting was Dec 5 (past).
+- La Habra Heights: Morning with Santa was Dec 5 (past).
+- Rolling Hills: the PVPHS "Rolling Hills Holiday Parade" Dec 12 is at Kelly Johnson Field House (Rolling Hills Estates). It matches the existing Peninsula parade, so it was not added.
+- Norwalk / Placentia / San Dimas / Port Hueneme / Fillmore: leads are aggregator-only or yodel.today (403), so they went to the browser queue as new-leads.
+
+### Still empty (151)
+Taken from the work order after the run. The full list is in wo/after.json.
+
+### Browser pass
+- Published 12 rows from the Dec 6 browser leads (6 events; North Pole Railway at Travel Town was split into 6 date blocks because hours vary and some nights are closed). 0 held, 0 duplicates, 0 rejected on dry-run and live. No updates or cancellations were sent. Details are in to-claude-final.md.
+
 ## Grok coverage update: 2026-12-05
 
 ### Focus categories (count vs min, before → after, from the work order)

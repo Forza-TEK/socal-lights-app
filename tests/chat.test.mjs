@@ -10,23 +10,30 @@ import { onRequestGet as adminGet, onRequestPost as adminPost } from "../functio
 import { PUBLIC_PLANS, PUBLIC_EVENT_PLANS, PUBLIC_COMPONENT_CENTS, PUBLIC_INSTALLER_PLANS } from "../functions/_lib/featured.js";
 import { PUBLIC_CONTEST_PASSES } from "../functions/_lib/passes.js";
 import { MESSAGES, classify, filterOutput, amountsIn, datesIn, stripFigures, parseMessages } from "../functions/_lib/chatguard.js";
-import { priceFacts, resetChatCache } from "../functions/_lib/chatkb.js";
+import { priceFacts, resetChatCache, seasonFacts } from "../functions/_lib/chatkb.js";
 import { readSettings, writeSettings, usageState, capReason, recordUsage, utcDay, neuronsFor, claudeMicroUsd, FREE_NEURONS_PER_DAY } from "../functions/_lib/chatsettings.js";
 import { readWorkersReply } from "../functions/_lib/chatmodel.js";
 
 const ORIGIN = "https://socallights.app";
 const dollars = (c) => "$" + c / 100;
-// relative to today so the suite does not age out. WRONG is a date that nothing the model is shown can contain: no stored event uses it and the help text never names it (real events run into late December and January, and a date on one of them would be a legitimate answer)
+// relative to today so the suite does not age out. WRONG is a date nothing the model is shown can contain: no stored event uses it, the help text never names it,
+// and it is not a season date (those are legitimate answers). Its M/D form must be one the guard reads as a date: chatguard leaves fraction pairs (4/5, 1/2, ...) in the answer on purpose.
 import { readdirSync, readFileSync } from "node:fs";
 import { KB_CHUNKS } from "../functions/_lib/chatkb-data.js";
 const MIGRATED = readdirSync("migrations").filter((f) => f.endsWith(".sql")).map((f) => readFileSync("migrations/" + f, "utf8")).join("\n"), KBTEXT = JSON.stringify(KB_CHUNKS);
-// today+10 and today+25 stay upcoming, but neither endpoint may be Dec 25. The Christmas refusal below says "Dec 25", and that date is legitimate once a year when the fixture ends on it.
-const offDec25 = (n) => { let i = n; while (ptToday(i).slice(5) === "12-25") i += 1; return ptToday(i); };
-const START = offDec25(10), END = offDec25(25);
-// chatguard ignores a bare m/d that is also a common fraction (4/5 is "four fifths", not April 5), so a wrong-date fixture must not be one of those
-const FRACTIONISH = new Set(["1/2", "1/3", "2/3", "1/4", "3/4", "1/5", "2/5", "3/5", "4/5", "1/8", "3/8", "5/8", "7/8"]);
-const WRONG = Array.from({ length: 120 }, (_, i) => ptToday(120 + i)).find((d) => { const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+d.slice(5, 7) - 1], day = +d.slice(8, 10), m = +d.slice(5, 7); return !MIGRATED.includes(d) && !FRACTIONISH.has(`${m}/${day}`) && ![`${M} ${day}`, `${M.slice(0, 3)} ${day}`, `${day} ${M}`, `${m}/${day}`].some((x) => KBTEXT.includes(x)); }) || ptToday(300);
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const SEASON_MD = seasonFacts().dates;
+const slashIsDate = (d) => { const m = +d.slice(5, 7), day = +d.slice(8, 10); return datesIn(`${m}/${day}`).has(String(m).padStart(2, "0") + "-" + String(day).padStart(2, "0")); };
+const outOfContext = (d, startMd, endMd) => { const M = MONTHS[+d.slice(5, 7) - 1], day = +d.slice(8, 10), m = +d.slice(5, 7), md = d.slice(5); return slashIsDate(d) && !SEASON_MD.has(md) && md !== startMd && md !== endMd && !MIGRATED.includes(d) && ![`${M} ${day}`, `${M.slice(0, 3)} ${day}`, `${day} ${M}`, `${m}/${day}`].some((x) => KBTEXT.includes(x)); };
+// `day(n)` is the LA calendar date n days from a frozen instant. today+10 and today+25 stay upcoming, but neither may be Dec 25: the Christmas refusal says "Dec 25", which is legitimate once a year when the fixture ends on it.
+function fixtureDates(day) {
+  const off = (n) => { let i = n; while (day(i).slice(5) === "12-25") i += 1; return day(i); };
+  const start = off(10), end = off(25);
+  const wrong = Array.from({ length: 366 }, (_, i) => day(120 + i)).find((d) => outOfContext(d, start.slice(5), end.slice(5)));
+  if (!wrong) throw new Error("chat date test: no out-of-context date");
+  return { start, end, wrong };
+}
+const { start: START, end: END, wrong: WRONG } = fixtureDates(ptToday);
 const parts = (ymd) => ({ month: MONTHS[+ymd.slice(5, 7) - 1], mon: MONTHS[+ymd.slice(5, 7) - 1].slice(0, 3), day: +ymd.slice(8, 10), m: +ymd.slice(5, 7) });
 const short = (ymd) => `${parts(ymd).mon} ${parts(ymd).day}`, long = (ymd) => `${parts(ymd).month} ${parts(ymd).day}`;
 
@@ -148,6 +155,20 @@ test("dates: only dates from the events given to the model may appear in an answ
     if (expect === "ok") assert.equal(r.body.reply, says, q); else { assert.equal(r.body.reply, MESSAGES.date, q + " -> " + says); assert.equal(r.body.filtered, "date"); }
   }
   assert.ok(calls[0].system.includes("Zzyzx Light Show") && calls[0].system.includes(`${short(START)} to ${short(END)}`) && calls[0].system.includes("confirmed"));
+});
+
+test("dates: the out-of-context date is one the guard strips on every day of a leap year", () => {
+  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
+  const noon = Date.parse("2028-01-01T20:00:00Z"); // midday Pacific, so each 24h step is the next calendar day, including Feb 29
+  for (let i = 0; i < 366; i++) {
+    const now = noon + i * 86400_000;
+    const { start, end, wrong } = fixtureDates((n) => fmt.format(new Date(now + n * 86400_000)));
+    const allowed = new Set(SEASON_MD);
+    allowed.add(start.slice(5)); allowed.add(end.slice(5));
+    const { month, day: dd, m } = parts(wrong);
+    for (const says of [`It ends on ${month} ${dd}.`, `It opens ${m}/${dd}.`, `It closes on ${dd} ${month}.`])
+      assert.equal(filterOutput(says, { allowedDates: allowed }).blocked, "date", `${says} when today is ${fmt.format(new Date(now))}`);
+  }
 });
 
 test("events: expected events are labelled as unconfirmed, past events are left out, no match says so", async () => {
@@ -758,7 +779,7 @@ test("audit gaps are filled: seasons and boat parades, filters, sign out, paymen
 
 // ---------------------------------------------------------------- audit 2026-11-11 (help, assistant and copy)
 import { readFileSync as readFileAudit } from "node:fs";
-import { rankArticles, buildContext, seasonFacts } from "../functions/_lib/chatkb.js";
+import { rankArticles, buildContext } from "../functions/_lib/chatkb.js";
 import { loadArticles } from "../functions/_lib/help.js";
 
 test("audit AST-03: stop-the-emails and unsubscribe questions get the curated answer and the Help article, with no model call", async () => {
