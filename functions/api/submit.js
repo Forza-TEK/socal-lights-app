@@ -22,7 +22,7 @@ import { normZip, phoneField, normName, normStreet, normText, normEmailText, nor
 const AUTO_HOMES_PER_DAY = 60; // safety valve: past this many in a day, new homes wait for review
 import { needsReview } from "../_lib/moderation.js"; // the same "needs a person to look" rule the edit sheet uses
 import { getContest, windows, isStaff, judgeOf } from "../_lib/contests.js";
-import { homeKey } from "../_lib/homes.js";
+import { homeKey, entryCenter } from "../_lib/homes.js";
 import { sniffImage as sniff } from "../_lib/imgsniff.js";
 
 const MAX_PHOTOS = 8;
@@ -141,8 +141,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
 
   // The pin goes on the exact address; if it can't be found it falls back to the city center (the admin can fix it)
-  let [lat, lng] = CITY[city];
-  const geo = {}, pt = await geocodeAddress(address, city, [lat, lng], 30, fetch, geo); const located = !!pt; if (pt) [lat, lng] = pt; // geo.ambiguous: the Census found two places for this address (audit F-04)
+  const spot = entryCenter(contest, city); let [lat, lng] = spot.center; // a contest with its own pin is measured from that pin; Los Angeles and San Diego allow 45 km (maxKmFor)
+  const geo = {}, pt = await geocodeAddress(address, city, spot.center, spot.maxKm, fetch, geo); const located = !!pt; if (pt) [lat, lng] = pt; // geo.ambiguous: the Census found two places for this address (audit F-04)
   const county = await countyFor(env, city, lat, lng); // F-07: from the city table, no events scan
 
   // M2: what makes a new home wait for a person instead of going live (contest entries follow the organizer's own approval setting instead).

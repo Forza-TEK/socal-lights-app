@@ -2,7 +2,7 @@
 import { CITY } from "../../public/cities.js";
 import { streetParts } from "./addrkey.js";
 import { normStreet, normName, normZip, tidy } from "./fields.js";
-import { geocodeAddress, clean } from "./util.js";
+import { geocodeAddress, clean, maxKmFor } from "./util.js";
 
 // One request may make at most 50 outgoing calls on the Cloudflare free plan (every fetch and every D1 query counts, docs/runbooks/cloudflare-limits.md).
 // A home costs up to 2 geocoder fetches (Census, then OpenStreetMap), so 10 homes cost at most 20, plus about 15 database and mail calls: safely under 50.
@@ -73,11 +73,18 @@ export function homeKey(address) {
 
 export const homeTitle = (name, street) => normName(clean(name, 90)) || `Home at ${street}`;
 
+// The point a contest entry is measured from, and how far from it an address may be. A contest with its own pin (contests.map_lat / map_lng, a neighborhood of a big city)
+// uses it with 30 km; otherwise the city centre, with the city's own limit (45 km for Los Angeles and San Diego, see maxKmFor). `city` is the city the home is in.
+export function entryCenter(contest, city) {
+  const pin = contest && Number.isFinite(contest.map_lat) && Number.isFinite(contest.map_lng) && (!city || city === contest.city) ? [contest.map_lat, contest.map_lng] : null;
+  return pin ? { center: pin, maxKm: 30 } : { center: CITY[city || (contest && contest.city)] || CITY["Irvine"], maxKm: maxKmFor(city || (contest && contest.city)) };
+}
+
 // Looks one parsed home up. Returns { pt, matched } or { reason }. A home that can't be placed is never made up from the city center.
 export async function locate(home, contest) {
-  const center = CITY[contest.city] || CITY["Irvine"], info = {};
+  const { center, maxKm } = entryCenter(contest, contest.city), info = {};
   const address = home.zip ? `${home.street}, ${home.city}, CA ${home.zip}` : home.street;
-  const pt = await geocodeAddress(address, home.city, center, 30, undefined, info);
+  const pt = await geocodeAddress(address, home.city, center, maxKm, undefined, info);
   if (pt) return { pt, matched: info.matched || "" };
   if (info.down) return { reason: "The address lookup isn't answering right now. Try again in a few minutes." };
   if (info.far) return { reason: `Found, but too far from ${contest.city}. Check the city.` };

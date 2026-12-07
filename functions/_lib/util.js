@@ -201,6 +201,8 @@ const kmBetween = (a, b) => {
 // nothing is found. A match more than maxKm from the chosen city is rejected as a wrong hit.
 // `info` (optional) is filled in for callers that explain the result: info.matched (the address the geocoder matched), info.far (a hit was
 // rejected for being too far from the city) and info.down (no geocoder answered at all).
+// How far from a city's centre an address may be and still count as that city. Los Angeles and San Diego are huge (San Pedro is 37 km from downtown Los Angeles), so they get 45 km, as the Grok intake already did; every other city 30 km.
+export const maxKmFor = (city) => (city === "Los Angeles" || city === "San Diego" ? 45 : 30);
 export async function geocodeAddress(address, city, cityPoint, maxKm = 30, doFetch = fetch, info = {}) {
   const q = `${address}, ${city}, CA`;
   const attempts = [
