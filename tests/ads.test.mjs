@@ -31,19 +31,22 @@ const send = (env, rows) => call(report, env, "report", { method: "POST", body: 
 const withNow = async (iso, fn) => { const undo = freezeNow(iso); try { return await fn(); } finally { undo(); } };
 const codes = (r) => r.body.warnings.map((w) => w.code);
 
-test("migration: Meta only, launch set approved, six not in launch, budgets add up to $300 (installers extended to $40 by migration 0300)", () => {
+test("migration: Meta only, launch set approved, six not in launch, budgets add up to $400 (live Meta split, migration 0306)", () => {
   const { raw } = mk();
-  const items = raw.prepare("SELECT id, status, wave, platform, audience FROM ads_items ORDER BY id").all();
+  const items = raw.prepare("SELECT id, status, wave, platform, audience, ends FROM ads_items ORDER BY id").all();
   assert.deepEqual(items.filter((i) => i.status === "approved").map((i) => i.id).sort(), [...LAUNCH].sort());
   assert.deepEqual(items.filter((i) => i.status === "not_in_launch").map((i) => i.id).sort(), ["ct-c-meta", "ev-c-meta", "fa-d-meta", "fa-e-meta", "ho-c-meta", "in-c-meta"]);
   assert.ok(items.every((i) => i.platform === "meta" && /-meta$/.test(i.id)));
-  assert.equal(raw.prepare("SELECT SUM(budget_cents) AS n FROM ads_campaigns").get().n, 30000);
-  const c = Object.fromEntries(raw.prepare("SELECT audience, budget_cents, starts, ends FROM ads_campaigns").all().map((r) => [r.audience, r]));
-  assert.deepEqual([c.contest_organizers.budget_cents, c.contest_organizers.starts, c.contest_organizers.ends], [5500, "2026-11-12", "2026-12-08"]);
+  assert.equal(raw.prepare("SELECT SUM(budget_cents) AS n FROM ads_campaigns").get().n, 40000);
+  const c = Object.fromEntries(raw.prepare("SELECT audience, budget_cents, starts, ends, daily_hint_cents FROM ads_campaigns").all().map((r) => [r.audience, r]));
+  assert.deepEqual([c.contest_organizers.budget_cents, c.contest_organizers.starts, c.contest_organizers.ends, c.contest_organizers.daily_hint_cents], [10500, "2026-11-12", "2026-12-31", 210]);
   assert.deepEqual([c.event_holders.budget_cents, c.event_holders.ends], [4500, "2026-12-01"]);
-  assert.deepEqual([c.installers.budget_cents, c.installers.ends], [4000, "2026-12-08"]);
-  assert.deepEqual([c.families.budget_cents, c.families.starts], [10000, "2026-11-24"]);
-  assert.deepEqual([c.homeowners.budget_cents, c.homeowners.ends], [6000, "2026-12-08"]);
+  assert.deepEqual([c.installers.budget_cents, c.installers.ends, c.installers.daily_hint_cents], [4000, "2026-12-08", 148]);
+  assert.deepEqual([c.families.budget_cents, c.families.starts, c.families.ends, c.families.daily_hint_cents], [12000, "2026-11-24", "2026-12-31", 316]);
+  assert.deepEqual([c.homeowners.budget_cents, c.homeowners.ends, c.homeowners.daily_hint_cents], [9000, "2026-12-31", 237]);
+  const endOf = (id) => items.find((i) => i.id === id).ends;
+  assert.equal(endOf("ct-a-meta"), "2026-12-31"); assert.equal(endOf("fa-a-meta"), "2026-12-31"); assert.equal(endOf("ho-a-meta"), "2026-12-31");
+  assert.equal(endOf("in-a-meta"), "2026-12-08"); assert.equal(endOf("in-b-meta"), "2026-12-08"); assert.equal(endOf("ev-a-meta"), "2026-12-01");
   assert.throws(() => raw.prepare("INSERT INTO ads_items (id, audience, platform, headline, primary_text, landing_url, starts, ends, status) VALUES ('x','families','google','h','p','u','a','b','approved')").run());
 });
 
@@ -89,8 +92,8 @@ test("brief: only the 11 launch-set ads, campaigns, rules, budget facts and asse
   assert.deepEqual(r.body.ads.map((a) => a.ad_id).sort(), [...LAUNCH].sort());
   assert.ok(r.body.ads.every((a) => a.ad_id.endsWith("-meta") && a.landing_url.startsWith("https://socallights.app/") && a.ref.startsWith("mt-")));
   for (const gone of ["ct-c-meta", "ev-c-meta", "fa-d-meta", "ho-c-meta"]) assert.ok(!JSON.stringify(r.body).includes(`"${gone}"`), gone);
-  assert.equal(r.body.budget.total_cents, 30000); assert.equal(r.body.budget.loaded_cents, 30000); assert.equal(r.body.budget.reserve_cents, 0); assert.equal(r.body.budget.meta_account_limit_cents, 30000); assert.equal(r.body.budget.all_ads_end, "2026-12-08");
-  assert.equal(r.body.campaigns.length, 5); assert.equal(r.body.campaigns.reduce((s, c) => s + c.budget_cents, 0), 30000); // installers extended to $40 by 0300; the $20 reserve is gone (owner, 2026-12-06): loaded = total = $300
+  assert.equal(r.body.budget.total_cents, 40000); assert.equal(r.body.budget.loaded_cents, 40000); assert.equal(r.body.budget.reserve_cents, 0); assert.equal(r.body.budget.meta_account_limit_cents, 40000); assert.equal(r.body.budget.all_ads_end, "2026-12-31");
+  assert.equal(r.body.campaigns.length, 5); assert.equal(r.body.campaigns.reduce((s, c) => s + c.budget_cents, 0), 40000); // live Meta split (0306): 10500+12000+9000+4000+4500
   assert.ok(r.body.targeting.counties.includes("Los Angeles") && r.body.targeting.type === "county only");
   assert.ok(r.body.rules.some((x) => /without the owner/.test(x)));
   const a03 = r.body.ads.find((a) => a.ad_id === "ct-a-meta").assets[0];
@@ -169,23 +172,28 @@ test("report: at most 100 rows a call", async () => {
   });
 });
 
-test("warnings: no reserve any more ($285 is fine), over $300 total, over a campaign budget", async () => {
+test("warnings: no reserve (under $400 is fine), over $400 total, over a campaign budget", async () => {
   await withNow(NOW, async () => {
     const { env } = mk();
-    const a = await send(env, [row({ spend_cents: 5500 }), row({ ad_id: "fa-a-meta", campaign: "families", spend_cents: 10000 }), row({ ad_id: "ho-a-meta", campaign: "homeowners", spend_cents: 6000 }), row({ ad_id: "ev-a-meta", campaign: "event_holders", spend_cents: 4500 })]);
-    assert.deepEqual(codes(a), [], "exactly on budget is fine: " + a.body.totals.spend_cents);
-    const b = await send(env, [row({ ad_id: "fa-b-meta", campaign: "families", spend_cents: 2500, as_of: "2026-11-20" })]);
-    assert.ok(!codes(b).includes("over_loaded_budget")); assert.ok(!codes(b).includes("over_total_budget"), "$285 is under the $300 total now that the reserve is dropped"); assert.ok(codes(b).includes("campaign_over_budget"));
-    const c = await send(env, [row({ ad_id: "in-a-meta", campaign: "installers", spend_cents: 2100, as_of: "2026-11-20" })]);
+    const a = await send(env, [row({ spend_cents: 10500 }), row({ ad_id: "fa-a-meta", campaign: "families", spend_cents: 12000 }), row({ ad_id: "ho-a-meta", campaign: "homeowners", spend_cents: 9000 }), row({ ad_id: "ev-a-meta", campaign: "event_holders", spend_cents: 4500 })]);
+    assert.deepEqual(codes(a), [], "exactly on those campaign budgets is fine: " + a.body.totals.spend_cents);
+    const b = await send(env, [row({ ad_id: "fa-b-meta", campaign: "families", spend_cents: 100, as_of: "2026-11-20" })]);
+    assert.ok(!codes(b).includes("over_loaded_budget")); assert.ok(!codes(b).includes("over_total_budget"), "$361 is under the $400 total"); assert.ok(codes(b).includes("campaign_over_budget"));
+    const c = await send(env, [row({ ad_id: "in-a-meta", campaign: "installers", spend_cents: 5000, as_of: "2026-11-20" })]);
     assert.ok(codes(c).includes("over_total_budget")); assert.ok(!codes(c).includes("over_loaded_budget"), "the worse one replaces the milder one");
-    assert.match(c.body.warnings.find((w) => w.code === "over_total_budget").message, /\$300/);
+    assert.match(c.body.warnings.find((w) => w.code === "over_total_budget").message, /\$400/);
   });
 });
 
-test("warnings: Dec 8 rule, a campaign past its own end, disapproved, not in the launch set", async () => {
-  await withNow("2026-12-09T20:00:00Z", async () => {
+test("warnings: Dec 31 rule, a campaign past its own end, disapproved, not in the launch set", async () => {
+  await withNow("2026-12-31T20:00:00Z", async () => {
     const { env } = mk();
-    const r = await send(env, [row({ as_of: "2026-12-09T10:00:00-08:00" }), row({ ad_id: "fa-a-meta", campaign: "families", status: "paused", as_of: "2026-12-09" })]);
+    const last = await send(env, [row({ as_of: "2026-12-31T10:00:00-08:00" })]);
+    assert.ok(!codes(last).includes("active_after_dec8"), "Dec 31 is still inside the approved window");
+  });
+  await withNow("2027-01-01T20:00:00Z", async () => {
+    const { env } = mk();
+    const r = await send(env, [row({ as_of: "2027-01-01T10:00:00-08:00" }), row({ ad_id: "fa-a-meta", campaign: "families", status: "paused", as_of: "2027-01-01" })]);
     assert.ok(codes(r).includes("active_after_dec8")); assert.equal(r.body.warnings.filter((w) => w.code === "active_after_dec8").length, 1, "a paused ad is fine");
   });
   await withNow(NOW, async () => {
@@ -193,7 +201,13 @@ test("warnings: Dec 8 rule, a campaign past its own end, disapproved, not in the
     const ok = await send(env, [row({ as_of: "2026-12-08" }), row({ ad_id: "fa-a-meta", campaign: "families", as_of: "2026-11-20" })]);
     assert.equal(ok.status, 400, "as_of too far ahead is nonsense, not a warning");
     const inst = await send(env, [row({ ad_id: "in-a-meta", campaign: "installers" })]);
-    assert.deepEqual(codes(inst), [], "installers now end Dec 8, today is Nov 20: not yet");
+    assert.deepEqual(codes(inst), [], "installers end Dec 8, today is Nov 20: not yet");
+  });
+  await withNow("2026-12-09T20:00:00Z", async () => {
+    const { env } = mk();
+    const r = await send(env, [row({ ad_id: "in-a-meta", campaign: "installers", as_of: "2026-12-09T10:00:00-08:00" }), row({ ad_id: "fa-a-meta", campaign: "families", as_of: "2026-12-09" })]);
+    assert.ok(codes(r).includes("past_campaign_end")); assert.ok(!codes(r).includes("active_after_dec8"), "Dec 9 is after the installer end and still before Dec 31");
+    assert.equal(r.body.warnings.filter((w) => w.code === "past_campaign_end").length, 1, "families still run");
   });
   await withNow("2026-12-02T20:00:00Z", async () => {
     const { env } = mk();
@@ -246,7 +260,7 @@ test("status: shows what the site holds, missing ads, other reported ads and war
     assert.equal(s.body.ads.find((a) => a.ad_id === "ct-a-meta").report.spend_cents, 500);
     assert.equal(s.body.other_reported[0].ad_id, "ct-c-meta"); assert.ok(codes(s).includes("not_in_launch_set"));
     assert.equal(s.body.campaigns.find((c) => c.audience === "contest_organizers").spend_cents, 500);
-    assert.equal(s.body.totals.budget_cents, 30000);
+    assert.equal(s.body.totals.budget_cents, 40000);
   });
 });
 
@@ -259,7 +273,7 @@ test("admin: read-only data with landings per ref code, alerts and no write hand
     const d = await r.json();
     assert.equal(d.configured, true); assert.equal(d.ads.length, 17);
     assert.equal(d.ads.find((a) => a.id === "ct-a-meta").landings, 10, "only since the first start date, only its own ref");
-    assert.ok(d.warnings.some((w) => w.code === "disapproved")); assert.equal(d.totals.budget_cents, 30000); assert.equal(d.log.length, 1);
+    assert.ok(d.warnings.some((w) => w.code === "disapproved")); assert.equal(d.totals.budget_cents, 40000); assert.equal(d.totals.reserve_cents, 0); assert.equal(d.log.length, 1);
     const mod = await import("../functions/api/admin/ads.js");
     assert.deepEqual(Object.keys(mod).sort(), ["onRequestGet"], "no POST, PUT or DELETE: ad copy changes only by migration");
   });
@@ -283,7 +297,7 @@ test("ad_url: only https Facebook and Instagram links, no tokens, kept when a la
     await send(env, [row({ spend_cents: 900, as_of: "2026-11-20T11:00:00Z" })]);
     assert.equal(raw.prepare("SELECT ad_url FROM ads_reports").get().ad_url, "https://fb.me/keep");
     const d = await (await adminAds({ env, request: new Request("https://socallights.app/api/admin/ads") })).json(), a = d.ads.find((x) => x.id === "ct-a-meta");
-    assert.equal(a.report.ad_url, "https://fb.me/keep"); assert.ok(a.primary_text.length > 10); assert.equal(a.budget_cents, 5500); assert.ok(a.landing_url.includes("ref=mt-ct-a"));
+    assert.equal(a.report.ad_url, "https://fb.me/keep"); assert.ok(a.primary_text.length > 10); assert.equal(a.budget_cents, 10500); assert.ok(a.landing_url.includes("ref=mt-ct-a"));
     const s = await call(status, env, "status"); assert.equal(s.body.ads.find((x) => x.ad_id === "ct-a-meta").report.ad_url, "https://fb.me/keep");
   });
 });
@@ -316,7 +330,7 @@ test("admin page: Ads sub-tabs are accessible, keyboard driven, remembered in th
   assert.match(js, /location\.hash\.slice\(1\)\.split\("\/"\)\[0\]/, "the main tab router understands #ads/<section>");
   const { env } = mk(), { onRequestGet } = await import("../functions/api/admin/ads.js");
   const d = await (await onRequestGet({ env, request: new Request("https://socallights.app/api/admin/ads") })).json();
-  assert.ok(d.rules.length > 5); assert.equal(d.campaigns.find((c) => c.audience === "families").daily_hint_cents, 667);
+  assert.ok(d.rules.length > 5); assert.equal(d.campaigns.find((c) => c.audience === "families").daily_hint_cents, 316);
 });
 
 test("short ad names (ct-a, in-a...) are stored under the approved id, so they are not 'not in the launch set'; unapproved or unknown names still are", async () => {

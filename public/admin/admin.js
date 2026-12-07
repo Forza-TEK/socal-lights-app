@@ -1568,10 +1568,10 @@ async function renderOutreach() {
   };
 }
 
-/* ---------- Ads: what Grok reported for the Facebook and Instagram ads, against the $300 budget. Read-only; copy and status change only by migration. ---------- */
+/* ---------- Ads: what Grok reported for the Facebook and Instagram ads, against the $400 budget. Read-only; copy and status change only by migration. ---------- */
 const usd = (c) => "$" + (Number(c || 0) / 100).toFixed(2);
 const ADPILL = { draft: "", in_review: "warn", active: "ok", paused: "", disapproved: "bad", ended: "" };
-const ADWARN = { over_total_budget: "Over $300", over_loaded_budget: "Over loaded amount", campaign_over_budget: "Campaign over budget", not_in_launch_set: "Not in launch set", active_after_dec8: "Running past Dec 8", past_campaign_end: "Past campaign end", disapproved: "Disapproved", stale_report: "No report in 48 hours", spend_decreased: "Spend went down" };
+const ADWARN = { over_total_budget: "Over $400", over_loaded_budget: "Over loaded amount", campaign_over_budget: "Campaign over budget", not_in_launch_set: "Not in launch set", active_after_dec8: "Running past Dec 31", past_campaign_end: "Past campaign end", disapproved: "Disapproved", stale_report: "No report in 48 hours", spend_decreased: "Spend went down" };
 // The ads table, built with the DOM and textContent only (no HTML from data). Each ad id links to the ad Grok reported; a button expands the approved copy.
 const adEl = (tag, text, cls, attrs = {}) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 const adSafeUrl = (u) => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
@@ -1671,7 +1671,7 @@ const ADPANELS = {
     const uh = adEl("div", null, "uh"); uh.append(adEl("h3", "Total spend"), adEl("span", d.configured ? "Key set" : "No key: API is off", "tag " + (d.configured ? "ok" : "bad")));
     const num = adEl("p", null, "unum"); num.append(adEl("b", usd(t.spend_cents)), adEl("span", ` of ${usd(t.budget_cents)}${t.reserve_cents ? ` (loaded ${usd(t.loaded_cents)}, reserve ${usd(t.reserve_cents)})` : ""}`, "meta"));
     const lp = adEl("p", `${fmt(t.impressions)} impressions, ${fmt(t.clicks)} clicks. Last report: ${adUtc(d.last_report_at)}.`, "meta"); lp.style.margin = "6px 0 0";
-    card.append(uh, num, adBar("Spend against the $300 budget", pct), lp);
+    card.append(uh, num, adBar("Spend against the $400 budget", pct), lp);
     const h = adEl("h2", "Alerts", "dh");
     f.append(card, h, adAlerts(d.warnings));
     return f;
@@ -1691,7 +1691,7 @@ const ADPANELS = {
       const pace = adEl("p", `Planned pace about ${usd(c.daily_hint_cents)} a day (lifetime budget with an end date).${today >= c.starts && c.spend_cents ? ` Actual about ${usd(c.spend_cents / days)} a day over ${days} days.` : ""} Wave ${c.wave}; ${fmt(c.reported_ads)} of ${fmt(c.ads.length)} ads reported.`, "meta"); pace.style.margin = "6px 0 0";
       card.append(uh, num, adBar(c.audience + " spend", p), pace); g.append(card);
     }
-    f.append(adPara(`Budgets add up to ${usd(d.totals.campaign_budget_cents)}; the total limit is ${usd(d.totals.budget_cents)} and every ad ends by Dec 8, 2026.`), g); return f;
+    f.append(adPara(`Budgets add up to ${usd(d.totals.campaign_budget_cents)}; the total limit is ${usd(d.totals.budget_cents)} and every ad ends by Dec 31, 2026.`), g); return f;
   },
   creative(d) { const box = adEl("div"); adCreative(box, d.creative); return box; },
   reports(d) {
