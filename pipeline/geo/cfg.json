@@ -1,5 +1,5 @@
-{"title": "Oklahoma Panhandle: Once Part of No State", "out": "geo_no_mans_land.mp4", "focus": [-101.5, 36.75], "zoom": 2.7, "zoom_window": [1.0, 4.6],
-"highlights": [{"fips": 40, "name": "Oklahoma", "rgb": [60, 190, 170], "t": 1.4, "label": [-97.6, 34.9]}, {"fips": 20, "name": "Kansas", "rgb": [236, 102, 102], "t": 13.0, "label": [-97.2, 38.6]}, {"fips": 48, "name": "Texas", "rgb": [240, 190, 70], "t": 17.0, "label": [-99.0, 33.3]}],
-"marker": {"t": 6.0, "label": "No Man's Land: 1850-1890"},
-"captions": ["For 40 years, part of\nOklahoma was in no state", "A strip 166 miles long,\n34 miles wide", "Kansas moved north in 1854,\nTexas stopped at 36°30'", "Its first post office was\nlisted as Tarbox, Texas", "New U.S. map every day"],
+{"title": "Texas Could Split Into Five States", "out": "geo_texas_five.mp4", "focus": [-99.6, 31.0], "zoom": 2.4, "zoom_window": [1.0, 4.6],
+"highlights": [{"fips": 48, "name": "Texas", "rgb": [240, 190, 70], "t": 1.4, "label": [-96.6, 33.6]}],
+"marker": {"t": 13.2, "label": "Up to 5 states"},
+"captions": ["Texas has the right to\nsplit into five states", "Texas joined the U.S.\nin 1845 as one state", "Up to 4 new states may be\nformed, if Texas consents", "Never used. Still the\nlargest of the lower 48", "New U.S. map every day"],
 "endcard": ["Why America Is Shaped", "A new U.S. map every day", "Voice: AI-generated narration"], "tail": 2.6}
