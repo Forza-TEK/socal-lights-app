@@ -89,8 +89,8 @@ test("brief: only the 11 launch-set ads, campaigns, rules, budget facts and asse
   assert.deepEqual(r.body.ads.map((a) => a.ad_id).sort(), [...LAUNCH].sort());
   assert.ok(r.body.ads.every((a) => a.ad_id.endsWith("-meta") && a.landing_url.startsWith("https://socallights.app/") && a.ref.startsWith("mt-")));
   for (const gone of ["ct-c-meta", "ev-c-meta", "fa-d-meta", "ho-c-meta"]) assert.ok(!JSON.stringify(r.body).includes(`"${gone}"`), gone);
-  assert.equal(r.body.budget.total_cents, 30000); assert.equal(r.body.budget.loaded_cents, 28000); assert.equal(r.body.budget.reserve_cents, 2000); assert.equal(r.body.budget.all_ads_end, "2026-12-08");
-  assert.equal(r.body.campaigns.length, 5); assert.equal(r.body.campaigns.reduce((s, c) => s + c.budget_cents, 0), 30000); // installers extended to $40 by 0300; the $280 loaded / $20 reserve wording waits on the owner
+  assert.equal(r.body.budget.total_cents, 30000); assert.equal(r.body.budget.loaded_cents, 30000); assert.equal(r.body.budget.reserve_cents, 0); assert.equal(r.body.budget.meta_account_limit_cents, 30000); assert.equal(r.body.budget.all_ads_end, "2026-12-08");
+  assert.equal(r.body.campaigns.length, 5); assert.equal(r.body.campaigns.reduce((s, c) => s + c.budget_cents, 0), 30000); // installers extended to $40 by 0300; the $20 reserve is gone (owner, 2026-12-06): loaded = total = $300
   assert.ok(r.body.targeting.counties.includes("Los Angeles") && r.body.targeting.type === "county only");
   assert.ok(r.body.rules.some((x) => /without the owner/.test(x)));
   const a03 = r.body.ads.find((a) => a.ad_id === "ct-a-meta").assets[0];
@@ -169,13 +169,13 @@ test("report: at most 100 rows a call", async () => {
   });
 });
 
-test("warnings: spend over $280 loaded, over $300 total, over a campaign budget", async () => {
+test("warnings: no reserve any more ($285 is fine), over $300 total, over a campaign budget", async () => {
   await withNow(NOW, async () => {
     const { env } = mk();
     const a = await send(env, [row({ spend_cents: 5500 }), row({ ad_id: "fa-a-meta", campaign: "families", spend_cents: 10000 }), row({ ad_id: "ho-a-meta", campaign: "homeowners", spend_cents: 6000 }), row({ ad_id: "ev-a-meta", campaign: "event_holders", spend_cents: 4500 })]);
     assert.deepEqual(codes(a), [], "exactly on budget is fine: " + a.body.totals.spend_cents);
     const b = await send(env, [row({ ad_id: "fa-b-meta", campaign: "families", spend_cents: 2500, as_of: "2026-11-20" })]);
-    assert.ok(codes(b).includes("over_loaded_budget")); assert.ok(!codes(b).includes("over_total_budget")); assert.ok(codes(b).includes("campaign_over_budget"));
+    assert.ok(!codes(b).includes("over_loaded_budget")); assert.ok(!codes(b).includes("over_total_budget"), "$285 is under the $300 total now that the reserve is dropped"); assert.ok(codes(b).includes("campaign_over_budget"));
     const c = await send(env, [row({ ad_id: "in-a-meta", campaign: "installers", spend_cents: 2100, as_of: "2026-11-20" })]);
     assert.ok(codes(c).includes("over_total_budget")); assert.ok(!codes(c).includes("over_loaded_budget"), "the worse one replaces the milder one");
     assert.match(c.body.warnings.find((w) => w.code === "over_total_budget").message, /\$300/);

@@ -122,7 +122,8 @@ export const seasonFor = (closeDate) => defaultSeason(closeDate);
 // Lists the contest on the map as an event ("Home contest"), like any other event.
 export async function listOnMap(env, c) {
   const types = SEASONS[c.season].types, type = types[TYPE_BY_SEASON[c.season]] ? TYPE_BY_SEASON[c.season] : Object.keys(types)[0];
-  const [lat, lng] = CITY[c.city] || CITY["Irvine"];
+  // a custom pin (contests.map_lat / map_lng, set by Admin or migration) wins over the city centre, so a neighborhood contest in a big city sits in its neighborhood
+  const [lat, lng] = Number.isFinite(c.map_lat) && Number.isFinite(c.map_lng) ? [c.map_lat, c.map_lng] : CITY[c.city] || CITY["Irvine"];
   const id = `c-${c.slug}`.slice(0, 40);
   await upsertEvent(env, { id, name: c.name, county: c.county, city: c.city, type, start_date: todayPT(), end_date: c.vote_end, status: "confirmed", free: 1, price: "Free", hours: "", lat, lng, blurb: `${c.org} home decorating contest. ${c.descr}`.slice(0, 200), url: `https://socallights.app/c/${c.slug}`, season: c.season, venue: c.org, address: `${c.city}, CA` });
   await env.DB.prepare("UPDATE contests SET event_id = ? WHERE id = ?").bind(id, c.id).run();
