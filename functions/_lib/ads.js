@@ -23,7 +23,7 @@ export const canonicalAdId = (id, known) => (known.has(id) ? id : known.has(id +
 export const RULES = [
   "Facebook and Instagram (Meta) only. Do not create anything in Google Ads, Nextdoor or anywhere else.",
   "Use ONLY the copy in this brief, word for word. No new ad copy, claims, prices or images. Say 'home', never 'house' or 'display'.",
-  "Total ad budget is $400, all loaded across the campaigns below and none held in reserve. The Meta account spending limit is approved at $400 but has not been raised yet: it is waiting on the owner's Google identity check.",
+  "Total ad budget is $400, all loaded across the campaigns below and none held in reserve. The Meta account spending limit is $400.00 (set 2026-12-07). It is a monthly limit that resets on the 1st, so the season cap is the lifetime ad set budgets below.",
   "Contest organizers, families and homeowners end Dec 31, 2026 (Pacific Time). Installers end Dec 8, 2026, because Meta will not take a Dec 31 end on a budget under $62.37. Event holders ended Dec 1. Use a lifetime budget with an end date per ad set, equal to the campaign budget and dates below.",
   "Target by county only: " + COUNTIES.join(", ") + ". No city or ZIP targeting.",
   "Never create or change a budget, a payment method or a card without the owner. Stop and ask the owner before Publish, Submit for review, Confirm or Turn on.",
