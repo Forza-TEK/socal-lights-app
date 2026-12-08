@@ -1,6 +1,6 @@
 # Landscape (1920x1080) multi-scene US map video. usage: python3 build_geo_long.py scenes.json
 # scenes.json: {title, out, endcard:[l1,l2,l3], scenes:[{view:{focus:[lon,lat],zoom:z}, hl:[{fips,rgb,name,label:[lon,lat]}], clear:bool, caption:str, marker:{lonlat,label}}]}
-# one scene per narration sentence (timings.json from narr_timed.py). Camera eases between scene views; highlights persist until clear.
+# a marker repeated on consecutive scenes stays solid (no re-fade). one scene per narration sentence (timings.json from narr_timed.py). Camera eases between scene views; highlights persist until clear.
 import json, subprocess, sys, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 from geomap import USMap
@@ -54,7 +54,7 @@ def frame(t):
     for i, sc in enumerate(SC):
         mk = sc.get("marker")
         if mk and T[i][0] <= t <= T[i][1] + 0.8:
-            a = min(1, (t - T[i][0]) / 0.4); mx, my = M.point(*mk["lonlat"]); px = (mx - cx) * s + W / 2; py = (my - cy) * s + (H - 120) / 2
+            a = 1 if (i and SC[i - 1].get("marker") == mk) else min(1, (t - T[i][0]) / 0.4); mx, my = M.point(*mk["lonlat"]); px = (mx - cx) * s + W / 2; py = (my - cy) * s + (H - 120) / 2
             pr = ((t - T[i][0]) % 1.4) / 1.4; r = 14 + 60 * pr
             d.ellipse((px - r, py - r, px + r, py + r), outline=(255, 214, 102, int(220 * (1 - pr) * a)), width=5)
             d.ellipse((px - 12, py - 12, px + 12, py + 12), fill=(255, 214, 102, int(255 * a)), outline=(255, 255, 255, int(255 * a)), width=3)
