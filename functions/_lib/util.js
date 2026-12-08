@@ -149,9 +149,12 @@ const b64url = (s) => {
   return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 };
 
-async function accessKeys(team) {
-  if (certCache.keys && Date.now() - certCache.at < 3600_000) return certCache.keys;
-  const r = await fetch(`https://${team}/cdn-cgi/access/certs`);
+async function accessKeys(team, wantKid) {
+  const fresh = certCache.keys && Date.now() - certCache.at < 3600_000;
+  // After Cloudflare rotates its signing keys a token names a key id we have not cached yet: look once more (at most once a minute) instead of refusing the owner for up to an hour.
+  if (fresh && !(wantKid && !certCache.keys.some((k) => k.kid === wantKid) && Date.now() - certCache.at > 60_000)) return certCache.keys;
+  const r = await fetch(`https://${team}/cdn-cgi/access/certs`, { signal: AbortSignal.timeout(3000) });
+  if (!r.ok) throw new Error("Access certs " + r.status);
   const { keys } = await r.json();
   certCache = { at: Date.now(), keys };
   return keys;
@@ -167,7 +170,7 @@ export async function requireAdmin(request, env) {
     const [h, p, s] = token.split(".");
     const header = JSON.parse(new TextDecoder().decode(b64url(h)));
     const payload = JSON.parse(new TextDecoder().decode(b64url(p)));
-    const jwk = (await accessKeys(env.ACCESS_TEAM_DOMAIN)).find((k) => k.kid === header.kid);
+    const jwk = (await accessKeys(env.ACCESS_TEAM_DOMAIN, header.kid)).find((k) => k.kid === header.kid);
     if (!jwk) return null;
     const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
     const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(s), new TextEncoder().encode(`${h}.${p}`));

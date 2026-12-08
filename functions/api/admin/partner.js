@@ -48,12 +48,15 @@ export async function onRequestPost({ request, env, data }) {
     await env.DB.prepare("UPDATE event_partner_comps SET allowed = ?, valid_until = ?, note = ? WHERE id = ?").bind(unlimited ? -1 : n, until, clean(b.note, 300), id).run();
     return json({ ok: true });
   }
-  if (b.action === "revoke_comp") { await env.DB.prepare("UPDATE event_partner_comps SET revoked = 1 WHERE id = ?").bind(clean(b.id, 60)).run(); return json({ ok: true }); }
+  if (b.action === "revoke_comp") { const r = await env.DB.prepare("UPDATE event_partner_comps SET revoked = 1 WHERE id = ?").bind(clean(b.id, 60)).run(); if (!(r.meta && r.meta.changes)) return err(404, "That comp does not exist."); return json({ ok: true }); }
   if (b.action === "release") {
     const id = clean(b.event_id, 60), ss = clean(b.season_start, 10);
-    const r = await env.DB.prepare("UPDATE event_partner_events SET status = 'released' WHERE event_id = ? AND season_start = ? AND status = 'active'").bind(id, ss).run();
+    // one batch: the slot and the badge change together or not at all (they used to be two writes; a failure between them left the badge on a freed slot)
+    const [r] = await env.DB.batch([
+      env.DB.prepare("UPDATE event_partner_events SET status = 'released' WHERE event_id = ? AND season_start = ? AND status = 'active'").bind(id, ss),
+      env.DB.prepare("UPDATE events SET partner_until = NULL, partner_verified = 0 WHERE id = ? AND NOT EXISTS (SELECT 1 FROM event_partner_events WHERE event_id = ? AND status = 'active')").bind(id, id),
+    ]);
     if (!(r.meta && r.meta.changes)) return err(404, "That event is not using a slot.");
-    await env.DB.prepare("UPDATE events SET partner_until = NULL, partner_verified = 0 WHERE id = ?").bind(id).run();
     return json({ ok: true });
   }
   return err(400, "Unknown action.");

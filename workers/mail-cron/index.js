@@ -78,6 +78,11 @@ export const JOBS = {
     const r = await call(env, "/api/contest-remind"), j = await body(r);
     return r.ok && "contests" in j ? "ok" : "fail";
   },
+  // Meta ads: the site reads each ad's spend, clicks and status straight from Meta (read-only token) and stores them as ad reports. Without the token it answers ok (nothing to do yet).
+  "ads-pull": async (env) => {
+    const r = await call(env, "/api/ads/pull", 50000), j = await body(r);
+    return r.ok && j.ok === true ? "ok" : "fail";
+  },
   // Featured placement notices: "ends in 3 days" and "has ended" to buyers of a paid event or home placement (each sent once per order).
   "placement-notices": async (env) => {
     const r = await call(env, "/api/placement-notices"), j = await body(r);
@@ -114,7 +119,7 @@ export const CRONS = {
   "47 14 * * *": ["stripe-reconcile"],
   "17 15 * * *": ["sponsor-renewals"],
   "13,43 * * * *": ["verify-events"],
-  "15 17 * * *": ["contest-reminders"],
+  "15 17 * * *": ["contest-reminders", "ads-pull"],
   "25 18 * * *": ["placement-notices"],
   "30 17 * * THU": ["alerts"],
   "40 11 * * SUN": ["archive-ended"], // weekday NAMES: Cloudflare numbers days 1 = Sunday, a digit would run a day off

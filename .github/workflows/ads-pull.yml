@@ -1,0 +1,20 @@
+name: Pull ads from Meta
+# Scheduled by the Cloudflare cron Worker (workers/mail-cron, job "ads-pull", daily), not by GitHub: this workflow only runs by hand (Actions > Run workflow) to pull right now, for example after adding or changing the token.
+# The site reads each ad's spend, clicks and status from Meta with a read-only token (META_ADS_TOKEN, a Cloudflare Pages secret) and stores them as ad reports. Uses the same repository secret as the other jobs (ALERT_CRON_KEY)
+# and the pages.dev address (socallights.app puts a bot check in front of GitHub's servers).
+on:
+  workflow_dispatch:
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Pull from Meta
+        env:
+          ALERT_CRON_KEY: ${{ secrets.ALERT_CRON_KEY }}
+        run: |
+          if [ -z "$ALERT_CRON_KEY" ]; then echo "ALERT_CRON_KEY is not set in the repository secrets"; exit 1; fi
+          out=$(curl -sS -X POST https://socal-lights.pages.dev/api/ads/pull -H "x-alert-key: $ALERT_CRON_KEY" -w '\nHTTP %{http_code}')
+          echo "$out" | head -c 1200
+          echo "$out" | grep -q '"ok":true' || exit 1
