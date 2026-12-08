@@ -10,16 +10,12 @@ const lib = new Function(`
   const cut = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
   ${slice("function priceLine(", "const cut =")}
   ${slice("const homeTitleOf", "function placeHouses")}
-  return { tidyEvents, unsureTonight, priceLine, homeTitleOf };`)();
+  return { tidyEvents, priceLine, homeTitleOf };`)();
 
-test("F7: Tonight and This weekend leave out Expected events whose hours say check site", () => {
-  const { unsureTonight } = lib;
-  assert.equal(unsureTonight({ st: "e", h: "Nightly; check site" }), true);
-  assert.equal(unsureTonight({ st: "e", h: "Check site" }), true);
-  assert.equal(unsureTonight({ st: "e", h: "6-10pm" }), false, "expected with real hours stays");
-  assert.equal(unsureTonight({ st: "c", h: "Nightly; check site" }), false, "confirmed stays");
-  assert.match(js, /state\.date > ev\.e \|\| unsureTonight\(ev\)/);
-  assert.match(js, /ev\.s > b \|\| unsureTonight\(ev\)/);
+test("F7 (changed 2026-12-08): Tonight and This weekend go by the date range only; 'check site' hours no longer hide an event", () => {
+  assert.doesNotMatch(js, /unsureTonight/);
+  assert.match(js, /state\.date < ev\.s \|\| state\.date > ev\.e\)\) return false/);
+  assert.match(js, /ev\.e < a \|\| ev\.s > b\) return false/);
 });
 
 test("F17: price tags show paid extras and a neutral 'not listed'; past-years free is not free", () => {
