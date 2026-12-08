@@ -211,8 +211,7 @@ function tidyEvents(list) {
   if (Array.isArray(list)) list.forEach((e) => { if (e.free && /past years/i.test(e.p || "")) e.free = false; if (typeof e.img === "string" && /^http:\/\//i.test(e.img)) e.img = "https://" + e.img.slice(7); });
   return list;
 }
-// "Tonight" and "This weekend" count an event only when its date is firm: an Expected event (listed from past years) whose hours say "check site" is left out (F7)
-const unsureTonight = (ev) => ev.st !== "c" && /check/i.test(ev.h || "");
+// "Tonight" and "This weekend" use the event's date range only. An Expected event whose range covers the day stays in (it still carries its Expected tag); hours that say "check site" no longer hide it
 const CITY_OPTS = { ...CITY };
 const nearCity = (lat, lng) => { if (!state.city) return true; const c = CITY_OPTS[state.city]; return !c || miles({ lat, lng }, { lat: c[0], lng: c[1] }) <= state.radius; };
 // Search text: lowercase, with street words shortened the same way on both sides, so "22 Tuberose Street" finds "22 Tuberose St, Ladera Ranch"
@@ -230,8 +229,8 @@ function evMatch(ev) {
   if (state.type === "pro") return false; // "Professionally installed" is about posted homes only; events carry no installer
   if (state.type === "contest" ? !isContest(ev) : state.type === "posada" ? !isPosada(ev) : state.type === "house" ? !isHome(ev) : state.type && ev.t !== state.type) return false;
   if (state.conf && ev.st !== "c") return false;
-  if (state.date && (state.date < ev.s || state.date > ev.e || unsureTonight(ev))) return false;
-  if (state.weekend) { const [a, b] = weekendRange(); if (ev.e < a || ev.s > b || unsureTonight(ev)) return false; }
+  if (state.date && (state.date < ev.s || state.date > ev.e)) return false;
+  if (state.weekend) { const [a, b] = weekendRange(); if (ev.e < a || ev.s > b) return false; }
   return true;
 }
 // "Contests" is not a stored type: it picks every event whose name or description is a contest or competition (decorating, costume, parade entries...).
