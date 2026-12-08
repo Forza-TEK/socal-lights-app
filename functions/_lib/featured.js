@@ -248,6 +248,7 @@ export async function eventFloor(db, eventId, today = ptToday()) {
 // Records the order's new status and removes the placement it applied (once per order). Returns true ("manual") when the placement
 // could not be removed cleanly; the reason is also written to the order's note so Admin > Orders shows it.
 export async function revokePlan(db, order, status) {
+  if (order.status === "refunded" && status === "disputed") return false; // a refunded order never goes back to disputed (a late dispute-lost event or a webhook retry would otherwise bring it back to "needs you" and count the money as at risk)
   let manual = false;
   if (order.applied && order.event_id && !order.event_id.startsWith("sub:") && !order.refunded_at) manual = !(await (isPartnerOrder(order) ? revokePartner(db, order, ptToday(), recomputeAfterRevoke) : isPassOrder(order) ? revokePass(db, order, ptToday()) : isInstallerOrder(order) ? revokeInstaller(db, order, ptToday()) : recomputeAfterRevoke(db, order, ptToday())));
   const why = isPartnerOrder(order)
@@ -255,7 +256,7 @@ export async function revokePlan(db, order, status) {
     : isPassOrder(order)
     ? AUTO + `manual: placement differs. The ${status} contest pass was left on because the extra contests it paid for are already live. Decide in Admin > Contests > Contest passes (grant a comp, or leave it).`
     : AUTO + `manual: placement differs. The ${status} order did not own the current placement (comped, extended or changed by hand), so it was left on. Check it in Admin > ${isInstallerOrder(order) ? "Installers" : "Events"}.`;
-  await db.prepare("UPDATE feature_orders SET status=?, refunded_at=COALESCE(refunded_at, datetime('now')), note=CASE WHEN ? THEN ? ELSE note END WHERE session_id=?")
-    .bind(status, manual ? 1 : 0, why, order.session_id).run();
+  await db.prepare("UPDATE feature_orders SET status=?, refunded_at=COALESCE(refunded_at, datetime('now')), note=CASE WHEN ? THEN ? ELSE note END WHERE session_id=? AND NOT (status = 'refunded' AND ? = 'disputed')")
+    .bind(status, manual ? 1 : 0, why, order.session_id, status).run();
   return manual;
 }

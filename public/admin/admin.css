@@ -1,7 +1,7 @@
 /* Admin follows the add forms' look: black and white, light type, hairline borders, the season color as the only accent.
    It keeps the site's shared stylesheet for the controls the admin script builds, and re-skins them here. */
 :root{--bg:#fff;--ink:#222;--muted:#6a6a6a;--line:#ddd;--line2:#b0b0b0;--tile:#f7f7f7;--surface:#fff;--surface-2:#f7f7f7;--btn:#222;--btn-ink:#fff;--bad:#c13515;--ok:#1a7f4b;
---s-halloween:#e8590c;--s-christmas:#d1343f;--s-newyear:#6d3fc0;--s-valentines:#b0123f;--s-spring:#c0306f;--s-summer:#1e63c4;--season:var(--s-christmas);--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--shadow:none}
+--s-halloween:#c2410c;--s-christmas:#d1343f;--s-newyear:#6d3fc0;--s-valentines:#b0123f;--s-spring:#c0306f;--s-summer:#1e63c4;--season:var(--s-christmas);--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--shadow:none}
 :root[data-theme="dark"]{--bg:#121212;--ink:#f4f4f4;--muted:#a3a3a3;--line:#2e2e2e;--line2:#5a5a5a;--tile:#1b1b1b;--surface:#121212;--surface-2:#1b1b1b;--btn:#f4f4f4;--btn-ink:#121212;--bad:#ff8a73;--ok:#4cc58a;--s-halloween:#ff8a3d;--s-christmas:#ff6b6b;--s-newyear:#a98bf0;--s-valentines:#ff5c82;--s-spring:#f07cb2;--s-summer:#6fa8f2;color-scheme:dark}
 :root[data-season="halloween"]{--season:var(--s-halloween)}:root[data-season="christmas"]{--season:var(--s-christmas)}:root[data-season="newyear"]{--season:var(--s-newyear)}:root[data-season="valentines"]{--season:var(--s-valentines)}:root[data-season="spring"]{--season:var(--s-spring)}:root[data-season="summer"]{--season:var(--s-summer)}
 body.admin{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
@@ -9,7 +9,7 @@ body.admin h1,body.admin h2,body.admin h3{font-family:var(--font);color:var(--in
 body.admin h1{font-weight:300;font-size:clamp(28px,5vw,40px);letter-spacing:-.025em;line-height:1.12}body.admin h2{font-weight:400;font-size:24px;letter-spacing:-.015em}body.admin h3{font-weight:500;font-size:17px}
 body.admin :focus-visible{outline:2px solid var(--season);outline-offset:3px}
 .ahead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-.abrand{min-width:44px;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap;color:var(--ink);text-decoration:none}.abrand img{display:block;width:40px;height:40px;border-radius:50%}.abrand b{font-weight:800;background:linear-gradient(90deg,#f08a1c,var(--s-halloween) 45%,var(--s-christmas));-webkit-background-clip:text;background-clip:text;color:transparent}
+.abrand{min-width:44px;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap;color:var(--ink);text-decoration:none}.abrand img{display:block;width:40px;height:40px;border-radius:50%}.abrand b{font-weight:800;color:var(--season)}
 .aright{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .tbtn{box-sizing:border-box;width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;padding:0}.tbtn:hover{background:var(--tile)}.tbtn .sun{display:none}:root[data-theme="dark"] .tbtn .sun{display:block}:root[data-theme="dark"] .tbtn .moon{display:none}
 body.admin .tabs{border-bottom:1px solid var(--line);gap:2px;overflow-x:auto;scrollbar-width:none}body.admin .tabs::-webkit-scrollbar{display:none}
@@ -381,7 +381,7 @@ body.admin .top .crumb h1{margin:0;font:600 14px/1.2 var(--font);color:var(--ink
 .crumb #pdetail b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60ch}
 .ttool{position:relative;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .ttool .tl{font:500 14px var(--font)}
-.bdot{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#e5484d;border:2px solid var(--bg);box-sizing:content-box}
+.bdot{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--bad);border:2px solid var(--bg);box-sizing:content-box}
 .pav{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 12px var(--font)}
 .pm{position:relative}
 .pmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;z-index:60}
@@ -634,8 +634,6 @@ body.admin .top .crumb h1{overflow:hidden;text-overflow:ellipsis;min-width:0}
 details.limitbanner>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:-12px -16px;padding:12px 16px;cursor:pointer;list-style:none}
 details.limitbanner>summary::-webkit-details-marker{display:none}
 details.limitbanner[open]>summary{margin-bottom:4px}
-details.limitbanner .stmore{flex:none;font:600 13px var(--font);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-details.limitbanner[open] .stmore::after{content:" (hide)"}
 details.limitbanner>span{display:block;margin-top:2px}
 .tcard b{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 10px;box-sizing:border-box;border-radius:999px;background:var(--season);color:#fff;font:700 18px/1 var(--font);letter-spacing:0}
 :root[data-theme="dark"] .tcard b{color:#121212}
@@ -702,7 +700,6 @@ details.more{margin:8px 0 0}details.more>summary{cursor:pointer;min-height:44px;
 .dtab td:empty{display:none}@media (min-width:761px){.dtab td:empty{display:table-cell}}
 
 /* system health is amber, not red: red stays for what needs a decision today */
-.limitbanner.stale{border-color:var(--u-watch)}.limitbanner.stale>summary b{color:var(--u-watch)}
 /* header path: the page name returns from a record, the group name opens its menu on a phone */
 .crumb.has-detail #ptitle{color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1099px){.crumb #pgroup{cursor:pointer;text-decoration:underline;text-underline-offset:3px}}
@@ -725,3 +722,20 @@ details.evadv{grid-column:1/-1;margin:8px 0 0;padding:0 14px;border:1px solid va
   .bb{display:flex;justify-content:center;align-items:center;gap:8px;min-height:42px;padding:4px 10px}
   #main{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Dashboard (Dec 2026): what needs you comes first, one quiet system line, one compact "at a glance" card instead of eight tiles, reference sections folded. Placeholders get a contrast that passes. */
+body.admin ::placeholder{color:var(--muted);opacity:1}
+.tcard{border-color:var(--line)}.tcard:hover{border-color:var(--season);background:var(--tile)}
+.sysnote{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sysnote summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;padding:10px 14px;min-height:44px;box-sizing:border-box;font:400 14px/1.4 var(--font);color:var(--ink)}
+.sysnote summary::-webkit-details-marker{display:none}.sysnote summary b{font-weight:700}
+.sysnote .stmore{flex:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px}.sysnote details[open] .stmore::after{content:" (hide)"}
+.sysnote details>span:not(:first-child){display:block;padding:0 14px 10px;font-size:13px;line-height:1.45;color:var(--muted)}
+.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:22px 0 0;padding:2px 22px 16px;border:1px solid var(--line);border-radius:12px}
+.glance h2.dh{margin:18px 0 10px}
+.glance ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.glance li{display:flex;align-items:baseline;gap:12px;min-width:0}
+.glance li b{flex:none;min-width:3.2ch;font:500 20px/1.2 var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.glance li span{min-width:0;font-size:14px;line-height:1.35;color:var(--muted)}.glance li small{display:block}
+.hdet>summary{gap:12px}.hdet>summary>span:first-child{flex:none}.hdet .hsum{flex:1 1 auto;min-width:0;text-align:right;font:400 13px var(--font);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:699px){.glance{grid-template-columns:minmax(0,1fr);padding:0 16px 14px}.glance ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.glance li{flex-direction:column;gap:2px}.glance li b{min-width:0;font-size:22px}.hdet .hsum{display:none}}

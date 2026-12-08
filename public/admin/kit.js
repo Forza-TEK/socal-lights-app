@@ -97,6 +97,9 @@ export function tap(b, verb) {
   return false;
 }
 
+// Takes the armed state off a button when its label is about to be rewritten (a bulk bar whose count changed): otherwise it would stay armed with no "Tap again" text and the next single tap would go ahead on the new, larger set.
+export function disarmTap(b) { if (b && b.dataset.armed === "1") { clearTimeout(b._t); b.dataset.armed = ""; b.classList.remove("armed"); } }
+
 let tt;
 // opts.undo: a function; the message gets an Undo button for a few seconds
 export function toast(text, bad, opts = {}) {

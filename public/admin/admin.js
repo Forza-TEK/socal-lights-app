@@ -8,7 +8,7 @@ import { renderHelp } from "/admin/help.js?v=20261116b";
 import { renderPartner } from "/admin/partner.js?v=20261116b";
 import { renderChat } from "/admin/chat.js?v=20261128c";
 import { renderGrok } from "/admin/grok.js?v=20261121b";
-import { mdy, localTime, btn, rec, fact, toolbar, wireToolbar, filterCards, tap, toast, pager, modalFrame, phone, PAGE_PHONE, wireFold, sortSelect, askBox } from "/admin/kit.js?v=20261121a";
+import { mdy, localTime, btn, rec, fact, toolbar, wireToolbar, filterCards, tap, toast, pager, modalFrame, phone, PAGE_PHONE, wireFold, sortSelect, askBox, disarmTap } from "/admin/kit.js?v=20261208a";
 import { HEALTH, healthTest } from "/admin/health.js?v=20261113b";
 import { pageHost } from "/admin/pagehost.js?v=20261116a";
 
@@ -207,7 +207,7 @@ async function renderHouses() {
 }
 function wireBulk(main) {
   const boxes = () => [...main.querySelectorAll("tbody tr:not([hidden]) .rsel")], picked = () => boxes().filter((b) => b.checked);
-  const paint = () => { const n = picked().length; $("#selN").textContent = n ? `${n} selected` : ""; $("#bulkGo").hidden = !n; $("#bulkClear").hidden = !n; $("#bulkGo").textContent = `Approve ${n} house${n === 1 ? "" : "s"}`; $("#selAll").checked = n > 0 && n === boxes().length; };
+  const paint = () => { const n = picked().length; disarmTap($("#bulkGo")); $("#selN").textContent = n ? `${n} selected` : ""; $("#bulkGo").hidden = !n; $("#bulkClear").hidden = !n; $("#bulkGo").textContent = `Approve ${n} house${n === 1 ? "" : "s"}`; $("#selAll").checked = n > 0 && n === boxes().length; };
   main.addEventListener("change", (e) => { if (e.target.matches(".rsel")) paint(); });
   const si = main.querySelector("[data-search]"); if (si) si.addEventListener("input", () => setTimeout(paint, 350)); // the count follows what the search leaves showing
   $("#selAll").onchange = (e) => { boxes().forEach((b) => (b.checked = e.target.checked)); paint(); };
@@ -375,7 +375,7 @@ async function renderSubs() {
 // Pick several waiting events: publish them (confirmed or expected) or decline them in one go. A second tap confirms. Declines can be undone.
 function wireSubsBulk(main) {
   const boxes = () => [...main.querySelectorAll("tbody tr:not([hidden]) .rsel")], picked = () => boxes().filter((b) => b.checked), idOf = (b) => b.dataset.ssel;
-  const paint = () => { const n = picked().length, w = `${n} event${n === 1 ? "" : "s"}`; $("#sSelN").textContent = n ? `${n} selected` : ""; $("#sPubC").textContent = `Publish ${w} (confirmed)`; $("#sPubE").textContent = `Publish ${w} (expected)`; $("#sDec").textContent = `Decline ${w}`; ["sPubC", "sPubE", "sDec", "sClear"].forEach((id) => ($("#" + id).hidden = !n)); $("#sbulk").hidden = !n; $("#sAll").checked = n > 0 && n === boxes().length; };
+  const paint = () => { const n = picked().length, w = `${n} event${n === 1 ? "" : "s"}`; ["sPubC", "sPubE", "sDec"].forEach((id) => disarmTap($("#" + id))); $("#sSelN").textContent = n ? `${n} selected` : ""; $("#sPubC").textContent = `Publish ${w} (confirmed)`; $("#sPubE").textContent = `Publish ${w} (expected)`; $("#sDec").textContent = `Decline ${w}`; ["sPubC", "sPubE", "sDec", "sClear"].forEach((id) => ($("#" + id).hidden = !n)); $("#sbulk").hidden = !n; $("#sAll").checked = n > 0 && n === boxes().length; };
   main.addEventListener("change", (e) => { if (e.target.matches(".rsel")) paint(); });
   $("#sAll").onchange = (e) => { boxes().forEach((b) => (b.checked = e.target.checked)); paint(); };
   $("#sClear").onclick = () => { boxes().forEach((b) => (b.checked = false)); paint(); };
@@ -1116,9 +1116,9 @@ async function openUser(id, sec = "") {
     <div class="mfoot sticky"><button class="btn ice" type="submit">Save</button><button class="btn ghost" type="button" data-mcancel>Cancel</button><span class="msg" id="uMsg" role="status"></span></div></form>
     <div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap"><button class="btn ghost" type="button" data-ua="signout">Sign out everywhere</button>
     <button class="btn ghost" type="button" data-ua="${sus ? "unsuspend" : "suspend"}">${sus ? "Reactivate" : "Suspend account"}</button></div>
-    <details style="margin-top:14px"><summary style="cursor:pointer;color:#c0392b;font-weight:700">Delete this account</summary>
+    <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--bad);font-weight:700">Delete this account</summary>
     <p class="meta" style="margin:8px 0">This permanently removes their sign-ins, drafts, picture, contest entries and votes, closes the contests they run, and clears their email from homes and events they posted. It can't be undone. Type their email to confirm.</p>
-    <div class="row"><input id="uDel" placeholder="${esc(u.email)}" style="flex:1;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit"><button class="btn ghost" type="button" data-ua="delete" style="color:#c0392b">Delete</button></div></details></div>`;
+    <div class="row"><input id="uDel" placeholder="${esc(u.email)}" style="flex:1;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit"><button class="btn ghost" type="button" data-ua="delete" style="color:var(--bad)">Delete</button></div></details></div>`;
   m.querySelector("#mClose").onclick = close;
   if (sec) { const t = m.querySelector("#ps-" + sec); if (t) { t.scrollIntoView({ block: "start" }); t.focus({ preventScroll: true }); } } // a count chip on the list opens the profile at that section
   const msg = (t, bad) => { const e = $("#uMsg"); e.className = bad ? "msg err" : "msg"; e.textContent = t; };
@@ -1303,9 +1303,10 @@ function spark(vals, days, label) {
 function healthCard(h) {
   if (!h) return "";
   const m = h.map || {};
-  return `<h2 class="dh">Data health</h2><section class="hcard" aria-label="Data health"><p class="meta" style="margin:0 0 10px"><b>${fmt(m.total)}</b> events are on the public map now (${fmt(m.confirmed)} confirmed, ${fmt(m.expected)} expected, ${m.total ? Math.round((m.expected / m.total) * 100) : 0}% still expected). ${fmt(h.stored)} rows are stored in all, including past seasons. Tap a row to see those events.</p>
+  const bad = HEALTH.filter(([k]) => h[k]).slice(0, 2).map(([k, label]) => `${fmt(h[k])} ${label.toLowerCase()}`);
+  return `<details class="dcoll hdet"><summary><span>Data health</span><span class="hsum">${bad.length ? esc(bad.join(" · ")) : "all clear"}</span></summary><section class="hcard" aria-label="Data health"><p class="meta" style="margin:0 0 10px"><b>${fmt(m.total)}</b> events are on the public map now (${fmt(m.confirmed)} confirmed, ${fmt(m.expected)} expected, ${m.total ? Math.round((m.expected / m.total) * 100) : 0}% still expected). ${fmt(h.stored)} rows are stored in all, including past seasons. Tap a row to see those events.</p>
     <div class="hlist">${HEALTH.map(([k, label, why]) => `<button type="button" class="hrow ${h[k] ? "bad" : "ok"}" data-hfilter="${k}" title="${esc(why)}"><b>${fmt(h[k])}</b><span>${esc(label)}</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${DI.chev}</svg></i></button>`).join("")}</div>
-    <p class="meta" style="margin:10px 0 0">Not counted here: cities with no events (see docs/coverage-cities.md) and whether a photo shows the right place.</p></section>`;
+    <p class="meta" style="margin:10px 0 0">Not counted here: cities with no events yet, and whether a photo shows the right place.</p></section></details>`;
 }
 const usdOf = (c) => "$" + (Number(c || 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 // Orders added up for the last 30 days, by product (Orders tab and dashboard). Stripe is the source of truth.
@@ -1345,17 +1346,18 @@ async function renderDashboard() {
     ["reports", a.reports, "report", "from visitors this week"], ["installers", a.claims, "installer claim", "on a home, to confirm"],
     ["claims", a.eventClaims, "event claim", "waiting for a decision"], ["grok", a.grokHeld, "Grok item", "held for your review"], ["approved", a.waitVideos, "home video", "waiting for approval", "videos"], ["events", a.waitEventVideos, "event video", "waiting for approval", "video"],
   ].filter((t) => t[1] > 0);
+  const gl = (n, l, more = "") => `<li><b>${fmt(n)}</b><span>${l}${more ? ` <small class="meta">${more}</small>` : ""}</span></li>`;
   const tile = (k, n, l, more = "") => `<div class="stat"><b>${fmt(n)}</b><span>${l}</span>${more ? `<small class="meta">${more}</small>` : ""}</div>`;
   const kindTab = { home: "pending", event: "subs" };
   main.innerHTML = `
     <div class="pghead"><div><h2>${hour < 5 ? "Hello" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"}</h2><p>${todo.length ? "Here is what needs you." : "Nothing is waiting on you."}</p></div></div>
-    ${d.staleJobs && d.staleJobs.length ? `<details class="limitbanner stale" role="alert"><summary><b>${d.staleJobs.length === 1 ? "A scheduled job has stopped reporting in." : d.staleJobs.length + " scheduled jobs have stopped reporting in."}</b><span class="stmore">Details</span></summary>${d.staleJobs.slice(0, 5).map((j) => `<span>${esc(j.line)}</span>`).join("")}${d.staleJobs.length > 5 ? `<span>and ${d.staleJobs.length - 5} more (see Last run of each job).</span>` : ""}<span>GitHub runs scheduled jobs late or skips them. Run the workflow by hand from GitHub > Actions, or see docs/runbooks/monitoring.md.</span></details>` : ""}
     ${d.limits && d.limits.length ? `<button type="button" class="limitbanner" data-tab="usage"><b>A Cloudflare or email limit was hit at ${esc(localTime(d.limits[0].at))}.</b><span>${esc(String(d.limits[0].detail).slice(0, 140))} Open Cloudflare usage to see which one and what to do.</span></button>` : ""}
     <section aria-label="Needs your attention">${todo.length ? `<div class="todo">${todo.map(([k, n, w, l, pv]) => `<button type="button" class="tcard" data-tab="${k}"${pv ? ` data-pview="${pv}"` : ""}><b>${fmt(n)}</b><span>${w}${n === 1 ? "" : "s"} ${l}</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${DI.chev}</svg></i></button>`).join("")}</div>` : `<div class="calm">${dico("check", "okic")}<div><b>All caught up</b><p class="meta" style="margin:2px 0 0">No houses, events, contests, reports, event claims or Grok rows are waiting.</p></div></div>`}</section>
-    <h2 class="dh">Today</h2>
-    <div class="stats">${tile("h", d.today.homes, "new houses")}${tile("e", d.today.events, "events submitted")}${tile("c", d.today.entries, "contest entries")}${tile("l", d.people.litToday, "lights switched on")}</div>
-    <h2 class="dh">On the site now</h2>
-    <div class="stats">${tile("h", d.live.homes, "published houses")}${tile("e", d.live.events, "map events", `${fmt(d.live.eventsConfirmed)} confirmed · ${fmt(d.live.eventsExpected)} expected`)}${tile("c", d.live.contests, "contests running")}${tile("i", d.live.installers, "installers")}</div>
+    ${d.staleJobs && d.staleJobs.length ? `<div class="sysnote" role="status"><details><summary><span><b>Heads up:</b> ${d.staleJobs.length === 1 ? "a scheduled job has" : d.staleJobs.length + " scheduled jobs have"} not checked in. Reminders, backups and event updates may be late.</span><span class="stmore">See which</span></summary>${d.staleJobs.slice(0, 5).map((j) => `<span>${esc(j.line)}</span>`).join("")}${d.staleJobs.length > 5 ? `<span>and ${d.staleJobs.length - 5} more (see Last run of each job).</span>` : ""}<span>To run one now: GitHub &gt; Actions &gt; pick the job &gt; Run workflow.</span></details></div>` : ""}
+    <section class="glance" aria-label="At a glance">
+      <div><h2 class="dh">Today</h2><ul>${gl(d.today.homes, "new houses")}${gl(d.today.events, "events submitted")}${gl(d.today.entries, "contest entries")}${gl(d.people.litToday, "lights switched on")}</ul></div>
+      <div><h2 class="dh">On the site now</h2><ul>${gl(d.live.homes, "published houses")}${gl(d.live.events, "map events", `${fmt(d.live.eventsConfirmed)} confirmed · ${fmt(d.live.eventsExpected)} expected`)}${gl(d.live.contests, "contests running")}${gl(d.live.installers, "installers")}</ul></div>
+    </section>
     ${healthCard(d.health)}
     ${revenueStrip(d.revenue, true)}
     <div class="dcols">
@@ -1378,9 +1380,9 @@ async function renderDashboard() {
   collapseDash(main);
 }
 // On a phone the Dashboard was 7,500px of scrolling. The reference sections (traffic, job history, site usage) fold behind one tap each; what needs a decision (Needs you, Today, Revenue, Errors) stays open.
-const DASH_FOLD = ["On the site now", "Data health", "Last run of each job", "People, last 7 days", "Last 14 days", "Most visited pages, last 14 days", "How people use the site", "Taps on links and buttons"];
+const DASH_FOLD = ["Last run of each job", "People, last 7 days", "Last 14 days", "Most visited pages, last 14 days", "How people use the site", "Taps on links and buttons"];
 function collapseDash(main) {
-  if (!phone()) return;
+  // Reference sections (traffic, people, job history) fold behind one tap on every screen size; only the phone also gathers the rest under "More detail".
   [...main.querySelectorAll("h2.dh")].forEach((h) => { // also the ones inside the two-column boxes
     const name = h.textContent.trim(); if (!DASH_FOLD.includes(name)) return;
     const det = document.createElement("details"), sum = document.createElement("summary"), move = [];
@@ -1389,7 +1391,8 @@ function collapseDash(main) {
     h.replaceWith(det); move.forEach((x) => det.appendChild(x));
   });
   // Everything below Today and Errors goes behind one "More detail" fold: the phone opens on what needs you, today's numbers and the errors
-  const kids = [...main.children], todayAt = kids.findIndex((k) => k.matches("h2.dh") && /^today$/i.test(k.textContent.trim())), errAt = kids.findIndex((k) => k.classList.contains("dcols") && /errors, last 7 days/i.test(k.textContent));
+  if (!phone()) return;
+  const kids = [...main.children], todayAt = kids.findIndex((k) => k.classList.contains("glance")), errAt = kids.findIndex((k) => k.classList.contains("dcols") && /errors, last 7 days/i.test(k.textContent));
   if (todayAt >= 0 && errAt > todayAt + 1) {
     const more = document.createElement("details"), sum = document.createElement("summary"); more.className = "dcoll dmore"; sum.textContent = "More detail: the site, revenue, traffic, newest submissions, activity"; more.appendChild(sum);
     kids.forEach((k, i) => { if (i > todayAt + 1 && i !== errAt) more.appendChild(k); });
@@ -1804,7 +1807,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal
 (() => {
   const box = $("#gs"), q = $("#gsq"), out = $("#gsr"), btn = $("#gsb");
   let t = 0, n = 0, flat = [], act = -1;
-  const close = () => { out.hidden = true; q.setAttribute("aria-expanded", "false"); act = -1; };
+  const close = () => { out.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); act = -1; };
   const ICON = { houses: "home", events: "event", subs: "event", installers: "pro", users: "user", contests: "trophy" };
   const go = async (g, it) => {
     close(); q.value = ""; box.classList.remove("open");
@@ -1816,10 +1819,10 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal
     else if (g === "contests") { CSEARCH = it.title; CVIEW = it.flagged || it.status === "pending" ? "look" : it.status === "live" ? "live" : it.status === "declined" ? "declined" : "ended"; setTab("contests"); }
   };
   const paint = (groups) => {
-    flat = []; out.innerHTML = groups.length ? groups.map((g) => `<div class="gsg"><div class="gsh">${esc(g.label)}</div>${g.items.map((it) => { flat.push([g.k, it]); return `<button type="button" role="option" class="gsi" data-i="${flat.length - 1}">${dico(ICON[g.k] || "home")}<span class="dt"><b>${esc(it.title)}</b><small>${esc(it.sub || "")}</small></span></button>`; }).join("")}</div>`).join("") : '<div class="gsn">Nothing found. Try a name, a city or an email.</div>';
+    flat = []; out.innerHTML = groups.length ? groups.map((g) => `<div class="gsg"><div class="gsh">${esc(g.label)}</div>${g.items.map((it) => { flat.push([g.k, it]); return `<button type="button" role="option" id="gsi-${flat.length - 1}" aria-selected="false" class="gsi" data-i="${flat.length - 1}">${dico(ICON[g.k] || "home")}<span class="dt"><b>${esc(it.title)}</b><small>${esc(it.sub || "")}</small></span></button>`; }).join("")}</div>`).join("") : '<div class="gsn">Nothing found. Try a name, a city or an email.</div>';
     out.hidden = false; q.setAttribute("aria-expanded", "true"); act = flat.length ? 0 : -1; mark();
   };
-  const mark = () => out.querySelectorAll(".gsi").forEach((b) => b.classList.toggle("on", +b.dataset.i === act));
+  const mark = () => { out.querySelectorAll(".gsi").forEach((b) => { const on = +b.dataset.i === act; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); }); if (act >= 0) q.setAttribute("aria-activedescendant", "gsi-" + act); else q.removeAttribute("aria-activedescendant"); };
   q.addEventListener("input", () => { clearTimeout(t); const v = q.value.trim(); if (v.length < 2) return close(); t = setTimeout(async () => { const me = ++n; try { const d = await api("/api/admin/search?q=" + encodeURIComponent(v)); if (me === n && q.value.trim() === v) paint(d.groups); } catch {} }, 200); });
   q.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { close(); q.blur(); box.classList.remove("open"); }
