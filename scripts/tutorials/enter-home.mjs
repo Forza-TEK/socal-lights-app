@@ -4,7 +4,7 @@ import { record, sleep } from "./record.mjs";
 import { end as endCard, fromMap, fromMapProfile } from "./steps.mjs";
 const ck = JSON.parse(readFileSync(process.env.COOKIES, "utf8")), SLUG = "maple-street-holiday-lights-2026", EY = "Enter a home";
 const end = (t, s) => endCard(EY, t, s);
-const PH = ["public/img/stock/tree-3.jpg", "public/img/stock/show-2.jpg"];
+const PH = ["public/img/stock/drive-5.jpg", "public/img/stock/drive-6.jpg"];
 const enter = {
   id: "enter", file: "enter", phone: true, capTop: true, cookie: ck.u_enter, start: "/",
   steps: [

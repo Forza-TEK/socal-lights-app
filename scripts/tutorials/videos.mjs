@@ -100,7 +100,7 @@ S["pro-filter"] = { id: "pro-filter", file: "find-pro", cookie: null, ...MAPSPEC
 
 // ---------------- Enter a home ----------------
 const EE = "Enter a home";
-const PH = ["public/img/stock/tree-3.jpg", "public/img/stock/show-2.jpg"];
+const PH = ["public/img/stock/drive-5.jpg", "public/img/stock/drive-6.jpg"];
 const chooser = (p) => p.once("filechooser", (fc) => fc.setFiles(PH));
 S.enter = { id: "enter", file: "enter", cookie: ck.u_enter, ...MAPSPEC, steps: [
   hook(EE, "Enter your home in a contest", "Photos, address, and the rules", "In this video, you will enter your home in a neighborhood contest. It is a short step by step form: photos, your address, and a name, and then you agree to the rules. It takes just a few minutes. We start on the map."),
