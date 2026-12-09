@@ -90,6 +90,66 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Grok coverage update — 2026-12-09 (intake run, finished about 9:37 AM PT)
+
+### Results
+- Events sent live: 103 published, 0 held, 0 duplicate, 0 rejected. Every batch was dry-run first; 6 dry-run rejects were fixed or dropped before sending: Festive Forest Julian (address fixed), Carpinteria State Beach (lat/lng pin), Cafe Sevilla (price text), Santa's Hiking Squad (no address, dropped), Bakersfield Christmas Magic (address won't geocode, queued), Onyx (city fixed).
+- Dedup step removed 3 rows that were already on the map (CSL Bonita Christmas Carol, Ranch Camp market, Cubensis NYE), plus about 30 kidseventsthisweek leads that the map already had.
+- Updates: 66 photo rows applied (from 70 picks; 4 dry-run rejects: 3 "link no longer exists", already rejected before; 1 "not a picture"). 0 confirms, 0 corrections. None of the 49 matcher hits could be confirmed: they were news or aggregator pages, 2025 pages, or out of season.
+- 82 of the new events carried an event image (mostly Eventbrite).
+- Work order: 798 rows across all pages (264 confirm + 534 without photo; offset 1000 was empty). After the run: 264 confirm + 489 without photo.
+
+### Empty cities
+- 255 at start → 244 after. Filled: Bakersfield, Oildale, Delano, Mojave, Kernville, Taft, Randsburg, Bear Valley Springs (Kern); Calexico, Holtville, Imperial (Imperial).
+- Still empty in the new counties: El Centro, Brawley, Calipatria, Westmorland, Seeley, Tehachapi, Ridgecrest, Shafter, Wasco, Arvin, Lamont, McFarland, Lake Isabella, California City and others. These are queued as social sweeps.
+
+### Focus categories (christmas; upcoming 954 → 1041)
+| category | before | after | min |
+|---|---|---|---|
+| tree-lighting | 28 | 32 | 150 (THIN) |
+| parade | 48 | 54 | 60 |
+| light-shows | 37 | 37 | 40 |
+| home-displays | 171 | 172 | 250 |
+| ice-snow | 37 | 38 | 40 |
+| menorah | 14 | 19 | 25 |
+| runs | 70 | 72 | 90 |
+| thanksgiving | 1 | 1 | 30 (season past) |
+
+- Light-shows did not move, even though CALM HolidayLights (type walk) and Bakersfield Christmas Town (type drive) were published. Check which types count toward light-shows.
+- Menorah lightings were sent as type "tree" and still counted toward menorah.
+- Home displays added by this run: 0. No public page with a home address turned up.
+- New Year's share: 16 NYE rows (hotels, bars, clubs, a casino-adjacent party, a Marina del Rey fireworks cruise, the CALM NYE, a Randsburg ghost-town NYE). First-day hikes: the State Parks list is an interactive map only, so it is queued.
+- Hospitality: 23 rows at hotels, bars, restaurants, saloons, wineries or cruise venues.
+
+### Parent sources checked today
+- Eventbrite region and keyword searches (Kern and Imperial regions added; menorah, hanukkah, parade and NYE keywords added).
+- Kern and Imperial: norfun.org, calexicorecreation.org, calmholidaylights.org, explorekernville.com, kerncountyfair.com, christmastown.net, bakersfieldchristmas.com, bakersfieldnow and ivpressonline lists.
+- Menorah: localanchor.com South Bay Hanukkah list, seecalifornia.com menorah page, sandiegofamily Hanukkah list.
+- Tree lightings and parades: kidsguidemagazine tree-lightings, plus kidseventsthisweek.com city Christmas pages for 26 cities (good for leads; it links the original source).
+- Single sources: pasadenanow, pacificbeach.org, visitlongbeach, hermosabeach.gov calendar, a churchcenter event page.
+
+### Repo notes read
+- to-grok 2026-12-09-imperial-kern-counties.md and 2026-12-09-kern-lakeside-fairfax.md (both still Status: open). Followed both: exact Kern and Imperial keys, and "Lakeside (Kern)"/"Fairfax (Kern)" only for the Kern places. I can't edit the repo, so they should be set to done.
+
+### Blocked hosts (queued, not bypassed)
+- Found today:
+  - CivicPlus Cloudflare 403: imperial.ca.gov, cityofimperial.org
+  - Cloudflare challenge 403: chabadsb.org, jewishpv.com, chabadofthevalley.com, jewishmalibu.com, chabadirvine.org
+  - HTTP 403: timesofsandiego.com, axs.com
+  - Paywall, not decoded: bakersfield.com
+- From the work order: conejovalleyguide.com (29), noozhawk.com (8), discoverlosangeles.com (4), sandiego.org, nbcpalmsprings.com, sanbernardino.gov, palosverdesmagazine.com, z1077fm.com, chabadatlacosta.com, pendleton.usmc-mccs.org, tournamentofroses.com and others. The full list is in blocked-hosts-2026-12-09.json.
+
+### Browser queue
+browser-queue.json has 169 rows: 69 confirm (soonest first), 86 photo, 8 new-lead, 6 social-sweep.
+
+### Browser pass (40 rows, posted afternoon PT)
+- Pass results: 14 verified, 11 lead, 15 no-2026-info.
+- New events published from the pass: 11. Updates applied: 8 (2 end-date/hours changes with confirm, 2 hours changes with confirm, 4 confirms). Held: 0. Rejected on live sends: 0. Skipped as duplicates: 3 (Malibu Point Dume menorah, Kernville Pancakes with Santa, Santa in Circle Park).
+- Photo updates from the pass: 0 (no image_url values returned).
+- Empty cities: Wasco now has its first event (Light Up Wasco 2026). Imperial gained the Parade of Lights and Christmas in a Small Town.
+- New menorah lightings: Carpinteria (Dec 9) and Chabad of Palos Verdes (Dec 10).
+- Remaining leads: State Parks First Day Hikes per-park list, South Montebello (unconfirmed), AXS (Cloudflare).
+
 ## Grok coverage update — 2026-12-08 (catch-up run)
 
 ### Results
