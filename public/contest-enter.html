@@ -19,10 +19,10 @@
 <body>
 <div id="app"></div>
 <script type="module">
-import { run, esc, input, area, select, check, photoField, videoField, videoRow, sumRow, bad, apiError, photoRow } from "/addflow.js?v=20261126a";
+import { run, esc, input, area, select, check, photoField, videoField, videoRow, sumRow, bad, apiError, photoRow } from "/addflow.js?v=20261209a";
 import { mountVideoSlot, sendPostedVideo } from "/videobox.js?v=20261121a";
 import { me, signIn } from "/auth.js?v=20261116a";
-import { CITY } from "/cities.js?v=20261115i";
+import { CITY } from "/cities.js?v=20261209a";
 import { defaultSeason } from "/seasons.js?v=20261115a";
 import { fmtDate, entriesClosedText } from "/contestfmt.js?v=20261111a";
 const slug = location.pathname.split("/")[2] || "", cities = Object.keys(CITY).sort(), app = document.getElementById("app");

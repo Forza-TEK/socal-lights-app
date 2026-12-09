@@ -40,7 +40,7 @@ live database (the site itself redeploys on every push through Cloudflare Pages)
 | field | rule |
 |---|---|
 | id | lowercase letters, digits, hyphens, ≤ 40 chars, unique. Reuse the same id for the same event every year. |
-| county | one of: Los Angeles, Orange, Riverside, San Bernardino, San Diego, Ventura, Santa Barbara |
+| county | one of: Los Angeles, Orange, Riverside, San Bernardino, San Diego, Ventura, Santa Barbara, Imperial, Kern |
 | season / type | season is a key in `public/seasons.js`; type must be one of that season's `types` |
 | start_date / end_date | `YYYY-MM-DD`, end ≥ start |
 | status | `confirmed` only when the organizer has published this year's dates; otherwise `expected` (dates estimated from last year, and `hours` says "check site") |

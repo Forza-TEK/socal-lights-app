@@ -25,7 +25,7 @@ const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : nu
 const GATE = flag("--gate");
 const TODAY = process.env.TODAY || new Date().toISOString().slice(0, 10);
 
-const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara"];
+const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara", "Imperial", "Kern"];
 const { SEASONS } = await import(pathToFileURL(path.join(ROOT, "public/seasons.js")).href);
 const { CITY } = await import(pathToFileURL(path.join(ROOT, "public/cities.js")).href);
 
@@ -131,7 +131,7 @@ function checkRow(e, label) {
   const r = e.row, w = `${label} ${r.id}`;
   if (!/^[a-z0-9-]{1,40}$/.test(r.id)) err("id", w, "id must be lowercase a-z, 0-9, hyphens, at most 40 characters", true);
   if (!r.name || !r.name.trim()) err("name", w, "name is empty", true);
-  if (!COUNTIES.includes(r.county)) err("county", w, `county "${r.county}" is not one of the 7 covered counties`, true);
+  if (!COUNTIES.includes(r.county)) err("county", w, `county "${r.county}" is not one of the 9 covered counties`, true);
   const S = SEASONS[r.season];
   if (!S) err("season", w, `season "${r.season}" is not in public/seasons.js`, true);
   else if (!S.types[r.type]) err("type", w, `type "${r.type}" is not allowed for season ${r.season} (allowed: ${Object.keys(S.types).join(", ")})`, true);

@@ -9,7 +9,7 @@ You read event pages in **your own browser** (the sites that turn our server bot
 1. **Only publish what the event's own page states: the date, the time and the place.** If any of the three is missing, unclear or "TBD", skip the event. Never guess, estimate, copy last year's dates or invent a price. If the price is not listed, say `"price": "Price not listed"` with `"free": false`.
 2. **Read pages like a normal visitor.** Public social posts and event pages are fine when they open without an account. Do not log in, do not solve CAPTCHAs or "verify you are human" checks, do not use tricks to get past a block, and do not read a page whose terms or robots.txt say no. If a page blocks you, skip it and list it in your summary. Never retry the same page under another identity.
 3. **No personal information.** Events only: nothing about people, no emails or phone numbers in any field.
-4. **Christmas, Halloween, holiday lights, boat parades, tree lightings, light shows, holiday markets and similar seasonal events** in Southern California only (Los Angeles, Orange, San Diego, Riverside, San Bernardino, Ventura, Santa Barbara counties). Cities must match our list exactly (the API tells you when one does not).
+4. **Christmas, Halloween, holiday lights, boat parades, tree lightings, light shows, holiday markets and similar seasonal events** in Southern California only (Los Angeles, Orange, San Diego, Riverside, San Bernardino, Ventura, Santa Barbara, Imperial, Kern counties). Cities must match our list exactly (the API tells you when one does not).
 5. The key lives in your secret store as `GROK_INTAKE_KEY`. Never paste it in a chat, a file or a message.
 6. Do not retry a rejected row unchanged. Fix what the reason says, or skip it.
 

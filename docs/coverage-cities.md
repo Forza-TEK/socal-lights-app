@@ -1,6 +1,6 @@
 # City coverage checklist
 
-The deep search splits Southern California into **21 small groups of cities**. Each group is searched by
+The deep search splits Southern California into **25 small groups of cities**. Each group is searched by
 its own helper, so every city gets real attention (a group of ~10–17 cities is what found 37 missing
 events in the Pomona Valley; groups of 40–60 cities skimmed past small towns).
 
@@ -48,6 +48,14 @@ Beyond cities, the sweeps also work from a **venue watchlist** (`docs/watchlist.
 19. **Ventura County** — Ventura, Oxnard, Port Hueneme, Camarillo, Thousand Oaks, Newbury Park, Simi Valley, Moorpark, Ojai, Santa Paula, Fillmore, Bell Canyon, Casa Conejo, Channel Islands Beach, El Rio, Lake Sherwood, Meiners Oaks, Mira Monte, Oak View, Santa Rosa Valley, Santa Susana, Saticoy, Somis
 20. **Santa Barbara County** — Santa Barbara, Montecito, Goleta, Carpinteria, Solvang, Buellton, Los Olivos, Santa Ynez, Lompoc, Santa Maria, Orcutt, Guadalupe, Ballard, Casmalia, Cuyama, Eastern Goleta Valley, Garey, Isla Vista, Los Alamos, Mission Canyon, Mission Hills, New Cuyama, Sisquoc, Summerland, Toro Canyon, University of California-Santa Barbara, Vandenberg AFB, Vandenberg Village
 
+## Imperial County
+22. **Imperial County** — El Centro, Brawley, Calexico, Imperial, Holtville, Calipatria, Westmorland, Seeley, Heber, Niland, Salton City, Ocotillo, Winterhaven, Bombay Beach, Desert Shores, Salton Sea Beach, Palo Verde, El Centro Naval Air Facility
+
+## Kern County
+23. **Bakersfield and the southeast valley** — Bakersfield, Oildale, East Bakersfield, Greenacres, Greenfield, Hillcrest, La Cresta, Rosedale, Olde Stockdale, Old Stine, Potomac Park, Casa Loma, Cottonwood, East Niles, Benton Park, Bakersfield Country Club, Goodmanville, Rivergrove, Stebbins, Rexland Acres, Fuller Acres, Lamont, Weedpatch, Arvin, Edison, Di Giorgio, Mettler, Pumpkin Center, Old River, Edmundson Acres, El Adobe, Tarina, Choctaw Valley
+24. **North valley and the west side** — Delano, McFarland, Wasco, Shafter, Smith Corner, Mexican Colony, Cherokee Strip, Buttonwillow, Lost Hills, McKittrick, Derby Acres, Fellows, Taft, Taft Heights, South Taft, Ford City, Maricopa, Dustin Acres, Valley Acres, Tupman
+25. **Tehachapi, the mountains and the east** — Frazier Park, Lake of the Woods, Lebec, Pine Mountain Club, Tehachapi, Golden Hills, Stallion Springs, Bear Valley Springs, Keene, Mountain Meadows, Kernville, Lake Isabella, Wofford Heights, Bodfish, Mountain Mesa, Squirrel Mountain Valley, Weldon, Onyx, Alta Sierra, Woody, Glennville, Mojave, Rosamond, California City, Edwards AFB, Boron, North Edwards, Ridgecrest, Ridgecrest Heights, China Lake Acres, Inyokern, Johannesburg, Randsburg
+
 ## Region-wide
 21. **Region-wide sources** — county-wide guides and roundups (OC Register, LA Times, San Diego Union-Tribune, Press-Enterprise, VC Star, Noozhawk, Time Out, Secret LA, LAist, mommypoppins, macaronikid editions, Visit [city] tourism sites), theme parks, regional chains (Mr. Jack O' Lanterns, Pumpkin Station, Big Wave Dave's, Mr. Bones), malls run by Westfield/Simon/Irvine Co./Caruso — to catch anything a city-by-city sweep missed.
 
@@ -57,6 +65,7 @@ All 210 incorporated cities in the seven counties (88 LA, 34 Orange, 18 San Dieg
 The 13 that were missing are now in a group above: Bradbury, Cudahy, Hawaiian Gardens, La Habra Heights, Lomita, Maywood and Vernon (LA); Blythe and Canyon Lake (Riverside); Adelanto, Grand Terrace and Needles (San Bernardino).
 Rolling Hills (the city, not Rolling Hills Estates) was still absent from group 5 and is listed there now.
 Every census-designated place in the seven counties (the unincorporated places the Census Bureau names) is in a group above and in `public/cities.js`. The center is the Census internal point, rounded to 3 decimal places. El Modena and Orange Park Acres were designated after the 2024 gazetteer; their centers are the Wikipedia coordinates, rounded the same way.
+Imperial County (group 22) and Kern County (groups 23 to 25) were added in December 2026: every incorporated city and census-designated place whose Census internal point is inside the county. Centers are the 2026 Census gazetteer internal point, rounded to 3 decimal places. Two Kern CDPs are not their own keys: Lakeside, because that name is already the San Diego County community, and Fairfax, because two Los Angeles events already use that name for the Fairfax district. Group 21 is still the region-wide sources.
 
 <!-- coverage:start -->
 ### Priority cities (0–1 upcoming events on the map, 2026-11-11)
