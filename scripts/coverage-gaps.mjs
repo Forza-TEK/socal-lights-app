@@ -120,7 +120,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const g = opt("--group");
   if (g) {
     const w = workOrder(Number(g), events, cities, watchlist, today);
-    if (!w) { console.error(`No city group ${g} (1 to 21).`); process.exit(1); }
+    if (!w) { console.error(`No city group ${g} (1 to 25).`); process.exit(1); }
     console.log(args.includes("--json") ? JSON.stringify(w, null, 1) : formatWorkOrder(w, today));
   } else {
     const rep = seasonReport(events, today), ranking = groupRanking(events, cities, today);

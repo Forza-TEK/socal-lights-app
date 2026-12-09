@@ -18,7 +18,7 @@ export function sameKey(a, b) {
   return d === 0;
 }
 
-export const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara"];
+export const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara", "Imperial", "Kern"];
 
 export function safeUrl(u) {
   if (!u) return "";

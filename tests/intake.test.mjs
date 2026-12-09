@@ -304,6 +304,7 @@ test("work order: key-protected, lists thin categories and the row rules", async
     assert.equal(w.status, 200); assert.equal(w.body.max_rows_per_call, MAX_ROWS); assert.ok(w.body.fields.includes("evidence")); assert.ok(Array.isArray(w.body.thin_categories));
     assert.ok(w.body.thin_categories.length && w.body.thin_categories[0].categories[0].queries.length);
     assert.ok(Array.isArray(w.body.cities_without_events) && w.body.cities_fewest_events.length && w.body.cities_fewest_events.every((c) => c.upcoming > 0 && !w.body.cities_without_events.includes(c.city)), "cities with no upcoming events are listed apart from those with the fewest");
+    assert.ok(w.body.cities_without_events.includes("Bakersfield") && w.body.cities_without_events.includes("El Centro"), "Imperial and Kern cities are on the work order");
   });
 });
 
