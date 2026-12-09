@@ -1,5 +1,5 @@
 // SoCal Lights Finder — public map app
-import { CITY } from "/cities.js?v=20261209a";
+import { CITY } from "/cities.js?v=20261209b";
 import { IN_APP as NATIVE_IN_APP, nativeShare, syncReminder } from "/native.js?v=20261125a";
 import { SEASONS, SEASON_KEYS, TYPE_SHORT, defaultSeason, seasonsFrom, seasonStarts, phaseFor } from "/seasons.js?v=20261115a";
 import { STOCK } from "/stock.js?v=20261114a";
@@ -216,7 +216,7 @@ const CITY_OPTS = { ...CITY };
 const nearCity = (lat, lng) => { if (!state.city) return true; const c = CITY_OPTS[state.city]; return !c || miles({ lat, lng }, { lat: c[0], lng: c[1] }) <= state.radius; };
 // Search text: lowercase, with street words shortened the same way on both sides, so "22 Tuberose Street" finds "22 Tuberose St, Ladera Ranch"
 const SUFFIX = { street: "st", avenue: "ave", drive: "dr", road: "rd", lane: "ln", court: "ct", circle: "cir", place: "pl", boulevard: "blvd", terrace: "ter", parkway: "pkwy", highway: "hwy", north: "n", south: "s", east: "e", west: "w" };
-const hay = (t) => String(t || "").toLowerCase().replace(/[.,#]/g, " ").replace(/\b[a-z]+\b/g, (w) => SUFFIX[w] || w).replace(/\s+/g, " ");
+const hay = (t) => String(t || "").toLowerCase().replace(/[.,#()]/g, " ").replace(/\b[a-z]+\b/g, (w) => SUFFIX[w] || w).replace(/\s+/g, " ");
 function evMatch(ev) {
   if (!state.all && (ev.sn || "christmas") !== state.season) return false;
   if (ev.e < TODAY) return false; // past events drop off automatically
