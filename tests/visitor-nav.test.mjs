@@ -28,7 +28,7 @@ test("F2: a failed event list is an error with a Try again button, not the empty
 const slice = (from, to) => { const a = js.indexOf(from), b = js.indexOf(to, a); assert.ok(a > 0 && b > a, from); return js.slice(a, b); };
 const helpers = () => new Function("CITY_OPTS", "E", "TODAY", `
   const SUFFIX = { street: "st", avenue: "ave", drive: "dr", road: "rd", lane: "ln", court: "ct", circle: "cir", place: "pl", boulevard: "blvd", terrace: "ter", parkway: "pkwy", highway: "hwy", north: "n", south: "s", east: "e", west: "w" };
-  const hay = (t) => String(t || "").toLowerCase().replace(/[.,#]/g, " ").replace(/\\b[a-z]+\\b/g, (w) => SUFFIX[w] || w).replace(/\\s+/g, " ");
+  const hay = (t) => String(t || "").toLowerCase().replace(/[.,#()]/g, " ").replace(/\\b[a-z]+\\b/g, (w) => SUFFIX[w] || w).replace(/\\s+/g, " ");
   ${slice("function editDist(", "document.addEventListener(\"click\", (e) => {\n  const wl")}
   return { editDist, didYouMean, zipInfo };`);
 const CITIES = { Pasadena: [0, 0], "East Pasadena": [0, 0], Irvine: [0, 0], "San Diego": [0, 0], Anaheim: [0, 0], "Los Angeles": [0, 0] };

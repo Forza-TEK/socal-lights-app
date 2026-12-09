@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { CITY } from "../public/cities.js";
 import { checkFields, suppliedPin } from "../functions/_lib/intake.js";
 import { CITY_COUNTY } from "../functions/_lib/citycounty.js";
-import { COUNTIES } from "../functions/_lib/util.js";
+import { COUNTIES, geocodeAddress } from "../functions/_lib/util.js";
 import { onRequest as intake } from "../functions/api/intake/events.js";
 import { parseCities } from "../scripts/coverage-report.mjs";
 import { newEnv, freezeNow, addEvent } from "./_pay.mjs";
@@ -36,7 +36,7 @@ const CDPS = [
 ];
 
 test("the ten incorporated cities are exact keys, at the Wikipedia centers, and nothing already listed was renamed", () => {
-  assert.equal(Object.keys(CITY).length, 543);
+  assert.equal(Object.keys(CITY).length, 545);
   for (const [name, ll] of ADDED) assert.deepEqual(CITY[name], ll, name);
   for (const [name, ll] of CDPS) assert.deepEqual(CITY[name], ll, name);
   assert.deepEqual(CITY["Rolling Hills Estates"], [33.775, -118.373]);
@@ -162,13 +162,18 @@ const EXPANDED = [
 
 test("Imperial and Kern places keep the Census centers, and the San Diego Lakeside key is unchanged", () => {
   assert.equal(Object.values(CITY_COUNTY).filter((c) => c === "Imperial").length, 18);
-  assert.equal(Object.values(CITY_COUNTY).filter((c) => c === "Kern").length, 86);
+  assert.equal(Object.values(CITY_COUNTY).filter((c) => c === "Kern").length, 88);
   for (const [name, ll, county] of EXPANDED) {
     assert.deepEqual(CITY[name], ll, name);
     assert.equal(CITY_COUNTY[name], county, name);
   }
   assert.deepEqual(CITY["Lakeside"], [32.86, -116.923]);
   assert.equal(CITY_COUNTY["Lakeside"], "San Diego");
+  assert.equal(CITY["Fairfax"], undefined);
+  assert.deepEqual(CITY["Lakeside (Kern)"], [35.235, -119.083]);
+  assert.deepEqual(CITY["Fairfax (Kern)"], [35.347, -118.934]);
+  assert.equal(CITY_COUNTY["Lakeside (Kern)"], "Kern");
+  assert.equal(CITY_COUNTY["Fairfax (Kern)"], "Kern");
   const names = parseCities(readFileSync(new URL("../docs/coverage-cities.md", import.meta.url), "utf8")).map((c) => c.name);
   for (const city of Object.keys(CITY).filter((c) => CITY_COUNTY[c] === "Imperial" || CITY_COUNTY[c] === "Kern")) assert.ok(names.includes(city), city);
   for (const file of ["public/app.js", "public/admin/admin.js"]) assert.match(readFileSync(new URL("../" + file, import.meta.url), "utf8"), /"Imperial", "Kern"/, file);
@@ -198,5 +203,45 @@ test("POST /api/intake/events publishes Imperial and Kern rows, including a town
       const ev = raw.prepare("SELECT county, city, status FROM events WHERE name = ?").get(name + " Tree Lighting");
       assert.deepEqual({ ...ev }, { county, city: name, status: "confirmed" });
     }
+  } finally { undo(); globalThis.fetch = real; }
+});
+
+test("Lakeside (Kern) and Fairfax (Kern) pass intake and the map search, and the plain names stay as they were", async () => {
+  const names = ["Lakeside (Kern)", "Fairfax (Kern)"];
+  for (const name of names) {
+    const c = checkFields(row(name), TODAY);
+    assert.ok(c.row, name + ": " + (c.problems || []).join("; "));
+    assert.equal(c.row.city, name);
+  }
+  const parsed = parseCities(readFileSync(new URL("../docs/coverage-cities.md", import.meta.url), "utf8"));
+  assert.deepEqual(parsed.find((c) => c.name === "Avalon").aliases, ["Catalina"]);
+  for (const name of names) assert.deepEqual(parsed.find((c) => c.name === name).aliases, [], name);
+  const hay = (t) => String(t || "").toLowerCase().replace(/[.,#()]/g, " ").replace(/\s+/g, " ").trim();
+  const hits = (q) => Object.keys(CITY).filter((c) => { const h = hay(c), v = hay(q); return h.startsWith(v) || h.split(" ").some((w, i) => i && w.startsWith(v)); });
+  assert.ok(hits("lakeside").includes("Lakeside") && hits("lakeside").includes("Lakeside (Kern)"));
+  assert.deepEqual(hits("lakeside (kern)"), ["Lakeside (Kern)"]);
+  assert.deepEqual(hits("fairfax (kern)"), ["Fairfax (Kern)"]);
+  assert.ok(hits("kern").includes("Kernville") && hits("kern").includes("Lakeside (Kern)") && hits("kern").includes("Fairfax (Kern)"));
+  let asked = "";
+  const near = await geocodeAddress("100 Main St", "Lakeside (Kern)", CITY["Lakeside (Kern)"], 30, async (url) => { asked = decodeURIComponent(String(url)); return new Response(JSON.stringify({ result: { addressMatches: [{ matchedAddress: "X", coordinates: { x: -119.083, y: 35.235 } }] } })); });
+  assert.deepEqual(near, [35.235, -119.083]);
+  assert.match(asked, /Lakeside, Kern County, CA/);
+  assert.equal(asked.includes("Lakeside (Kern)"), false);
+  const far = await geocodeAddress("100 Main St", "Lakeside (Kern)", CITY["Lakeside (Kern)"], 30, async () => new Response(JSON.stringify({ result: { addressMatches: [{ matchedAddress: "San Diego", coordinates: { x: -116.923, y: 32.86 } }] } })));
+  assert.equal(far, null);
+  const undo = freezeNow("2026-11-15T20:00:00Z");
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const q = decodeURIComponent(String(url));
+    const name = q.includes("Fairfax") ? "Fairfax (Kern)" : "Lakeside (Kern)";
+    const [lat, lng] = CITY[name];
+    return new Response(JSON.stringify({ result: { addressMatches: [{ matchedAddress: "X", coordinates: { x: lng, y: lat } }] } }));
+  };
+  try {
+    const { env, raw } = newEnv({ GROK_INTAKE_KEY: KEY });
+    const r = await intake({ request: new Request("https://socallights.app/api/intake/events", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + KEY }, body: JSON.stringify({ rows: names.map((name) => row(name)) }) }), env });
+    const body = await r.json();
+    assert.equal(body.published, 2, JSON.stringify(body.results));
+    for (const name of names) assert.deepEqual({ ...raw.prepare("SELECT county, city FROM events WHERE name = ?").get(name + " Tree Lighting") }, { county: "Kern", city: name });
   } finally { undo(); globalThis.fetch = real; }
 });
