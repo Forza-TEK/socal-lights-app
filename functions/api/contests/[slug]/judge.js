@@ -16,16 +16,23 @@ async function gate(request, env, slug) {
   return { c, user, j };
 }
 
+// The homes the organizer gave this judge (a Set of post ids), or null when the judge judges every home.
+async function myHomes(env, c, j) {
+  const rows = (await env.DB.prepare("SELECT post_id FROM judge_homes WHERE contest_id = ? AND judge_id = ?").bind(c.id, j.id).all().catch(() => ({ results: [] }))).results;
+  return rows.length ? new Set(rows.map((x) => x.post_id)) : null;
+}
+
 export async function onRequestGet({ params, request, env }) {
   const { c, user, j, res } = await gate(request, env, params.slug);
   if (res) return res;
-  const { results: posts } = await env.DB.prepare("SELECT id,title,biz,address,city,lat,lng,photos,entry_no,user_id FROM posts WHERE contest_id = ? AND status = 'approved' ORDER BY entry_no").bind(c.id).all();
+  const { results: all } = await env.DB.prepare("SELECT id,title,biz,address,city,lat,lng,photos,entry_no,user_id FROM posts WHERE contest_id = ? AND status = 'approved' ORDER BY entry_no").bind(c.id).all();
+  const given = await myHomes(env, c, j), posts = given ? all.filter((p) => given.has(p.id)) : all; // the organizer can give a judge only some of the homes
   const q = (sql) => env.DB.prepare(sql).bind(c.id, j.id).all().then((r) => r.results);
   const [picks, scores, conflicts] = await Promise.all([q("SELECT category, post_id FROM judge_picks WHERE contest_id = ? AND judge_id = ?"), q("SELECT category, post_id, score FROM judge_scores WHERE contest_id = ? AND judge_id = ?"), q("SELECT post_id FROM judge_conflicts WHERE contest_id = ? AND judge_id = ?")]);
   return json({
     contest: { slug: c.slug, name: c.name, org: c.org, categories: cats(c), method: c.judge_method === "score" ? "score" : "pick", mode: modeOf(c), votingOpen: windows(c).votingOpen, announced: !!c.announced, voteStart: c.vote_start, voteEnd: c.vote_end },
     entries: posts.map((p) => ({ id: p.id, name: p.title || p.biz, address: p.address, city: p.city, lat: p.lat, lng: p.lng, photos: JSON.parse(p.photos || "[]"), no: p.entry_no, mine: p.user_id === user.id })),
-    picks, scores, conflicts: conflicts.map((x) => x.post_id),
+    picks, scores, conflicts: conflicts.map((x) => x.post_id), assigned: !!given,
   }, { headers: { "cache-control": "no-store" } });
 }
 
@@ -38,6 +45,8 @@ export async function onRequestPost({ params, request, env }) {
   const post = await env.DB.prepare("SELECT id, user_id FROM posts WHERE id = ? AND contest_id = ? AND status = 'approved'").bind(String(b.post_id || ""), c.id).first();
   if (!post) return err(404, "That home isn't in this contest.");
   if (post.user_id === user.id) return err(400, "You can't judge your own home.");
+  const given = await myHomes(env, c, j);
+  if (given && !given.has(post.id)) return err(403, "That home isn't on your list. The organizer chose which homes you judge.");
   if (b.action === "conflict") {
     // Audit L3: a conflict of interest is declared before scoring. Once this judge has a pick or score on the home it can't be switched on or off (it would quietly change the result).
     const has = await env.DB.prepare("SELECT 1 AS x FROM judge_picks WHERE contest_id = ? AND judge_id = ? AND post_id = ? UNION SELECT 1 FROM judge_scores WHERE contest_id = ? AND judge_id = ? AND post_id = ?").bind(c.id, j.id, post.id, c.id, j.id, post.id).first();

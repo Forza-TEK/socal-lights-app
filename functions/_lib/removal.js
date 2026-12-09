@@ -62,7 +62,7 @@ export async function removeListing(env, target) {
     if (!p) return "";
     await markHomeRefundDue(env.DB, p.id, "The home was removed at the resident's request while a paid Featured placement was running. Refund it in Stripe, then mark it refunded.");
     await r2Delete(env, photoKeys([p]), "removed home photos");
-    const stmts = ["votes", "judge_picks", "judge_scores", "judge_conflicts", "lights_on", "listing_changes"].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE post_id = ?`).bind(p.id));
+    const stmts = ["votes", "judge_picks", "judge_scores", "judge_conflicts", "judge_homes", "lights_on", "listing_changes"].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE post_id = ?`).bind(p.id));
     if (p.contest_id) {
       try {
         const c = await env.DB.prepare("SELECT id, results FROM contests WHERE id = ? AND announced = 1 AND results != ''").bind(p.contest_id).first();

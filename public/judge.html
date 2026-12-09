@@ -60,7 +60,7 @@ function render() {
   }).join("")}</section>`).join("");
   $("#app").innerHTML = `<section data-p="ballot"><div class="card"><h1 style="font-size:clamp(26px,5vw,34px)">${esc(c.name)}</h1><p class="muted">${esc(c.org)} · Judges' ballot</p>
     <p>${score ? "Score every home from 1 to 10 in each category." : "Pick one favorite home in each category."} Judge on first impression, creativity, theme, craftsmanship and variety of lights. Your ${score ? "scores are" : "picks are"} private until winners are announced, and you can change them until voting closes.</p>
-    <p class="small muted">If you know a household, tap “I know this household”. Your ${score ? "score" : "pick"} for it won't count.</p>
+    ${D.assigned ? `<p class="small muted">The organizer chose ${D.entries.length === 1 ? "this home" : "these " + D.entries.length + " homes"} for you to judge.</p>` : ""}<p class="small muted">If you know a household, tap “I know this household”. Your ${score ? "score" : "pick"} for it won't count.</p>
     <div class="status ${open ? "ok" : "no"}">${c.announced ? "Winners are announced. This ballot is closed." : open ? `Voting is open through ${fmt(c.voteEnd)} (11:59 pm Pacific).` : `Voting opens ${fmt(c.voteStart)} (12:00 am Pacific).`} <b style="font-weight:500">${done} of ${total} done.</b></div>
     <h2 style="font-size:19px;margin-top:6px">Your categories</h2>
     <ul class="chk">${c.categories.map((k, ci) => { const n = mine(k), ok = n >= need && need > 0; return `<li><button type="button" class="link" data-goto="c${ci}">${ok ? "✓ " : ""}${esc(k)}</button><span class="small muted">${score ? `${n} of ${need} homes scored` : ok ? "Picked" : "Not picked yet"}</span></li>`; }).join("")}</ul>
