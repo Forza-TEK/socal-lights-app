@@ -96,6 +96,8 @@ After winners are announced, the owner of a home that finished winner, 2nd or 3r
 - Tests ran locally only (`wrangler pages dev`, local D1/R2). Google sign-in and email delivery have not been exercised because they need the secrets above.
 
 ## Team change log (2026-11-02)
+**Homes per judge (Dec 2026).** Dashboard > Judges > Choose homes limits a judge to some of the entries (table `judge_homes`; no rows = every home). The judge's ballot, "Visit the homes" routes and progress use only those homes; `POST /api/contests/<slug>/judges { action: "assign", judge_id, post_ids }` sets it (empty list or every home clears it) and refuses to drop a home the judge already picked, scored or recused. "Run it again" does not copy the lists (the entries are new).
+
 Everyone who runs a contest (creator and co-organizers) sees "What the team changed" on the dashboard: who changed which setting, from what to what, and when. A banner shows the latest change by someone else. The others on the team are emailed on each change. Logged: edits to the details, the entries/voting/counts switches, Start voting, announcing, sponsors, judges and co-organizers (not individual entry approvals). Table `contest_changes`.
 
 ## Unpublish and publish again (creator only)

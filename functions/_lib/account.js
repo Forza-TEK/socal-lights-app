@@ -68,7 +68,7 @@ export async function deleteAccount(env, id, email) {
   const evRows = ownEvents.length ? await selectIn(env, "SELECT id, owner_photos, video_file FROM events WHERE id IN ({IN})", ownEvents) : [];
   const eventFiles = evRows.flatMap((r) => [...ownerKeys(r.owner_photos), r.video_file]);
   const stmts = [...refundDueStatements(env.DB, { events: [...contests.map((c) => c.event_id), ...ownEvents, ...ownSubs.map((r) => "sub:" + r.id)], homes: entries.map((r) => r.id), installers }, "The account owner deleted their account while a paid placement was running. Refund it in the Stripe dashboard, then mark it refunded here."), ...snaps,
-    ...["judge_picks", "judge_scores", "judge_conflicts"].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE judge_id IN (${jMine})`).bind(0, I, I, E)),
+    ...["judge_picks", "judge_scores", "judge_conflicts", "judge_homes"].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE judge_id IN (${jMine})`).bind(0, I, I, E)),
     env.DB.prepare(`DELETE FROM judges WHERE id IN (${jMine})`).bind(0, I, I, E),
     env.DB.prepare(`UPDATE judges SET email = 'removed-' || id, token = '', user_id = NULL WHERE id IN (${jMine})`).bind(1, I, I, E),
     // Quote requests. The copy an organizer kept goes with the organizer; requests the person sent keep the row (the installer already has the email) without the requester's details.
