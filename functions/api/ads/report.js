@@ -1,8 +1,8 @@
 // POST /api/ads/report { rows: [{ ad_id, campaign, status, spend_cents, impressions, clicks, disapproval_reason?, as_of }] }   (1 to 100 rows)
 // Grok reports the latest numbers per ad (lifetime spend so far). All rows are validated first: one bad row rejects the whole call (400 with every problem listed) and nothing is stored.
 // Stores the latest row per ad in ads_reports and appends to ads_report_log (pruned after 90 days). Answers { ok, accepted, skipped, totals, warnings }.
-import { adsGuard, adsError, reply, loadAds, computeWarnings, summarize, validateRow, canonicalAdId, cleanReason, nowIso, normAsOf, MAX_ROWS, MAX_ADS_STORED, LOG_KEEP_DAYS } from "../../_lib/ads.js";
-import { logOp } from "../../_lib/oplog.js";
+import { adsGuard, adsError, reply, loadAds, validateRow, canonicalAdId, MAX_ROWS, MAX_ADS_STORED } from "../../_lib/ads.js";
+import { persistReports } from "../../_lib/adsstore.js";
 
 export async function onRequest({ request, env }) {
   const g = await adsGuard(request, env, "POST");
@@ -29,23 +29,8 @@ export async function onRequest({ request, env }) {
   if (have.size + fresh > MAX_ADS_STORED) problems.push(`too many different ad ids (limit ${MAX_ADS_STORED}); report only ads from the brief`);
   if (problems.length) return adsError(400, "Nothing was stored. Fix these and send the whole batch again.", { errors: problems, error_count: problems.length });
 
-  const receivedAt = nowIso(now), skipped = [], st = [];
-  let accepted = 0;
-  for (const r of rows) {
-    const asOf = normAsOf(r.as_of), prev = have.get(r.ad_id);
-    if (prev && asOf < prev.as_of) { skipped.push({ ad_id: r.ad_id, reason: `older than the stored report (${prev.as_of}); kept the newer one` }); continue; }
-    const vals = [r.ad_id, r.campaign, r.status, r.spend_cents, r.impressions, r.clicks, cleanReason(r.disapproval_reason), asOf, receivedAt];
-    st.push(env.DB.prepare("INSERT INTO ads_reports (ad_id, campaign, status, spend_cents, impressions, clicks, disapproval_reason, as_of, received_at, ad_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(ad_id) DO UPDATE SET campaign = excluded.campaign, status = excluded.status, spend_cents = excluded.spend_cents, impressions = excluded.impressions, clicks = excluded.clicks, disapproval_reason = excluded.disapproval_reason, as_of = excluded.as_of, received_at = excluded.received_at, ad_url = COALESCE(NULLIF(excluded.ad_url, ''), ads_reports.ad_url)").bind(...vals, r.ad_url || ""));
-    st.push(env.DB.prepare("INSERT INTO ads_report_log (ad_id, campaign, status, spend_cents, impressions, clicks, disapproval_reason, as_of, received_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(...vals));
-    accepted++;
-  }
-  st.push(env.DB.prepare("DELETE FROM ads_report_log WHERE received_at < ?").bind(nowIso(now - LOG_KEEP_DAYS * 86400_000)));
-  try { await env.DB.batch(st); }
-  catch (e) { await logOp(env, "ads", "report failed (" + String(e && e.message).slice(0, 80) + ")"); return adsError(503, "Could not save the report. Nothing was stored; retry in a minute."); }
-
-  const all = await loadAds(env), warnings = computeWarnings(all, now);
-  // a spend that went down is odd (lifetime spend only grows): say so, still stored
-  for (const r of rows) { const p = have.get(r.ad_id); if (p && r.spend_cents < p.spend_cents) warnings.push({ code: "spend_decreased", message: `Ad ${r.ad_id} reported lower lifetime spend than before (${p.spend_cents} then ${r.spend_cents} cents). Check the numbers.`, ad_id: r.ad_id }); }
-  await logOp(env, "ads", `report rows=${rows.length} accepted=${accepted} warnings=${warnings.length}`);
-  return reply(200, { ok: true, accepted, skipped, received_at: receivedAt, totals: summarize(all).totals, warnings });
+  let out;
+  try { out = await persistReports(env, rows, cur, now); }
+  catch (e) { if (e && e.code === "save") return adsError(503, "Could not save the report. Nothing was stored; retry in a minute."); throw e; }
+  return reply(200, { ok: true, accepted: out.accepted, skipped: out.skipped, received_at: out.receivedAt, totals: out.totals, warnings: out.warnings });
 }

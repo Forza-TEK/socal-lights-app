@@ -105,9 +105,12 @@ export function rowToEvent(r) {
 export const DETAIL_ONLY = ["b", "u", "vid", "vf"];
 // The map's "Contests" type filter also matches a contest or competition named in the blurb, so the list carries that answer as ct: 1 instead of the blurb. Same pattern as public/app.js.
 export const CONTEST_RE = /\b(contests?|competitions?)\b/i;
+// The "Posadas" type filter matches the same way: ps: 1 on an event whose name or blurb says posada (Las Posadas, Posada Navideña, ¡Posadas!). Same pattern as public/app.js.
+export const POSADA_RE = /\bposadas?\b/i;
 export function rowToListEvent(r) {
   const e = rowToEvent(r);
   if (CONTEST_RE.test(e.n + " " + e.b)) e.ct = 1;
+  if (POSADA_RE.test(e.n + " " + e.b)) e.ps = 1;
   for (const k of DETAIL_ONLY) delete e[k];
   return e;
 }
@@ -146,9 +149,12 @@ const b64url = (s) => {
   return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 };
 
-async function accessKeys(team) {
-  if (certCache.keys && Date.now() - certCache.at < 3600_000) return certCache.keys;
-  const r = await fetch(`https://${team}/cdn-cgi/access/certs`);
+async function accessKeys(team, wantKid) {
+  const fresh = certCache.keys && Date.now() - certCache.at < 3600_000;
+  // After Cloudflare rotates its signing keys a token names a key id we have not cached yet: look once more (at most once a minute) instead of refusing the owner for up to an hour.
+  if (fresh && !(wantKid && !certCache.keys.some((k) => k.kid === wantKid) && Date.now() - certCache.at > 60_000)) return certCache.keys;
+  const r = await fetch(`https://${team}/cdn-cgi/access/certs`, { signal: AbortSignal.timeout(3000) });
+  if (!r.ok) throw new Error("Access certs " + r.status);
   const { keys } = await r.json();
   certCache = { at: Date.now(), keys };
   return keys;
@@ -164,7 +170,7 @@ export async function requireAdmin(request, env) {
     const [h, p, s] = token.split(".");
     const header = JSON.parse(new TextDecoder().decode(b64url(h)));
     const payload = JSON.parse(new TextDecoder().decode(b64url(p)));
-    const jwk = (await accessKeys(env.ACCESS_TEAM_DOMAIN)).find((k) => k.kid === header.kid);
+    const jwk = (await accessKeys(env.ACCESS_TEAM_DOMAIN, header.kid)).find((k) => k.kid === header.kid);
     if (!jwk) return null;
     const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
     const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(s), new TextEncoder().encode(`${h}.${p}`));
@@ -198,6 +204,8 @@ const kmBetween = (a, b) => {
 // nothing is found. A match more than maxKm from the chosen city is rejected as a wrong hit.
 // `info` (optional) is filled in for callers that explain the result: info.matched (the address the geocoder matched), info.far (a hit was
 // rejected for being too far from the city) and info.down (no geocoder answered at all).
+// How far from a city's centre an address may be and still count as that city. Los Angeles and San Diego are huge (San Pedro is 37 km from downtown Los Angeles), so they get 45 km, as the Grok intake already did; every other city 30 km.
+export const maxKmFor = (city) => (city === "Los Angeles" || city === "San Diego" ? 45 : 30);
 export async function geocodeAddress(address, city, cityPoint, maxKm = 30, doFetch = fetch, info = {}) {
   const q = `${address}, ${city}, CA`;
   const attempts = [

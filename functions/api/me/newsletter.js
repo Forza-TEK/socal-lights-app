@@ -21,6 +21,7 @@ export async function onRequestPost({ request, env }) {
   if (!b) return err(400, "That couldn't be saved.");
   if (b.optin === false) { await unsubscribe(env, { email: user.email }); return json({ ok: true, optin: await optinFor(env, user.email) }); }
   if (b.optin !== true) return err(400, "That couldn't be saved.");
+  if (user.adminActing) return err(403, "Only the person can opt in to the monthly update. Admin acting for them can only opt them out.");
   const r = await saveOptin(env, { user, role: b.role, topics: b.topics, method: b.method, source_page: b.source_page });
   return r.ok ? json({ ok: true, optin: r.optin }) : err(400, r.error);
 }

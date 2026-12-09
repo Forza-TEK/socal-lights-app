@@ -14,12 +14,12 @@ const users = [
   ...Array.from({ length: 8 }, (_, i) => ["u_v" + i, `neighbor${i}@demo.example`, "Neighbor " + (i + 1)]),
 ];
 const homes = [
-  ["p_garcia", "u_e1", "Garcia Family Lights", "412 Maple Street", "tree-1"], ["p_patel", "u_e2", "Patel Candy Cane Lane", "418 Maple Street", "xmaspark-1"],
-  ["p_nguyen", "u_e3", "Nguyen North Pole", "425 Maple Street", "drive-1"], ["p_johnson", "u_e4", "Johnson Winter Wonderland", "431 Maple Street", "show-1"],
-  ["p_fischer", "u_e5", "Fischer Forest of Lights", "440 Maple Street", "walk-1"], ["p_okafor", "u_e6", "Okafor Rainbow Roof", "447 Maple Street", "family-1"],
+  ["p_garcia", "u_e1", "Garcia Family Lights", "412 Maple Street", "drive-5"], ["p_patel", "u_e2", "Patel Candy Cane Lane", "418 Maple Street", "drive-4"],
+  ["p_nguyen", "u_e3", "Nguyen North Pole", "425 Maple Street", "drive-1"], ["p_johnson", "u_e4", "Johnson Winter Wonderland", "431 Maple Street", "drive-6"],
+  ["p_fischer", "u_e5", "Fischer Forest of Lights", "440 Maple Street", "drive-7"], ["p_okafor", "u_e6", "Okafor Rainbow Roof", "447 Maple Street", "drive-3"],
 ];
-const mine = ["p_jamie", "u_mine", "Cole Family Christmas", "452 Maple Street", "tree-2"]; // Jamie already has an entry (for the edit and profile videos); Taylor has none (for the enter video)
-const pending = [["p_pend1", "u_p1", "Reyes Santa's Workshop", "455 Maple Street", "tree-4"], ["p_pend2", "u_p2", "Chen Candy Castle", "461 Maple Street", "drive-2"], ["p_pend3", "u_p3", "Walker Winter Lane", "466 Maple Street", "walk-2"]]; // waiting for the organizer (approve video)
+const mine = ["p_jamie", "u_mine", "Cole Family Christmas", "452 Maple Street", "drive-2"]; // Jamie already has an entry (for the edit and profile videos); Taylor has none (for the enter video)
+const pending = [["p_pend1", "u_p1", "Reyes Santa's Workshop", "455 Maple Street", "drive-6"], ["p_pend2", "u_p2", "Chen Candy Castle", "461 Maple Street", "drive-3"], ["p_pend3", "u_p3", "Walker Winter Lane", "466 Maple Street", "drive-1"]]; // waiting for the organizer (approve video)
 const cats = ["Best Traditional", "Most Creative", "Best Animated"];
 const sql = [
   // re-runnable: clear the demo rows first (and any contest the recordings created for the organizer)

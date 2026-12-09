@@ -70,6 +70,7 @@ GitHub's scheduler is best effort (the hourly mail job really ran every 4 to 8 h
 | Stripe reconcile | `47 14 * * *` | `/api/stripe-reconcile` (until done) | `stripe-reconcile` |
 | Sponsor renewals | `17 15 * * *` | `/api/sponsor/renewals` | `sponsor-renewals` |
 | Contest reminders | `15 17 * * *` | `/api/contest-remind` | `contest-reminders` (new) |
+| Meta ads pull | `15 17 * * *` | `/api/ads/pull` | `ads-pull` (reads ad results from Meta; green and idle until `META_ADS_TOKEN` is set; `docs/monetization/meta-ads-pull.md`) |
 | Placement ending emails | `25 18 * * *` | `/api/placement-notices` (buyers of a paid Featured event or home: "ends in 3 days" and "has ended", once per order; kill switch `PLACEMENT_NOTICES=0`) | `placement-notices` |
 | Weekly lights email | `30 17 * * THU` | `/api/alerts/send` (batches until done) | `alerts` |
 - **Stay on GitHub** (they need GitHub or wrangler): the admin digest (it also opens the GitHub "jobs stopped" issue and starts a late backup), the nightly backup, (The uptime check moved to the Worker on 2026-11-16: GitHub still ran it only every 4 to 8 hours. `uptime.yml` is manual only; Better Stack remains the real external monitor and opens no GitHub issue now.) The deploy watch moved too (2026-11-12): its GitHub workflow still runs as a safety net until stage 2.

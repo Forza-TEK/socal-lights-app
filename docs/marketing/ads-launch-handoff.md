@@ -5,7 +5,7 @@ Paste into a Claude in Chrome session or give to Grok. The owner is signed in to
 ## Hard rules
 - STOP and ask the owner before anything that spends money or publishes: before Publish, Submit for review, Confirm or Turn on. Show the owner the campaign summary first (name, budget, dates, daily cap, audience, ads).
 - Facebook and Instagram (Meta) only. Do NOT create anything in Google Ads or Nextdoor.
-- Budget: $280 is loaded across all Meta campaigns below ($20 reserve is held back and not loaded). Set the Meta account spending limit to $280. Every ad ends by Dec 8, 2026. Never raise a budget, change a payment method or add a card.
+- Budget: **$400** total, all loaded, no reserve (owner, 2026-12-07). Live in Meta: contest organizers $105 through Dec 31, families $120 through Dec 31, homeowners $90 through Dec 31, installers $40 through Dec 8, event holders $45 ended Dec 1 ($44.84 spent). The Meta account spending limit is **$400.00** (verified 11:16 AM PT on Dec 7 after a reload; before that there was no limit). Meta made it a monthly limit that resets on the 1st, so the season cap is the lifetime ad set budgets. Never raise a budget, change a payment method or add a card.
 - Use lifetime budgets with an end date for each ad set, equal to the "Budget" and "Dates" shown; the daily figure is only for checking the pace.
 - Pacific Time. Target by county only (Los Angeles, Orange, San Diego, Riverside, San Bernardino, Ventura, Santa Barbara). No city or ZIP targeting.
 - Placements: Facebook feed, Instagram feed, Instagram Stories and Reels (Advantage+ placements is fine). Connect the Instagram business account to the SoCalLights.app Facebook Page so ads show under the SoCal Lights name.
@@ -17,7 +17,7 @@ Paste into a Claude in Chrome session or give to Grok. The owner is signed in to
 
 ## Wave 1: submit for review by Nov 9; starts Nov 12
 
-### Contest organizers on Facebook and Instagram: budget $55, Nov 12 to Dec 8, about $2.04 a day
+### Contest organizers on Facebook and Instagram: budget $105, Nov 12 to Dec 31, about $2.10 a day
 
 **ct-a-meta** (A: Run a contest)
 - Headline: Run a home lights contest
@@ -60,6 +60,7 @@ Paste into a Claude in Chrome session or give to Grok. The owner is signed in to
 ### Installers on Facebook and Instagram: budget $20, Nov 12 to Nov 23, about $1.67 a day
 
 > **Changed Nov 22 (migration 0300 on the site):** now **$40, Nov 12 to Dec 8**, about $1.48 a day. The ads are the same two. Live creatives are the v2 app-on-screen videos (see `docs/handoff/to-claude/2026-11-30-new-ads-details.md`).
+> **Dec 7:** still **$40 through Dec 8**. Meta will not take a Dec 31 end on a budget under $62.37, so this campaign was not extended.
 
 **in-a-meta** (A: Free company page)
 - Headline: A free page for your lighting company
@@ -81,7 +82,7 @@ Paste into a Claude in Chrome session or give to Grok. The owner is signed in to
 
 ## Wave 2: build after wave 1 is running; starts Nov 24
 
-### Families on Facebook and Instagram: budget $100, Nov 24 to Dec 8, about $6.67 a day
+### Families on Facebook and Instagram: budget $120, Nov 24 to Dec 31, about $3.16 a day
 
 **fa-a-meta** (A: Find lights near you tonight)
 - Headline: Find holiday lights near you tonight
@@ -110,7 +111,7 @@ Paste into a Claude in Chrome session or give to Grok. The owner is signed in to
 - Visual: Real screenshot of the map list with the 'This weekend' quick pick selected, public events only, 4:5. No private home cards.
 - Instagram: Instagram shows only the first ~125 characters of the primary text before 'more' (UNVERIFIED, third-party sources), so the first sentence must stand alone. Captions have no clickable links; the button and the ad link carry the click.
 
-### Homeowners on Facebook and Instagram: budget $60, Nov 24 to Dec 8, about $4.00 a day
+### Homeowners on Facebook and Instagram: budget $90, Nov 24 to Dec 31, about $2.37 a day
 
 **ho-a-meta** (A: Put your home on the map)
 - Headline: Put your home's lights on the map

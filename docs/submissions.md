@@ -17,3 +17,5 @@ Homes, installer displays and events people submit are published immediately. Ta
 
 ## Filter
 The filter panel's Type section has "Professionally installed": homes posted by an installer or installed by one. It hides events, which carry no installer.
+
+The Type section also has "Posadas" (Christmas season and All seasons): every event whose name or description says posada. It is a name match, not a stored event type (posadas are filed as nativity, show, walk, tree or tour), so it needs no change to an event to appear; it hides posted homes.

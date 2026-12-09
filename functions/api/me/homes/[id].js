@@ -7,7 +7,7 @@
 //   GET     : the recent changes (who changed which field, and when)
 // Who can open it: the person who posted it, and the installer's profile owner once the installer has confirmed they installed it
 // (or when the listing is the installer's own). Each side is emailed what the other changed.
-import { json, err, clean, webUrl, geocodeAddress } from "../../../_lib/util.js";
+import { json, err, clean, webUrl, geocodeAddress, maxKmFor } from "../../../_lib/util.js";
 import { countyFor as countyForCity } from "../../../_lib/citycounty.js";
 import { CITY } from "../../../../public/cities.js";
 import { needsReview } from "../../../_lib/moderation.js";
@@ -125,7 +125,7 @@ export async function onRequestPost({ params, request, env, waitUntil }) {
       if (!/^\d{5}$/.test(zip)) return err(400, "The ZIP code needs 5 digits.");
       if (street !== (row.street || "") || city !== row.city || zip !== (row.zip || "")) {
         const address = `${street}, ${city}, CA ${zip}`; let [lat, lng] = CITY[city];
-        const pt = await geocodeAddress(address, city, [lat, lng]); located = !!pt; if (pt) [lat, lng] = pt;
+        const pt = await geocodeAddress(address, city, [lat, lng], maxKmFor(city)); located = !!pt; if (pt) [lat, lng] = pt;
         loc = { street, city, zip, address, lat, lng, county: await countyForCity(env, city, lat, lng) };
       }
     }

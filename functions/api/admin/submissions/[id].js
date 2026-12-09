@@ -7,7 +7,7 @@ import { markRefundDue, livePaidOrders, noteOrders, paidPlacementConflict } from
 import { newId, clean } from "../../../_lib/util.js";
 import { tell } from "../../../_lib/notify.js";
 
-export async function onRequestPost({ request, env, params, waitUntil }) {
+export async function onRequestPost({ request, env, params, waitUntil, data = {} }) {
   const b = await request.json().catch(() => ({}));
   const s = await env.DB.prepare("SELECT * FROM event_submissions WHERE id = ?").bind(params.id).first();
   if (!s) return err(404, "That submission no longer exists.");
@@ -39,6 +39,9 @@ export async function onRequestPost({ request, env, params, waitUntil }) {
       // A paid placement is deleted with the event row: ask first, and keep the orders so a republish gives it back.
       const live = await livePaidOrders(env.DB, s.event_id, ptToday());
       if (live.length && !b.confirm) return paidPlacementConflict(live, "unpublish");
+      // Keep the whole row first (a tombstone, like Events > delete): publishing again rebuilds the event from the submission only, so the photos, clip and corrections made in Events would be lost without it. Undo: Events > Recently deleted.
+      const old = await env.DB.prepare("SELECT * FROM events WHERE id = ?").bind(s.event_id).first();
+      if (old) { try { await env.DB.prepare("INSERT OR REPLACE INTO deleted_events (id, name, row, deleted_by) VALUES (?,?,?,?)").bind(s.event_id, String(old.name || "").slice(0, 120), JSON.stringify(old), String(data.admin && data.admin.email || "").slice(0, 120)).run(); } catch {} } // before migration 0268 the table is missing: the unpublish still works
       await env.DB.prepare("DELETE FROM events WHERE id = ?").bind(s.event_id).run();
       if (live.length) await noteOrders(env.DB, s.event_id, "[auto] The event was unpublished while this placement was running. Publishing it again restores the placement; if it will not come back, refund this order in Stripe and mark it refunded.");
     }

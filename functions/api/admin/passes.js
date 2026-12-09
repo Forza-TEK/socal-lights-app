@@ -45,7 +45,7 @@ export async function onRequestPost({ request, env, data }) {
     await env.DB.prepare("INSERT INTO contest_comps (id, org_key, allowed, valid_until, note, created_by, badge, badge_until) VALUES (?,?,?,?,?,?,?,?)").bind(id, key, unlimited ? -1 : n, until, clean(b.note, 300), who, badge ? 1 : 0, badge ? badgeUntil : "").run();
     return json({ ok: true, id, key });
   }
-  if (b.action === "revoke_comp") { await env.DB.prepare("UPDATE contest_comps SET revoked = 1 WHERE id = ?").bind(clean(b.id, 40)).run(); return json({ ok: true }); }
+  if (b.action === "revoke_comp") { const r = await env.DB.prepare("UPDATE contest_comps SET revoked = 1 WHERE id = ?").bind(clean(b.id, 40)).run(); if (!(r.meta && r.meta.changes)) return err(404, "That comp does not exist."); return json({ ok: true }); }
   if (b.action === "merge") {
     const from = keyFromInput(b.from), to = keyFromInput(b.to);
     if (!from || !to || from === to) return err(400, "Enter two different organization keys (a domain like covinaca.gov or an email address).");

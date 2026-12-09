@@ -3,10 +3,11 @@
 // Read-only for ad copy: copy and status live in ads_items and change only by a new migration. Grok reports status, spend and counts per ad; nothing personal is ever stored.
 // Same key style as the outreach API: Bearer secret ADS_API_KEY, constant-time compare, 60 requests a minute per key (the counter shares the outreach_rate table under its own key id).
 import { sha256 } from "./auth.js";
-import { ptToday, ptDate } from "./time.js";
+import { ptToday, ptDate, shiftDay } from "./time.js";
 
-export const TOTAL_BUDGET_CENTS = 30000, LOADED_BUDGET_CENTS = 28000, RESERVE_CENTS = 2000;
-export const HARD_END = "2026-12-08"; // every ad ends by this date (Pacific Time)
+// 2026-12-07: owner approved $400 total through Dec 31. Reserve stays $0, so loaded equals total and over_loaded_budget still cannot fire on its own. Campaign rows add up to $400 (migration 0306). Installers stay through Dec 8.
+export const TOTAL_BUDGET_CENTS = 40000, LOADED_BUDGET_CENTS = 40000, RESERVE_CENTS = 0;
+export const HARD_END = "2026-12-31"; // every ad ends by this date (Pacific Time)
 export const RATE_PER_MIN = 60, MAX_ROWS = 100, STALE_HOURS = 48, LOG_KEEP_DAYS = 90;
 export const STATUSES = ["draft", "in_review", "active", "paused", "disapproved", "ended"];
 export const ITEM_STATUSES = ["approved", "hold", "rejected", "not_in_launch"];
@@ -22,8 +23,8 @@ export const canonicalAdId = (id, known) => (known.has(id) ? id : known.has(id +
 export const RULES = [
   "Facebook and Instagram (Meta) only. Do not create anything in Google Ads, Nextdoor or anywhere else.",
   "Use ONLY the copy in this brief, word for word. No new ad copy, claims, prices or images. Say 'home', never 'house' or 'display'.",
-  "Total ad budget is $300: $280 is loaded across the campaigns below and $20 is a reserve that is never loaded. Set the Meta account spending limit to $280.",
-  "Every ad ends by Dec 8, 2026 (Pacific Time). Use a lifetime budget with an end date per ad set, equal to the campaign budget and dates below.",
+  "Total ad budget is $400, all loaded across the campaigns below and none held in reserve. The Meta account spending limit is $400.00 (set 2026-12-07). It is a monthly limit that resets on the 1st, so the season cap is the lifetime ad set budgets below.",
+  "Contest organizers, families and homeowners end Dec 31, 2026 (Pacific Time). Installers end Dec 8, 2026, because Meta will not take a Dec 31 end on a budget under $62.37. Event holders ended Dec 1. Use a lifetime budget with an end date per ad set, equal to the campaign budget and dates below.",
   "Target by county only: " + COUNTIES.join(", ") + ". No city or ZIP targeting.",
   "Never create or change a budget, a payment method or a card without the owner. Stop and ask the owner before Publish, Submit for review, Confirm or Turn on.",
   "If an ad is disapproved, an identity check or a policy flag appears, stop and tell the owner. Report it with status disapproved.",
@@ -85,10 +86,10 @@ export const fileOut = (f, origin) => ({ asset_id: f.asset_id, path: f.path, url
 
 // ---------- warnings ----------
 // Pure: the same rules for the report response, the status endpoint and the admin tab.
-//   over_total_budget / over_loaded_budget : total reported spend above $300 / $280
+//   over_total_budget / over_loaded_budget : total reported spend above $400 / the loaded amount (also $400 now, so only over_total_budget can fire)
 //   campaign_over_budget                   : one audience campaign spent more than its budget
 //   not_in_launch_set                      : a reported ad is not an approved launch-set ad
-//   active_after_dec8                      : an ad is active and the report date or today is after Dec 8, 2026
+//   active_after_dec8                      : an ad is active and the report date or today is after Dec 31, 2026 (the code name is unchanged)
 //   past_campaign_end                      : an ad is active after its own campaign end date (e.g. installers end Nov 23)
 //   disapproved                            : an ad is disapproved
 //   stale_report                           : no report in 48 hours while ads are due to run
@@ -98,8 +99,8 @@ export function computeWarnings({ campaigns, items, reports }, now = Date.now())
   const camp = new Map(campaigns.map((c) => [c.audience, c]));
   const today = ptDate(now), total = reports.reduce((s, r) => s + r.spend_cents, 0);
   const usd = (c) => "$" + (c / 100).toFixed(2);
-  if (total > TOTAL_BUDGET_CENTS) add("over_total_budget", `Reported spend ${usd(total)} is over the $300 total ad budget. Pause every ad and tell the owner.`, { spend_cents: total, limit_cents: TOTAL_BUDGET_CENTS });
-  else if (total > LOADED_BUDGET_CENTS) add("over_loaded_budget", `Reported spend ${usd(total)} is over the $280 loaded amount (the Meta account limit). Pause and tell the owner.`, { spend_cents: total, limit_cents: LOADED_BUDGET_CENTS });
+  if (total > TOTAL_BUDGET_CENTS) add("over_total_budget", `Reported spend ${usd(total)} is over the ${usd(TOTAL_BUDGET_CENTS)} total ad budget. Pause every ad and tell the owner.`, { spend_cents: total, limit_cents: TOTAL_BUDGET_CENTS });
+  else if (total > LOADED_BUDGET_CENTS) add("over_loaded_budget", `Reported spend ${usd(total)} is over the ${usd(LOADED_BUDGET_CENTS)} loaded amount (the Meta account limit). Pause and tell the owner.`, { spend_cents: total, limit_cents: LOADED_BUDGET_CENTS });
   const by = {};
   for (const r of reports) by[r.campaign] = (by[r.campaign] || 0) + r.spend_cents;
   for (const [a, s] of Object.entries(by)) { const c = camp.get(a); if (c && s > c.budget_cents) add("campaign_over_budget", `Campaign ${a} spent ${usd(s)}, over its ${usd(c.budget_cents)} budget.`, { campaign: a, spend_cents: s, limit_cents: c.budget_cents }); }
@@ -108,7 +109,7 @@ export function computeWarnings({ campaigns, items, reports }, now = Date.now())
     if (!it) add("not_in_launch_set", `Ad ${r.ad_id} is not in the approved launch set. Do not run it.`, { ad_id: r.ad_id });
     if (r.status === "disapproved") add("disapproved", `Ad ${r.ad_id} is disapproved${r.disapproval_reason ? ": " + r.disapproval_reason : ""}. Stop and tell the owner.`, { ad_id: r.ad_id });
     if (r.status === "active") {
-      if (asDay > HARD_END || today > HARD_END) add("active_after_dec8", `Ad ${r.ad_id} is active after Dec 8, 2026. Pause it now.`, { ad_id: r.ad_id });
+      if (asDay > HARD_END || today > HARD_END) add("active_after_dec8", `Ad ${r.ad_id} is active after Dec 31, 2026. Pause it now.`, { ad_id: r.ad_id });
       else if (asDay > end || today > end) add("past_campaign_end", `Ad ${r.ad_id} is active after its campaign end date ${end}. Pause it.`, { ad_id: r.ad_id, ends: end });
     }
   }
@@ -117,7 +118,7 @@ export function computeWarnings({ campaigns, items, reports }, now = Date.now())
   const last = reports.reduce((m, r) => (r.received_at > m ? r.received_at : m), "");
   const lastMs = last ? Date.parse(last) : 0, startMs = Date.parse(first + "T08:00:00Z"); // 08:00 UTC is midnight Pacific
   const live = reports.length === 0 || reports.some((r) => r.status !== "ended");
-  if (live && first !== "9999-99-99" && today >= first && today <= "2026-12-10" && now - Math.max(lastMs, startMs) > STALE_HOURS * 3600_000)
+  if (live && first !== "9999-99-99" && today >= first && today <= shiftDay(HARD_END, 2) && now - Math.max(lastMs, startMs) > STALE_HOURS * 3600_000)
     add("stale_report", last ? `No report in ${Math.floor((now - lastMs) / 3600_000)} hours (last ${last}). Grok should report every 2 days.` : "No report received yet and the first campaign has started.", { last_report_at: last || null });
   return w;
 }
