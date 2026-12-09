@@ -1,5 +1,8 @@
 # Status
 
+### The Granada LA NYE listing corrected (Dec 9, migration 0308)
+The venue's general manager wrote in: the $35 online price runs to Dec 15 (listing said Dec 10), and the live band is Son Miron. Checked against the venue's own page (thegranadala.com/nye): Nov 16 to Dec 15 $35 online, $40 after Dec 15; live salsa Son Miron Salsa Orquesta, live sets 10pm and 11:45pm. `0308_granada_nye_price_band.sql` updates the price and blurb of `grok-new-year-s-eve-2027-at-t-1380d9` only (not organizer-managed). Address, phone and website in the email already matched the listing. Applies on merge.
+
 ### "Tonight" and "This weekend" no longer hide Expected events (Dec 8)
 Owner: the Tonight filter was dropping places whose date range covers tonight. Cause: rule F7 (`unsureTonight`) left out every Expected event whose hours say "check site"; on today's live data that hid 136 of 313 events running tonight (all the nightly Dec 1 to Dec 31 displays). Now both filters go by the date range only; Expected events keep their Expected tag. Checked in a real browser with the live list: Tonight shows 304 places. `public/app.js` and `?v=20261208a`; `tests/visitor-content.test.mjs` F7 test rewritten. Not seen on a real phone.
 
