@@ -90,6 +90,62 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Grok coverage update — 2026-12-08 (catch-up run)
+
+### Results
+- New events: 70 published (48 christmas, 22 newyear), 0 held, 0 duplicate, 1 rejected in dry run (Bloom Ranch, Acton — geocode; not sent live).
+- Updates: 28 photos applied; 0 confirmed, 0 corrected, 0 held, 0 rejected. 10 new photo picks dropped (aggregator, shared, stock, private person, banner fragment, 2025 image).
+- Work order: 821 rows (264 confirm + 557 photo) at start; 264 + 533 after.
+- Empty cities: 148 → 147 (Summerland's first event: Little G's Santa Post Story Time, Dec 21). Searches for Wrightwood, Running Springs, Barstow, Needles, Gardena, Hawaiian Gardens, La Palma, Laguna Woods, and Imperial Beach found only events already past (Dec 2–6) or library programs without full details.
+- Hospitality/hotel rows: 6 (Hotel Figueroa market, Surf & Sand market, Four Seasons Westlake Santa, Carté Hotel Lily Rooftop NYE, Hilton SD Mission Valley NYE, Hotel Maya Fuego NYE), plus 16 more NYE at bars/restaurants/venues and a fireworks yacht party.
+- Home displays: 0 individual addresses; 1 neighborhood tour (Westchester Holiday Lights Tour, Dec 12–27).
+
+### Focus categories (christmas, count/min, before → after)
+- tree-lighting 28 → 29 / 150 THIN
+- markets 45 → off the thin list (≥60)
+- parade 47 → 48 / 60
+- light-shows 36 → 36 / 40
+- home-displays 161 → 161 / 250
+- ice-snow 32 → 37 / 40
+- menorah 20 → 23 / 25
+- runs 66 → 70 / 90
+- thanksgiving 1 / 30 (season past)
+- Christmas upcoming 913 → 961
+
+### Parent sources used
+- Eventbrite region and keyword sweeps (872 searches; 2285 in-window → 626 candidates → 86 detailed)
+- Chabad pages (chabadatlacosta, chabadconejo)
+- avdailynews (Littlerock)
+- Hotel event pages
+- State parks First Day Hikes: already covered
+
+### Dec 7 items carried
+- Lakewood Center Fun Fridays (`grok-lakewood-center-fun-frid-9bf746`, 135A Lakewood Center 90712)
+- Santa Paula Christmas Train Display (868 E Main St, Nov 28–Jan 3, call the lodge 805-525-3512)
+- Santa Paula Pictures with Santa (922 East Main St, Dec 12–20, Sat & Sun 10am–2pm)
+- Riverside Secret Santa Toy Drive (Dec 18, 1393 University Ave 92507)
+- National City Kimball hours 3pm–8pm, confirmed
+All verified on the map today.
+
+### Sparkleball
+Still at 33.87255, -117.91194 (N Yale Ave & E Chapman Ave); not moved to 624 Princeton Cir E.
+
+### Browser queue
+browser-queue.json: 131 rows (48 confirm, 71 photo, 6 new-lead, 6 social-sweep). browser-pass-focus.json: 40 rows (22 confirms through Dec 20, 6 new leads, 3 sweeps, 9 photos).
+
+### Browser pass (Dec 8)
+- Browser-pass results (40 rows): verified 3, leads 5, no-2026-info 21, failed 2, photo-found 2, no-photo 7.
+- Posted from the browser pass: 1 event. `grok-happy-holiday-market-dis-ef6836` Happy Holiday Market (Disney Way, Dec 20), Anaheim, Dec 20, 3pm–10pm, 400 W Disney Way 92802, free. Dry run and live: 1 published, 0 held, 0 duplicate, 0 rejected. Verified on the map by name.
+- Skipped:
+  - Duplicates: El Sereno Tree Lighting; Dana Point Harbor market (same as Modern Makers Mart Holiday Edition); Woodbury Irvine market (same as Holiday Artisan Market at Woodbury).
+  - No qualifying official page: Light Up A Life Oxnard (the organizer page has only 2025 recaps; the FB URL returned 400).
+  - Time conflict: Harveys Santa Ana (official site 10am–4pm vs FB 10am–3pm; official site 403 check; FB 400).
+  - As instructed: Surf & Sand, McSweeny Farms, Eastvale gala, and the Wild Lights and Candy Lane photos.
+- Updates sent: 0. Brisbaine and Valley High: the CVG 2026 list gives addresses and hours but no 2026 date range. Valley High hours "sunset until 9pm weekdays and 10pm weekends" left for Claude. Symphony: end-date conflict (FB "Jan 2", no year, vs map Jan 1), unchanged.
+- Day totals (morning catch-up + browser pass): new events 71 published (70 + 1); 1 rejected in dry run (Bloom Ranch geocode; not sent); 0 held; 0 duplicate. Updates: 28 photos applied; 0 confirmed; 0 corrected.
+- Christmas upcoming: 913 at start → 961 after the morning intake → 962 after the browser pass. Markets are off the thin list. Other thin categories unchanged by the browser pass.
+- Empty cities: 147, unchanged by the browser pass.
+
 ## Run 2026-12-07 (Mon, scheduled intake)
 
 Focus: tree lightings (still thinnest by far: 34/150, kept from yesterday) and holiday runs (64/90, rotated in), markets secondary; NYE share (New Year's still LOW).
