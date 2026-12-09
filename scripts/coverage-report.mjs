@@ -31,6 +31,7 @@ export function parseCities(md) {
     for (const it of items) {
       const mm = it.trim().match(/^([^(]+?)(?:\s*\(([^)]*)\))?\s*$/); if (!mm) continue;
       let name = mm[1].replace(/\s*\(.*$/, "").trim(), subs = (mm[2] || "").split(",").map((x) => x.trim()).filter(Boolean);
+      if (subs.length === 1 && subs[0] === "Kern") { name = name + " (Kern)"; subs = []; } // "Lakeside (Kern)" is the key, not an alias of Lakeside
       if (!name || seen.has(fold(name))) continue;
       if (/\//.test(name)) { subs = subs.concat(name.split("/").map((x) => x.trim())); name = name.split("/")[0].trim(); }
       seen.add(fold(name)); out.push({ name, aliases: subs.filter((s) => !/^including\b/i.test(s)), group: Number(m[1]) });

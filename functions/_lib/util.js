@@ -18,7 +18,7 @@ export function sameKey(a, b) {
   return d === 0;
 }
 
-export const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara"];
+export const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara", "Imperial", "Kern"];
 
 export function safeUrl(u) {
   if (!u) return "";
@@ -207,7 +207,9 @@ const kmBetween = (a, b) => {
 // How far from a city's centre an address may be and still count as that city. Los Angeles and San Diego are huge (San Pedro is 37 km from downtown Los Angeles), so they get 45 km, as the Grok intake already did; every other city 30 km.
 export const maxKmFor = (city) => (city === "Los Angeles" || city === "San Diego" ? 45 : 30);
 export async function geocodeAddress(address, city, cityPoint, maxKm = 30, doFetch = fetch, info = {}) {
-  const q = `${address}, ${city}, CA`;
+  // "Lakeside (Kern)" is looked up as Lakeside in Kern County. The parentheses stay in the stored city; they only come off the query so the geocoder is not asked for a city named "(Kern)".
+  const named = String(city).match(/^(.*?)\s+\(([^)]+)\)$/);
+  const q = named ? `${address}, ${named[1]}, ${named[2]} County, CA` : `${address}, ${city}, CA`;
   const attempts = [
     async () => {
       const r = await doFetch(`https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(4000) });

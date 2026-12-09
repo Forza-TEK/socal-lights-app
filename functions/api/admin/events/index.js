@@ -25,7 +25,7 @@ export async function onRequestPost({ request, env }) {
   // video: only touched when the editor sends it (an empty value removes it)
   const vidIn = b.video === undefined ? undefined : clean(b.video, 300), vid = vidIn ? parseVideo(vidIn) : null;
   if (vidIn && !vid) return err(400, "That video link isn't a YouTube or Vimeo address.");
-  if (!COUNTIES.includes(e.county)) return err(400, "Choose one of the seven counties.");
+  if (!COUNTIES.includes(e.county)) return err(400, "Choose one of the nine counties.");
   if (!SEASONS[e.season].types[e.type]) return err(400, "Choose an event type that fits the season.");
   if (!isDate(e.start) || !isDate(e.end) || e.end < e.start) return err(400, "Check the start and end dates.");
   if (!(e.lat > 32 && e.lat < 35.8 && e.lng > -121.5 && e.lng < -114)) return err(400, "The location is outside Southern California.");

@@ -181,8 +181,8 @@ The map shows one season at a time. Tap the season button at the top to switch. 
 
 ## Map filters: what each one does
 url: /tutorials#map
-keywords: filters filter free ticketed cost county distance miles tonight weekend type drive walk parking stroller
-Tap Filters on the map to narrow the list. When: Any date, Tonight, This weekend, or pick a day. Near: pick a city, then how far from it to look (5, 10 or 25 miles). County: choose one or more counties. Cost: All, Free, or Ticketed. Type: the kinds of events for the season, plus Home displays, Professionally installed and Contests. Visiting a home: Drive by, Walk by, Free parking and Stroller friendly. There is also Confirmed dates only, which hides events whose dates are not yet confirmed, and Clear all. The button at the bottom shows how many places match (Show N places). Active filters appear as chips you can tap to remove.
+keywords: filters filter free ticketed cost county distance miles tonight weekend type drive walk parking stroller imperial kern bakersfield el centro
+Tap Filters on the map to narrow the list. When: Any date, Tonight, This weekend, or pick a day. Near: pick a city, then how far from it to look (5, 10 or 25 miles). County: choose one or more of Los Angeles, Orange, Riverside, San Bernardino, San Diego, Ventura, Santa Barbara, Imperial and Kern. Cost: All, Free, or Ticketed. Type: the kinds of events for the season, plus Home displays, Professionally installed and Contests. Visiting a home: Drive by, Walk by, Free parking and Stroller friendly. There is also Confirmed dates only, which hides events whose dates are not yet confirmed, and Clear all. The button at the bottom shows how many places match (Show N places). Active filters appear as chips you can tap to remove.
 
 ## On any listing: directions, report a problem, remove a home
 url: /help

@@ -3,6 +3,7 @@
 import { sha256 } from "./auth.js";
 import { reply, adsError } from "./ads.js";
 import { clean, webUrl, nearestCounty, geocodeAddress } from "./util.js";
+import { countyOfCity } from "./citycounty.js";
 import { line, normName } from "./fields.js";
 import { slug, isDate } from "./events.js";
 import { streetParts } from "./addrkey.js";
@@ -92,9 +93,10 @@ export function normalizeKinds(r) {
 }
 
 // An optional map pin for a venue with no street address (a base, a beach, a trailhead). Used only when the address lookup fails, and only within 40 km of the city.
+// The box is the nine counties. Kern reaches Delano (35.77), so the north edge is 35.8, the same limit as the migration check.
 export function suppliedPin(r) {
   const lat = Number(r.lat), lng = Number(r.lng);
-  return Number.isFinite(lat) && Number.isFinite(lng) && r.lat !== "" && r.lng !== "" && r.lat != null && r.lng != null && lat > 32 && lat < 35.5 && lng > -121 && lng < -114 ? [lat, lng] : null;
+  return Number.isFinite(lat) && Number.isFinite(lng) && r.lat !== "" && r.lng !== "" && r.lat != null && r.lng != null && lat > 32 && lat < 35.8 && lng > -121 && lng < -114 ? [lat, lng] : null;
 }
 
 /** The checks that need no network: returns { row } (cleaned fields) or { problems: [..] }. Same rules as scripts/validate-migrations.mjs. */
@@ -219,7 +221,7 @@ export async function processRows(env, rows, { dryRun = false, doFetch = fetch, 
     const info = {}; let pt = await geocodeAddress(x.address, x.city, CITY[x.city], ["Los Angeles", "San Diego"].includes(x.city) ? 45 : 30, doFetch, info);
     if (!pt && !info.down) { const pin = suppliedPin(rows[i]); if (pin && km(pin, CITY[x.city]) <= 40) { pt = pin; res.pin = "the address was not found, so the pin Grok supplied is used"; } } // a venue with no street address (a base, a beach): the supplied pin is used
     if (!pt) { res.verdict = "rejected"; res.reasons = [info.down ? "the address lookup was unavailable; send this row again later" : info.far ? `the address is far from ${x.city}: check the city and address` : "the address was not found: use the full street address with ZIP"]; if (!info.down && !dryRun) res._store = { id: x.id, x, status: "rejected" }; continue; }
-    [x.lat, x.lng] = pt; x.county = nearestCounty(x.lat, x.lng, evs);
+    [x.lat, x.lng] = pt; x.county = countyOfCity(x.city) || nearestCounty(x.lat, x.lng, evs);
     const im = await checkImage(x.image, x, doFetch); x.image = im.image; if (im.note) res.image = im.note; else if (x.image) res.image = "linked";
     if (km(pt, CITY[x.city]) > 60) { res.verdict = "rejected"; res.reasons = ["the pin is too far from the city"]; continue; }
     if (live && budget > 0) { res.verdict = "published"; budget--; res.map = `https://socallights.app/#e-${x.id}`; if (!dryRun) writes.push(intakeStatement(env, x, "published", ""), eventStatement(env, x)); }

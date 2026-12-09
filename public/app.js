@@ -1,5 +1,5 @@
 // SoCal Lights Finder — public map app
-import { CITY } from "/cities.js?v=20261115i";
+import { CITY } from "/cities.js?v=20261209b";
 import { IN_APP as NATIVE_IN_APP, nativeShare, syncReminder } from "/native.js?v=20261125a";
 import { SEASONS, SEASON_KEYS, TYPE_SHORT, defaultSeason, seasonsFrom, seasonStarts, phaseFor } from "/seasons.js?v=20261115a";
 import { STOCK } from "/stock.js?v=20261114a";
@@ -30,8 +30,8 @@ function mapColors() {
   return { season: SEASON_HEX[t][state.season] || "#e8590c", free: dark ? "#3ddc97" : "#0f9d6b", fav: dark ? "#f5c461" : "#c98a06", inst: dark ? "#7fb6ee" : "#2f6fd0",
     ring: dark ? "#0b0d12" : "#ffffff", ink: dark ? "#f5f3ee" : "#14161b" };
 }
-const SOCAL = [[-120.15, 32.5], [-115.45, 35.0]];
-const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara"];
+const SOCAL = [[-120.15, 32.5], [-114.4, 35.85]]; // nine counties: east to the Colorado River (Imperial), north to Delano (Kern)
+const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara", "Imperial", "Kern"];
 // Today in Southern California, as YYYY-MM-DD
 const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
 const NOW_SEASON = defaultSeason(TODAY);
@@ -216,7 +216,7 @@ const CITY_OPTS = { ...CITY };
 const nearCity = (lat, lng) => { if (!state.city) return true; const c = CITY_OPTS[state.city]; return !c || miles({ lat, lng }, { lat: c[0], lng: c[1] }) <= state.radius; };
 // Search text: lowercase, with street words shortened the same way on both sides, so "22 Tuberose Street" finds "22 Tuberose St, Ladera Ranch"
 const SUFFIX = { street: "st", avenue: "ave", drive: "dr", road: "rd", lane: "ln", court: "ct", circle: "cir", place: "pl", boulevard: "blvd", terrace: "ter", parkway: "pkwy", highway: "hwy", north: "n", south: "s", east: "e", west: "w" };
-const hay = (t) => String(t || "").toLowerCase().replace(/[.,#]/g, " ").replace(/\b[a-z]+\b/g, (w) => SUFFIX[w] || w).replace(/\s+/g, " ");
+const hay = (t) => String(t || "").toLowerCase().replace(/[.,#()]/g, " ").replace(/\b[a-z]+\b/g, (w) => SUFFIX[w] || w).replace(/\s+/g, " ");
 function evMatch(ev) {
   if (!state.all && (ev.sn || "christmas") !== state.season) return false;
   if (ev.e < TODAY) return false; // past events drop off automatically
