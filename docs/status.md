@@ -1,5 +1,8 @@
 # Status
 
+### Choose-homes buttons spaced (Dec 9)
+The All homes / None / Save homes buttons in the judge home picker touched each other (reported with a screenshot). They now wrap with 8-10 px gaps and Save sits at the right end. `public/organizer.html` only (inline, no `?v=`). Checked at phone width in a browser; not on a real phone.
+
 ### Organizers can choose which homes each judge judges (Dec 9, migration 0310)
 Request from the Covina organizer: give each judge (or pair of judges) only some of the entries instead of every home. Dashboard > Judges > **Choose homes** per judge: tick the homes, optionally "Same homes as <judge>", Save. A judge with a list sees, routes to (the "Visit the homes" routes of 9) and scores only those homes; a judge with no list sees every home, as before. Server refuses a judge's pick, score or recusal on a home not on their list (403); progress and the "not finished" counts use only their homes; Judges' Choice averages each home over the judges who scored it. Homes a judge has already picked, scored or recused can't be removed from their list. New table `judge_homes` (cleaned up when a judge, a home, an account or a contest is deleted). Changes are written to the contest change log. **Not seen on a real phone; checked in a browser with real API output.** Caveat for organizers: with score judging, a home's average comes only from its own judges, so a stricter pair can pull their homes down; pick judging gives one winner per judge's list. `tests/judge-homes.test.mjs`.
 
