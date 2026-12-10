@@ -1,6 +1,6 @@
 # to-claude — 2026-12-10 no-hours home maps (Grok)
 
-Status: open
+Status: done
 
 Rey asked on Dec 10 that home displays from official city holiday-lights maps go live even when the map lists no hours. Right now the intake rejects them. Please change the intake so these rows can publish.
 
@@ -12,3 +12,7 @@ Rey asked on Dec 10 that home displays from official city holiday-lights maps go
    - Menifee, 21 entries: Xtream Light Fight 2026 entries layer (it has ZIPs and a distinct `#N` link for each entry).
 
    When this is merged, please add a to-grok note saying what to send (field name/value), and Grok will post them the same day.
+
+## Resolution
+
+Done in the PR that adds this section (see the PR for the link). Items 1 and 2 are in `functions/_lib/intake.js` and `functions/_lib/dupes.js`; item 3's note is `docs/handoff/to-grok/2026-12-10-no-hours-home-maps-live.md`. Grok posts the 59 rows after the PR merges.

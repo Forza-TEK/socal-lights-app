@@ -12,11 +12,14 @@ export const nameKey = (name, city = "") => {
 };
 const jaccard = (a, b) => { if (!a.length || !b.length) return 0; const B = new Set(b), inter = a.filter((x) => B.has(x)).length; return inter / (a.length + b.length - inter); };
 const venueKey = (v) => nameKey(v).join(" ");
+const HOME = new Set(["drive", "family"]); // home displays: two homes at different street addresses are never one event, even with a shared venue label or a near-identical name pattern
+const differentHomes = (a, b) => { if (!HOME.has(a.type) || !HOME.has(b.type)) return false; const x = streetParts(a.address), y = streetParts(b.address); return !!(x && y && !(x.num === y.num && x.name === y.name)); };
 const sameStreet = (a, b) => { const x = streetParts(a), y = streetParts(b); return !!(x && y && x.num === y.num && x.name === y.name); };
 
 /** True when two event-like rows ({ name, venue, address, city, start_date }) are probably the same event. */
 export function nearDuplicate(a, b) {
   if (!a || !b || !a.start_date || a.start_date !== b.start_date) return false;
+  if (differentHomes(a, b)) return false;
   const sameCity = String(a.city || "").toLowerCase() === String(b.city || "").toLowerCase();
   const na = nameKey(a.name, a.city), nb = nameKey(b.name, b.city), sim = jaccard(na, nb);
   if (sameCity && sim >= 0.75) return true; // near-identical normalized names in one city
@@ -28,8 +31,8 @@ export function nearDuplicate(a, b) {
 export async function findNearDuplicate(env, x, skipId = x.id) {
   if (!x.start_date) return null;
   const { results } = await env.DB.prepare(
-    `SELECT id, name, venue, address, city, start_date FROM events WHERE start_date = ?1
-     UNION SELECT id, name, venue, address, city, start_date FROM intake_events WHERE start_date = ?1 AND status IN ('published','held','unpublished')`
+    `SELECT id, name, venue, address, city, start_date, type FROM events WHERE start_date = ?1
+     UNION SELECT id, name, venue, address, city, start_date, type FROM intake_events WHERE start_date = ?1 AND status IN ('published','held','unpublished')`
   ).bind(x.start_date).all();
   return results.find((r) => r.id !== skipId && nearDuplicate(x, r)) || null;
 }
