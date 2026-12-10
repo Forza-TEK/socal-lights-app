@@ -90,6 +90,59 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Grok coverage update — 2026-12-10 (intake run, 9:09–about 9:55 AM PT)
+
+### Results
+- Events sent live: **349 published, 0 held, 14 duplicate, 0 rejected.** Every batch was dry-run first.
+  - The 14 duplicates: 13 Ladera Ranch contest homes came back "already sent", and so did the Gardena library row. The homes are not on the map; see to-claude.
+  - Dry-run rejects were fixed before the live send. Idyllwild Library (5 rows), Topgolf Montebello and Hawaiian Gardens Library got lat/lng pins. Spreckels and Belanich got venue pins earlier. Santiago Park was dropped.
+  - The dry-run duplicate check removed 39 more rows that were already on the map (library programs from earlier runs).
+- Updates:
+  - 48 photo rows applied. 49 were sent; Bakersfield Christmas Town came back "link no longer exists", the second run in a row.
+  - 0 confirms. The stricter matcher found only stale (2025) or aggregator context for the 256 confirm rows.
+- 281 of the 349 new events carry an event image (Eventbrite, LA County Library, SD County Library and others).
+- Work order: 791 rows (256 confirm + 535 without photo). After the run: 256 confirm + 556 without photo. The count went up because the new library rows have no photo.
+
+- Browser pass (morning PT): 4 new events posted live (Chanukah in the Chocolate Factory, Pajamukkah Rancho Mirage, SLO Community Holiday Feast, Tattersall Team light show in Westlake Village), 0 updates, 5 skipped as duplicates already on the map (Morro Bay Menorah, Hillel SLO, Stand With Us, Oxnard Christmas Tree Lane, Sheffield), plus Brisbaine and Valley High skipped as instructed.
+
+### Empty cities: 249 → 236
+- Filled (13): Barstow, Cardiff, El Monte, Gardena, Hawaiian Gardens, Lake Los Angeles, Loma Linda, Muscoy, Pismo Beach, Port Hueneme, Rialto, Silverado, Valle Vista.
+- Most of these came from county library feeds, which carry a real address for each branch.
+
+### Focus categories (christmas)
+| category | before | after | min |
+|---|---|---|---|
+| tree-lighting | 32 | 32 | 150 (THIN) |
+| home-displays | 176 | 184 | 250 (LOW) |
+| menorah | 10 | 16 | 25 (LOW) |
+| runs | 72 | 76 | 90 (LOW) |
+| thanksgiving | 1 | 1 | 30 (season past) |
+
+- Home displays: 8 Ladera Ranch homes added. Not published because the maps give no hours: Temecula (32 addresses), Yorba Linda (9 homes) and Menifee Xtream Light Fight (21 entries).
+- Menorah: 7 rows sent (6 from the SLO JCC calendar and fedfinder, plus the nightly Hotel del Coronado lighting through Dec 12).
+- New Year's share: 44 newyear rows. That is 22 NYE (bars, clubs, hotels: Hilton LAX, Cliffs Hotel, SUR, Topside Terrace, Topgolf and others) plus 22 family/Noon Year's Eve library rows.
+- Hospitality: about 43 rows at hotels, bars, restaurants, breweries, wine bars and yachts.
+
+### Parent sources used today (new and high-yield)
+- LA County Library `eeventcaldata` JSON, with JSON-LD addresses on visit.lacountylibrary.org event pages.
+- Riverside County Library (rivlib.libcal.com) and OC Public Libraries (ocpl.libcal.com): libcal ajax list. It has no addresses, so branch addresses come from Nominatim (house number checked) or the branch page.
+- San Diego County Library: gateway.bibliocommons.com `/v2/libraries/sdcl/events`. Branch addresses are in `entities.locations`.
+- San Bernardino County Library: library.sbcounty.gov `/wp-json/tribe/events/v1/events` (The Events Calendar), with venue addresses. sbclib.org is no longer the county library.
+- Ventura County Library: library.venturacounty.gov `/events/feed/json` (LibraryMarket). It has no addresses, so branch addresses were checked with Nominatim.
+- Eventbrite: a second sweep of about 80 regions × 10 keywords.
+- ArcGIS Online search, sorted by modified date, for "holiday lights 2026" and similar. It found the Temecula and Menifee layers.
+- Times of San Diego Hanukkah list and the localanchor South Bay list (menorah).
+
+### Blocked hosts (queued, not bypassed)
+52 hosts answered 403/000/429/503/202 or were already on blocked-sites.md. They are listed in blocked-hosts-2026-12-10.json. New today: costamesaca.gov, hermosabeach.gov, manhattanbeach.gov, monroviaca.gov, nationalcityca.gov, lagunabeachcity.net, elsegundorecparks.gov, pvestates.org, cityofcalabasas.com and fourseasons.com (403); parks.ca.gov (503); cityofmenifee.us (500).
+
+### Browser queue
+browser-queue.json has 365 rows:
+- 256 confirm (soonest first; 159 run within the next 10 days)
+- 96 photo
+- 9 new-lead
+- 4 social-sweep
+
 ## Grok coverage update — 2026-12-09 (intake run, finished about 9:37 AM PT)
 
 ### Results
