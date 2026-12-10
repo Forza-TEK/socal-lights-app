@@ -12,7 +12,7 @@ export const RATE_PER_MIN = 60, MAX_ROWS = 100, STALE_HOURS = 48, LOG_KEEP_DAYS 
 export const STATUSES = ["draft", "in_review", "active", "paused", "disapproved", "ended"];
 export const ITEM_STATUSES = ["approved", "hold", "rejected", "not_in_launch"];
 export const AUDIENCES = ["contest_organizers", "event_holders", "installers", "families", "homeowners"];
-export const COUNTIES = ["Los Angeles", "Orange", "San Diego", "Riverside", "San Bernardino", "Ventura", "Santa Barbara"];
+export const COUNTIES = ["Los Angeles", "Orange", "San Diego", "Riverside", "San Bernardino", "Ventura", "Santa Barbara", "Imperial", "Kern", "San Luis Obispo"];
 export const FIELDS = ["ad_id", "campaign", "status", "spend_cents", "impressions", "clicks", "disapproval_reason", "as_of", "ad_url"];
 export const AD_URL_HOSTS = ["business.facebook.com", "www.facebook.com", "facebook.com", "adsmanager.facebook.com", "fb.me", "www.instagram.com", "instagram.com"];
 const MAX_SPEND = 5_000_000, MAX_COUNT = 2_000_000_000, MAX_ADS_STORED = 100;
