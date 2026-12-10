@@ -5,7 +5,7 @@ import { CITY } from "../public/cities.js";
 import { CITY_COUNTY, countyOfCity, countyFor } from "../functions/_lib/citycounty.js";
 import { makeDB } from "./_d1.mjs";
 
-const COUNTIES = new Set(["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Santa Barbara", "Ventura", "Imperial", "Kern"]);
+const COUNTIES = new Set(["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Santa Barbara", "Ventura", "Imperial", "Kern", "San Luis Obispo"]);
 
 test("every city in public/cities.js has a county, and every mapped city exists", () => {
   for (const c of Object.keys(CITY)) assert.ok(COUNTIES.has(CITY_COUNTY[c]), c + " has no county");

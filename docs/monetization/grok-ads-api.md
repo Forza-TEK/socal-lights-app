@@ -36,7 +36,7 @@ curl -s https://socallights.app/api/ads/brief -H "Authorization: Bearer $ADS_API
 {
   "ok": true,
   "budget": { "total_cents": 40000, "loaded_cents": 40000, "reserve_cents": 0, "meta_account_limit_cents": 40000, "all_ads_end": "2026-12-31", "timezone": "America/Los_Angeles" },
-  "targeting": { "type": "county only", "counties": ["Los Angeles", "Orange", "San Diego", "Riverside", "San Bernardino", "Ventura", "Santa Barbara"] },
+  "targeting": { "type": "county only", "counties": ["Los Angeles", "Orange", "San Diego", "Riverside", "San Bernardino", "Ventura", "Santa Barbara", "Imperial", "Kern", "San Luis Obispo"] },
   "rules": ["..."],
   "campaigns": [ { "audience": "contest_organizers", "name": "Contest organizers (Facebook and Instagram)", "budget_cents": 10500, "starts": "2026-11-12", "ends": "2026-12-31", "wave": 1, "daily_hint_cents": 210, "ad_ids": ["ct-a-meta", "ct-b-meta"] } ],
   "ads": [ { "ad_id": "ct-a-meta", "campaign": "contest_organizers", "wave": 1, "headline": "...", "primary_text": "...", "description": "...", "cta": "Learn more", "landing_url": "https://socallights.app/add-contest?ref=mt-ct-a&utm_source=meta&...", "ref": "mt-ct-a", "visual": "...", "asset_id": "a03-contest-screens", "assets": [ { "url": "https://socallights.app/ad-assets/...", "sha256": "...", "bytes": 217581, "content_type": "image/png" } ], "starts": "2026-11-12", "ends": "2026-12-31" } ]

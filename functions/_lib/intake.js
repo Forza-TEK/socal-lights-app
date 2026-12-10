@@ -93,10 +93,10 @@ export function normalizeKinds(r) {
 }
 
 // An optional map pin for a venue with no street address (a base, a beach, a trailhead). Used only when the address lookup fails, and only within 40 km of the city.
-// The box is the nine counties. Kern reaches Delano (35.77), so the north edge is 35.8, the same limit as the migration check.
+// The box is the ten counties (San Luis Obispo reaches -121.4). Kern reaches Delano (35.77), so the north edge is 35.8, the same limit as the migration check.
 export function suppliedPin(r) {
   const lat = Number(r.lat), lng = Number(r.lng);
-  return Number.isFinite(lat) && Number.isFinite(lng) && r.lat !== "" && r.lng !== "" && r.lat != null && r.lng != null && lat > 32 && lat < 35.8 && lng > -121 && lng < -114 ? [lat, lng] : null;
+  return Number.isFinite(lat) && Number.isFinite(lng) && r.lat !== "" && r.lng !== "" && r.lat != null && r.lng != null && lat > 32 && lat < 35.8 && lng > -121.5 && lng < -114 ? [lat, lng] : null;
 }
 
 /** The checks that need no network: returns { row } (cleaned fields) or { problems: [..] }. Same rules as scripts/validate-migrations.mjs. */

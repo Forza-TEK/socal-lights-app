@@ -1,5 +1,5 @@
 // SoCal Lights Finder — public map app
-import { CITY } from "/cities.js?v=20261209b";
+import { CITY } from "/cities.js?v=20261210a";
 import { IN_APP as NATIVE_IN_APP, nativeShare, syncReminder } from "/native.js?v=20261125a";
 import { SEASONS, SEASON_KEYS, TYPE_SHORT, defaultSeason, seasonsFrom, seasonStarts, phaseFor } from "/seasons.js?v=20261115a";
 import { STOCK } from "/stock.js?v=20261114a";
@@ -30,8 +30,8 @@ function mapColors() {
   return { season: SEASON_HEX[t][state.season] || "#e8590c", free: dark ? "#3ddc97" : "#0f9d6b", fav: dark ? "#f5c461" : "#c98a06", inst: dark ? "#7fb6ee" : "#2f6fd0",
     ring: dark ? "#0b0d12" : "#ffffff", ink: dark ? "#f5f3ee" : "#14161b" };
 }
-const SOCAL = [[-120.15, 32.5], [-114.4, 35.85]]; // nine counties: east to the Colorado River (Imperial), north to Delano (Kern)
-const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara", "Imperial", "Kern"];
+const SOCAL = [[-121.5, 32.5], [-114.4, 35.85]]; // ten counties: west to Cambria (San Luis Obispo), east to the Colorado River (Imperial), north to Delano (Kern)
+const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara", "Imperial", "Kern", "San Luis Obispo"];
 // Today in Southern California, as YYYY-MM-DD
 const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
 const NOW_SEASON = defaultSeason(TODAY);
