@@ -1,5 +1,8 @@
 # Status
 
+### Newport Beach boat parade: drone shows and fireworks added (Dec 10, migration 0311)
+Owner shared an Instagram post from @christmasboatparade (route map only). The parade itself was already on the map (`nbparade`). Added from the parade's own site (times cross-checked with Newport Dunes' listing): `nb-drone-balboa-bay` (Balboa Bay Resort, 6:15pm and 8:15pm nightly, Dec 16 at 6pm and 8:15pm), `nb-drone-peninsula-park` (6:45pm and 8pm nightly), `nb-parade-fireworks` (Dec 16, about 6:15pm off Newport Pier, if safe). All Dec 16-20 (fireworks Dec 16), free, confirmed. The validator warns `shared-url` (the parade's other pages return 403 to a script, so the home page, which holds these sections, is the link). Peninsula Park has no published street address; the pin is OpenStreetMap's Peninsula Park near the Fun Zone and the address field reads "Peninsula Park, Balboa Peninsula, Newport Beach, CA 92661". Not added: the route map's other viewing spots (the map is an image I can't read).
+
 ### Choose-homes buttons spaced (Dec 9)
 The All homes / None / Save homes buttons in the judge home picker touched each other (reported with a screenshot). They now wrap with 8-10 px gaps and Save sits at the right end. `public/organizer.html` only (inline, no `?v=`). Checked at phone width in a browser; not on a real phone.
 
