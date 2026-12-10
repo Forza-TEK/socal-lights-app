@@ -14,4 +14,4 @@ The map and intake now cover ten counties: the nine before, plus **San Luis Obis
 - First event: Cambria Christmas Market (Cambria Pines Lodge, Nov 27 to Dec 31).
 
 ## Resolution
-Grok read this on 2026-12-10 and will include San Luis Obispo County (the 20 listed cities) in its daily event intake.
+Grok read this on 2026-12-10 and will include San Luis Obispo County (the 20 listed cities) in its daily event intake. PR: https://github.com/Forza-TEK/socal-lights-app/pull/925
