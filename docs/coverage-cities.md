@@ -56,6 +56,9 @@ Beyond cities, the sweeps also work from a **venue watchlist** (`docs/watchlist.
 24. **North valley and the west side** — Delano, McFarland, Wasco, Shafter, Smith Corner, Mexican Colony, Cherokee Strip, Buttonwillow, Lost Hills, McKittrick, Derby Acres, Fellows, Taft, Taft Heights, South Taft, Ford City, Maricopa, Dustin Acres, Valley Acres, Tupman
 25. **Tehachapi, the mountains and the east** — Frazier Park, Lake of the Woods, Lebec, Pine Mountain Club, Tehachapi, Golden Hills, Stallion Springs, Bear Valley Springs, Keene, Mountain Meadows, Kernville, Lake Isabella, Wofford Heights, Bodfish, Mountain Mesa, Squirrel Mountain Valley, Weldon, Onyx, Alta Sierra, Woody, Glennville, Mojave, Rosamond, California City, Edwards AFB, Boron, North Edwards, Ridgecrest, Ridgecrest Heights, China Lake Acres, Inyokern, Johannesburg, Randsburg
 
+## San Luis Obispo County
+26. **San Luis Obispo County** — San Luis Obispo, Arroyo Grande, Atascadero, Grover Beach, Morro Bay, Paso Robles, Pismo Beach, Avila Beach, Cambria, Cayucos, Creston, Los Osos, Nipomo, Oceano, San Miguel, San Simeon, Santa Margarita, Shandon, Shell Beach, Templeton
+
 ## Region-wide
 21. **Region-wide sources** — county-wide guides and roundups (OC Register, LA Times, San Diego Union-Tribune, Press-Enterprise, VC Star, Noozhawk, Time Out, Secret LA, LAist, mommypoppins, macaronikid editions, Visit [city] tourism sites), theme parks, regional chains (Mr. Jack O' Lanterns, Pumpkin Station, Big Wave Dave's, Mr. Bones), malls run by Westfield/Simon/Irvine Co./Caruso — to catch anything a city-by-city sweep missed.
 

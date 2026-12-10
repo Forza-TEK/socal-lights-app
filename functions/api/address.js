@@ -7,7 +7,7 @@ import { checkThrottle, hashKey } from "../_lib/throttle.js";
 import { CITY } from "../../public/cities.js";
 
 // kind=area: cities and counties for "Areas served" (same dropdown as street addresses). Local names first, then Geoapify cities/counties when a key is set.
-const COUNTY = ["Los Angeles County", "Orange County", "Riverside County", "San Bernardino County", "San Diego County", "Santa Barbara County", "Ventura County", "Imperial County", "Kern County"];
+const COUNTY = ["Los Angeles County", "Orange County", "Riverside County", "San Bernardino County", "San Diego County", "Santa Barbara County", "Ventura County", "Imperial County", "Kern County", "San Luis Obispo County"];
 async function areas(q, env) {
   const w = q.toLowerCase(), out = [], seen = new Set(), add = (label, kind) => { const k = label.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push({ label, kind }); } };
   const names = [...COUNTY.map((c) => [c, "county"]), ...Object.keys(CITY).map((c) => [c, "city"])];

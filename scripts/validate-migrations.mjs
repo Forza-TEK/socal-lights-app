@@ -25,7 +25,7 @@ const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : nu
 const GATE = flag("--gate");
 const TODAY = process.env.TODAY || new Date().toISOString().slice(0, 10);
 
-const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara", "Imperial", "Kern"];
+const COUNTIES = ["Los Angeles", "Orange", "Riverside", "San Bernardino", "San Diego", "Ventura", "Santa Barbara", "Imperial", "Kern", "San Luis Obispo"];
 const { SEASONS } = await import(pathToFileURL(path.join(ROOT, "public/seasons.js")).href);
 const { CITY } = await import(pathToFileURL(path.join(ROOT, "public/cities.js")).href);
 

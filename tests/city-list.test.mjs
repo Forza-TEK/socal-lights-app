@@ -36,7 +36,7 @@ const CDPS = [
 ];
 
 test("the ten incorporated cities are exact keys, at the Wikipedia centers, and nothing already listed was renamed", () => {
-  assert.equal(Object.keys(CITY).length, 545);
+  assert.equal(Object.keys(CITY).length, 565); // 545 + 20 San Luis Obispo County places
   for (const [name, ll] of ADDED) assert.deepEqual(CITY[name], ll, name);
   for (const [name, ll] of CDPS) assert.deepEqual(CITY[name], ll, name);
   assert.deepEqual(CITY["Rolling Hills Estates"], [33.775, -118.373]);
