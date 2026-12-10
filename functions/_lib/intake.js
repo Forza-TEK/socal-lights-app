@@ -18,6 +18,11 @@ export const MAX_ROWS = 8;            // each row costs up to 2 geocoder calls a
 export const RATE_PER_MIN = 30, PUBLISH_PER_DAY = 600, KEEP_REJECTED_DAYS = 30;
 export const FIELDS = ["name", "city", "season", "type", "start", "end", "hours", "free", "price", "blurb", "url", "image_url", "venue", "address", "shows", "evidence", "seen", "lat", "lng"];
 export const SHOWS = ["date", "time", "place"];
+// A home display on an official public city map often lists a street address but no hours. Grok sends shows: ["date", "place", "hours_not_listed"] (and no hours) and the row is stored with this honest text instead of a made-up time.
+export const NO_HOURS = "hours_not_listed";
+export const HOURS_NOT_LISTED = "Hours not listed; best viewed after dusk";
+export const HOME_TYPES = ["drive", "family"]; // a home display: Christmas "drive", Halloween "family"
+export const isHomeRow = (row) => HOME_TYPES.includes(row.type) && !!streetParts(row.address);
 export const ID_PREFIX = "grok-";
 
 // The page may be the event's own site or a public social post or event page that states the date, time and place (Facebook, Instagram, TikTok, YouTube, Nextdoor, X).
@@ -123,8 +128,14 @@ export function checkFields(r, today = ptToday()) {
     if (row.start_date > monthsOut(today, 16)) p.push("it starts more than 16 months from now");
   }
   const shows = Array.isArray(r.shows) ? r.shows.map(String) : [];
-  for (const s of SHOWS) if (!shows.includes(s)) p.push(`"shows" must list "${s}": only publish what the event's own page states (date, time and place)`);
-  if (!row.hours || /check site/i.test(row.hours) || /^(tbd|tba|see site|varies)$/i.test(row.hours)) p.push("hours must be the real times from the page (not an estimate, TBD or \"check site\")");
+  const noHours = shows.includes(NO_HOURS);
+  for (const s of SHOWS) if (!shows.includes(s) && !(s === "time" && noHours)) p.push(`"shows" must list "${s}": only publish what the event's own page states (date, time and place)`);
+  if (noHours) {
+    if (shows.includes("time")) p.push(`"shows" cannot list both "time" and "${NO_HOURS}"`);
+    else if (!isHomeRow(row)) p.push(`"${NO_HOURS}" is only for a home display: a street address with a number and type "drive" (Christmas) or "family" (Halloween), read from an official public map`);
+    else if (row.hours) p.push(`send no hours with "${NO_HOURS}" (hours and "${NO_HOURS}" contradict each other)`);
+    else row.hours = HOURS_NOT_LISTED;
+  } else if (!row.hours || /check site/i.test(row.hours) || /^(tbd|tba|see site|varies)$/i.test(row.hours)) p.push("hours must be the real times from the page (not an estimate, TBD or \"check site\"); a home display from an official map that lists no hours can use shows: [\"date\", \"place\", \"hours_not_listed\"] and no hours");
   if (!row.url) p.push("url must be the https page you read: the event's own page, or a public post or event page that states the date, time and place");
   else { const cu = cleanPageUrl(row.url); if (cu.problem) p.push(cu.problem); else row.url = cu.url; }
   if (!row.venue || row.venue.length < 3) p.push("venue is missing");
@@ -210,9 +221,9 @@ export async function processRows(env, rows, { dryRun = false, doFetch = fetch, 
     if (seen.has(x.id)) { res.verdict = "duplicate"; res.reasons = ["the same event appears twice in this call"]; continue; }
     seen.add(x.id);
     const dup = await env.DB.prepare(
-      `SELECT id FROM events WHERE id = ?1 OR (lower(name) = lower(?2) AND start_date = ?3) OR (lower(address) = lower(?4) AND start_date = ?3 AND lower(city) = lower(?5)) OR (url = ?6 AND start_date = ?3)
+      `SELECT id FROM events WHERE id = ?1 OR (lower(name) = lower(?2) AND start_date = ?3) OR (lower(address) = lower(?4) AND start_date = ?3 AND lower(city) = lower(?5)) OR (?7 = 0 AND url = ?6 AND start_date = ?3)
        UNION SELECT id FROM intake_events WHERE status IN ('published','held','unpublished') AND (id = ?1 OR (lower(name) = lower(?2) AND start_date = ?3) OR (lower(address) = lower(?4) AND start_date = ?3 AND lower(city) = lower(?5))) LIMIT 1`
-    ).bind(x.id, x.name, x.start_date, x.address, x.city, x.url).first();
+    ).bind(x.id, x.name, x.start_date, x.address, x.city, x.url, isHomeRow(x) ? 1 : 0).first(); // homes listed on one shared map URL are told apart by address (checked above and by the near-duplicate test)
     if (removedHome(removals, x)) { res.verdict = "rejected"; res.reasons = [REMOVED_REASON]; continue; } // not kept: nothing about the home is stored
     if (dup) { res.verdict = "duplicate"; res.reasons = ["already on the map, already sent, or taken down by the owner (an intake row never changes an existing event)"]; continue; }
     const near = (await findNearDuplicate(env, x)) || sent.find((r) => nearDuplicate(x, r)); // also against the other rows of this same call // same day and the same place or a near-identical name ("Tree Lighting at X" and "Tree Lighting Celebration at X")

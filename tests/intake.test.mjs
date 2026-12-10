@@ -345,3 +345,53 @@ test("an address the lookup cannot find, with a pin supplied, is published at th
     assert.equal(none.body.results[0].verdict, "rejected");
   });
 });
+
+// ---- Home displays from an official map that lists no hours (docs/handoff/to-claude/2026-12-10-no-hours-home-maps.md) ----
+const homeRow = (o = {}) => good({
+  name: "4 Candlewind Court - Holiday Decorating Contest", type: "drive", start: "2026-11-20", end: "2026-12-31", hours: "", shows: ["date", "place", "hours_not_listed"], free: true, price: "Free",
+  blurb: "A home in the city's holiday decorating contest map, lit every evening in December.", url: "https://example.org/city-holiday-map", venue: "Residential display", address: "4 Candlewind Ct, Riverside, CA 92506",
+  evidence: "City holiday lights map lists 4 Candlewind Ct, Riverside; no hours are listed on the map.", ...o,
+});
+
+test("a home display with shows hours_not_listed and no hours is accepted and stored with the honest text", () => {
+  const c = checkFields(homeRow(), TODAY);
+  assert.ok(c.row, JSON.stringify(c.problems));
+  assert.equal(c.row.hours, "Hours not listed; best viewed after dusk");
+});
+
+test("hours_not_listed is refused for anything but a home display, or when hours or a time are also sent", () => {
+  assert.match(checkFields(homeRow({ type: "show" }), TODAY).problems.join(" "), /only for a home display/);
+  assert.match(checkFields(homeRow({ address: "Candlewind Park, Riverside, CA 92506" }), TODAY).problems.join(" "), /only for a home display/);
+  assert.match(checkFields(homeRow({ hours: "5pm–9pm" }), TODAY).problems.join(" "), /contradict/);
+  assert.match(checkFields(homeRow({ shows: ["date", "time", "place", "hours_not_listed"] }), TODAY).problems.join(" "), /cannot list both/);
+  assert.match(checkFields(homeRow({ shows: ["date", "hours_not_listed"] }), TODAY).problems.join(" "), /"place"/);
+});
+
+test("without the flag, missing or estimated hours are still refused (and the message names the new way)", () => {
+  const p = checkFields(homeRow({ shows: ["date", "place", "time"], hours: "" }), TODAY).problems.join(" ");
+  assert.match(p, /hours must be the real times/); assert.match(p, /hours_not_listed/);
+  assert.match(checkFields(homeRow({ shows: ["date", "place", "time"], hours: "Evenings; check site" }), TODAY).problems.join(" "), /hours must be the real times/);
+});
+
+test("homes that share one map URL and start date are each published; the same home sent twice is still a duplicate", async () => {
+  await run(async () => {
+    const { env, raw } = mk();
+    const homes = [["4 Candlewind Ct", "Candlewind"], ["6 Cayton Ct", "Cayton"], ["48 Marcilla", "Marcilla"], ["15 Flowerdale", "Flowerdale"]].map(([a, n]) => homeRow({ name: `${a} - Holiday Decorating Contest`, address: `${a}, Riverside, CA 92506`, evidence: `City holiday lights map lists ${a}, Riverside; no hours are listed.` }));
+    const r = await send(env, homes);
+    assert.equal(r.status, 200); assert.deepEqual(r.body.results.map((x) => x.verdict), ["published", "published", "published", "published"], JSON.stringify(r.body.results));
+    assert.equal(raw.prepare("SELECT COUNT(*) c FROM events WHERE url = 'https://example.org/city-holiday-map'").get().c, 4);
+    assert.equal(raw.prepare("SELECT hours FROM events WHERE id = ?").get(r.body.results[0].id).hours, "Hours not listed; best viewed after dusk");
+    const again = await send(env, [homes[0]]);
+    assert.equal(again.body.results[0].verdict, "duplicate");
+  });
+});
+
+test("the same-URL rule still applies to events that are not home displays", async () => {
+  await run(async () => {
+    const { env } = mk();
+    const a = good({ name: "Lantern Walk Opening", url: "https://example.org/shared-events", address: "100 Main St, Riverside, CA 92501", venue: "Main Street Plaza" });
+    const b = good({ name: "Carol Sing Finale", url: "https://example.org/shared-events", address: "200 Oak St, Riverside, CA 92501", venue: "Oak Street Park" });
+    assert.equal((await send(env, [a])).body.results[0].verdict, "published");
+    const r = await send(env, [b]); assert.equal(r.body.results[0].verdict, "duplicate");
+  });
+});
