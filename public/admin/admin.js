@@ -1,7 +1,7 @@
 // SoCal Lights admin: review houses, manage published posts, edit events.
-import { CITY } from "/cities.js?v=20261211a";
+import { CITY } from "/cities.js?v=20261211b";
 import { SEASONS, defaultSeason } from "/seasons.js?v=20261115a";
-import { attachAddress } from "/addflow.js?v=20261211a";
+import { attachAddress } from "/addflow.js?v=20261211b";
 import { areaHtml, wireAreas } from "/areapick.js?v=20261102a";
 import { renderEmails } from "/admin/emails.js?v=20261116b";
 import { renderHelp } from "/admin/help.js?v=20261116b";
@@ -126,7 +126,10 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1).split("/")[0]; if (TABS.includes(h) && h !== tab) { try { DEEP = location.hash.split("/")[1] ? decodeURIComponent(location.hash.split("/")[1]) : ""; } catch { DEEP = ""; } setTab(h, false); } else if (h === "ads" && tab === "ads") renderAds(); else if (h === tab && RECORD_SET[h]) { let id = ""; try { id = location.hash.split("/")[1] ? decodeURIComponent(location.hash.split("/")[1]) : ""; } catch {} if (RECORD_OPEN[h] && id !== RECORD_OPEN[h]()) { RECORD_SET[h](id); render(); } } });
 
 // The numbers on the menu, from one request, so they are right on arrival and after every change
-async function refreshCounts() { try { const c = await api("/api/admin/counts"); for (const k of Object.keys(c)) setCount(k, c[k]); } catch {} }
+async function refreshCounts() { try { const c = await api("/api/admin/counts", { cache: "no-store" }); for (const k of Object.keys(c)) if (c[k] != null) setCount(k, c[k]); } catch {} } // a count that failed on the server arrives as null and keeps its last good number
+// Grok and visitors add rows while this page is open: re-read the numbers every minute and when the tab is shown again
+setInterval(() => { if (!document.hidden) refreshCounts(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshCounts(); });
 async function render() {
   const main = $("#main");
   refreshCounts();

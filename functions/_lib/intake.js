@@ -15,7 +15,7 @@ import { SEASONS } from "../../public/seasons.js";
 import { normalizeHours, freeFlagProblem, imageProblem } from "../../scripts/event-rules.mjs";
 
 export const MAX_ROWS = 8;            // each row costs up to 2 geocoder calls and 2 database calls; a Pages Function may make 50 outgoing calls per request
-export const RATE_PER_MIN = 30, PUBLISH_PER_DAY = 600, KEEP_REJECTED_DAYS = 30;
+export const RATE_PER_MIN = 30, PUBLISH_PER_DAY = 3000, KEEP_REJECTED_DAYS = 30;
 export const FIELDS = ["name", "city", "season", "type", "start", "end", "hours", "free", "price", "blurb", "url", "image_url", "venue", "address", "shows", "evidence", "seen", "lat", "lng"];
 export const SHOWS = ["date", "time", "place"];
 // A home display on an official public city map often lists a street address but no hours. Grok sends shows: ["date", "place", "hours_not_listed"] (and no hours) and the row is stored with this honest text instead of a made-up time.
@@ -211,6 +211,15 @@ export async function processRows(env, rows, { dryRun = false, doFetch = fetch, 
   const { results: evs } = await env.DB.prepare("SELECT lat, lng, county FROM events").all();
   const { c: todays } = await env.DB.prepare("SELECT COUNT(*) AS c FROM intake_events WHERE status = 'published' AND received_at > datetime('now','-1 day')").first();
   let budget = Math.max(0, PUBLISH_PER_DAY - todays);
+  if (live && !dryRun && budget > 0) { // rows held only because an earlier call hit the daily limit go up as soon as there is room again (they passed every other check)
+    const { results: waiting } = await env.DB.prepare("SELECT * FROM intake_events WHERE status = 'held' AND reason = 'the daily publishing limit was reached' ORDER BY received_at LIMIT ?").bind(budget).all();
+    const removals0 = await loadRemovals(env);
+    for (const row of waiting) {
+      if (removedHome(removals0, row) || (await findNearDuplicate(env, row, row.id))) continue;
+      await env.DB.batch([eventStatement(env, row), env.DB.prepare("UPDATE intake_events SET status = 'published', acted_at = datetime('now') WHERE id = ?").bind(row.id)]);
+      budget--;
+    }
+  }
   const out = [], writes = [], seen = new Set(), sent = [], removals = await loadRemovals(env);
   for (let i = 0; i < rows.length; i++) {
     const res = { index: i, name: String(rows[i] && rows[i].name || "").slice(0, 120) };
