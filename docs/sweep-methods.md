@@ -82,3 +82,17 @@ While checking each event's source page, also look for the words cancelled, canc
 
 ## 9. Report
 List contests found, homes added/matched, photos set, pins fixed, and the pages that were blocked or had no addresses.
+
+## 10. Library calendars and extra lead sources (added 2026-12-11)
+Library branch events are real public events, often at a library with its own address. They are a lead source for Grok's browser pass and for sweeps; the library name stays the **venue**, the **city** is where the branch is. Rules in section 4 (dedupe) still apply.
+
+| Source | Address | Notes |
+|---|---|---|
+| LA County Library | `https://lacountylibrary.libnet.info/eeventcaldata` | JSON; event pages carry JSON-LD addresses |
+| Riverside County Library | `https://rivlib.libcal.com/ajax/calendar/list?c=-1&date=YYYY-MM-DD` | needs a branch address table |
+| OC Public Libraries | `https://ocpl.libcal.com/ajax/calendar/list?c=-1&date=YYYY-MM-DD` | needs a branch address table |
+| San Diego County Library | `https://gateway.bibliocommons.com/v2/libraries/sdcl/events?startDate=...&endDate=...&limit=100&page=N` | addresses included |
+| San Bernardino County Library | `https://library.sbcounty.gov/wp-json/tribe/events/v1/events?start_date=...&end_date=...&per_page=50` | addresses included; `sbclib.org` now points to an unrelated site, do not use |
+| Ventura County Library | `https://www.library.venturacounty.gov/events/feed/json` | no addresses |
+
+Other lead sources: laderalife.com (contest map), temeculaca.gov/Holidays, fedfinder.org (Hanukkah leads), the ArcGIS Online search `https://www.arcgis.com/sharing/rest/search?q=holiday%20lights%202026&sortField=modified&sortOrder=desc&f=json` (city light maps), kidseventsthisweek.com city pages (aggregator; each item links its original source), calmholidaylights.org, norfun.org/christmas-parade, explorekernville.com/christmas-in-kernville, christmastown.net, kerncountyfair.com, calexicorecreation.org, bakersfieldchristmas.com, pacificbeach.org/events.
