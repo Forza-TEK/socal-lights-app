@@ -10,16 +10,16 @@ const lds = (h) => [...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/
 
 const seedCity = () => {
   const { env, raw } = newEnv();
-  addEvent(raw, "a", { name: "Candy Lane", city: "Altadena" });
-  raw.prepare("UPDATE events SET status='confirmed', image='http://img.example.org/a.jpg', free=0, price='$12', venue='Candy Lane Park', address='100 Main St, Altadena, CA 91001', blurb='Lights & more', url='https://tickets.example.org/x' WHERE id='a'").run();
-  addEvent(raw, "b", { name: "Tree Night", city: "Altadena" }); raw.prepare("UPDATE events SET status='confirmed' WHERE id='b'").run();
-  addEvent(raw, "c", { name: "Maybe Fest", city: "Altadena" });
+  addEvent(raw, "a", { name: "Candy Lane", city: "Wiseburn" });
+  raw.prepare("UPDATE events SET status='confirmed', image='http://img.example.org/a.jpg', free=0, price='$12', venue='Candy Lane Park', address='100 Main St, Wiseburn, CA 91001', blurb='Lights & more', url='https://tickets.example.org/x' WHERE id='a'").run();
+  addEvent(raw, "b", { name: "Tree Night", city: "Wiseburn" }); raw.prepare("UPDATE events SET status='confirmed' WHERE id='b'").run();
+  addEvent(raw, "c", { name: "Maybe Fest", city: "Wiseburn" });
   addEvent(raw, "d", { name: "Elsewhere", city: "Pasadena" }); raw.prepare("UPDATE events SET status='confirmed' WHERE id='d'").run();
   return env;
 };
 
 test("city page: cards link to /e/<id>, keep an Open on the map action, Event data points at /e/, share and weekly list present", async () => {
-  const env = seedCity(), r = await cityPage({ request: new Request("https://x.test/in/altadena"), env, params: { city: "altadena" }, waitUntil() {}, });
+  const env = seedCity(), r = await cityPage({ request: new Request("https://x.test/in/wiseburn"), env, params: { city: "wiseburn" }, waitUntil() {}, });
   const h = await r.text();
   assert.match(h, /<h3><a href="\/e\/a">Candy Lane<\/a><\/h3>/);
   assert.match(h, /href="\/#e-a"[^>]*>Open on the map</);
@@ -28,17 +28,17 @@ test("city page: cards link to /e/<id>, keep an Open on the map action, Event da
   assert.ok(ld.length >= 2); for (const e of ld) assert.match(e.url, /^https:\/\/x\.test\/e\//);
   const a = ld.find((e) => e.name === "Candy Lane");
   assert.equal(a.location.address.streetAddress, "100 Main St"); assert.equal(a.location.address.postalCode, "91001"); assert.deepEqual(a.image, ["https://img.example.org/a.jpg"]); assert.equal(a.offers.price, "12");
-  assert.match(h, /data-share data-url="https:\/\/x\.test\/in\/altadena"/);
-  assert.match(h, /<form class="sub-form" data-sub-form data-city="Altadena" data-src="city"/); assert.match(h, /src="\/subscribe\.js\?v=/); assert.match(h, /Get the weekly list/);
+  assert.match(h, /data-share data-url="https:\/\/x\.test\/in\/wiseburn"/);
+  assert.match(h, /<form class="sub-form" data-sub-form data-city="Wiseburn" data-src="city"/); assert.match(h, /src="\/subscribe\.js\?v=/); assert.match(h, /Get the weekly list/);
 });
 
 test("event page: summary, details, more in the city linking to /e/, nearby cities, share, weekly list, https photo", async () => {
   const env = seedCity(), r = await eventPage({ request: new Request("https://x.test/e/a"), env, params: { id: "a" }, waitUntil() {} });
   const h = await r.text();
-  assert.match(h, /Candy Lane takes place in Altadena, [^.]* County/); assert.match(h, /Price: \$12\./);
-  assert.match(h, /<h2>Details<\/h2>/); assert.match(h, /<dt>Where<\/dt><dd>Candy Lane Park, 100 Main St, Altadena, CA 91001 · <a href="https:\/\/www\.google\.com\/maps\/dir/);
-  assert.match(h, /<h2>More events in Altadena<\/h2>/); assert.match(h, /href="\/e\/b"/); assert.match(h, /href="\/e\/c"/); assert.doesNotMatch(h, /href="\/e\/a"[^>]*class="ev"/);
-  assert.match(h, /data-share data-url="https:\/\/x\.test\/e\/a"/); assert.match(h, /data-sub-form data-city="Altadena" data-src="event"/);
+  assert.match(h, /Candy Lane takes place in Wiseburn, [^.]* County/); assert.match(h, /Price: \$12\./);
+  assert.match(h, /<h2>Details<\/h2>/); assert.match(h, /<dt>Where<\/dt><dd>Candy Lane Park, 100 Main St, Wiseburn, CA 91001 · <a href="https:\/\/www\.google\.com\/maps\/dir/);
+  assert.match(h, /<h2>More events in Wiseburn<\/h2>/); assert.match(h, /href="\/e\/b"/); assert.match(h, /href="\/e\/c"/); assert.doesNotMatch(h, /href="\/e\/a"[^>]*class="ev"/);
+  assert.match(h, /data-share data-url="https:\/\/x\.test\/e\/a"/); assert.match(h, /data-sub-form data-city="Wiseburn" data-src="event"/);
   assert.match(h, /og:image" content="https:\/\/x\.test\/cdn-cgi\/image\/[^"]*\/https:\/\/img\.example\.org\/a\.jpg"/); assert.doesNotMatch(h, /http:\/\/img\.example\.org/);
   assert.match(h, /href="\/#e-a"/);
   const ld = lds(h).find((x) => x["@type"] === "Event");
