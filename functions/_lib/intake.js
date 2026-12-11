@@ -15,7 +15,7 @@ import { SEASONS } from "../../public/seasons.js";
 import { normalizeHours, freeFlagProblem, imageProblem } from "../../scripts/event-rules.mjs";
 
 export const MAX_ROWS = 8;            // each row costs up to 2 geocoder calls and 2 database calls; a Pages Function may make 50 outgoing calls per request
-export const RATE_PER_MIN = 30, PUBLISH_PER_DAY = 3000, KEEP_REJECTED_DAYS = 30;
+export const RATE_PER_MIN = 30, KEEP_REJECTED_DAYS = 30;
 export const FIELDS = ["name", "city", "season", "type", "start", "end", "hours", "free", "price", "blurb", "url", "image_url", "venue", "address", "shows", "evidence", "seen", "lat", "lng"];
 export const SHOWS = ["date", "time", "place"];
 // A home display on an official public city map often lists a street address but no hours. Grok sends shows: ["date", "place", "hours_not_listed"] (and no hours) and the row is stored with this honest text instead of a made-up time.
@@ -209,17 +209,6 @@ const intakeStatement = (env, x, status, reason) => env.DB.prepare(INSERT_INTAKE
 export async function processRows(env, rows, { dryRun = false, doFetch = fetch, today = ptToday() } = {}) {
   const live = publishingOn(env);
   const { results: evs } = await env.DB.prepare("SELECT lat, lng, county FROM events").all();
-  const { c: todays } = await env.DB.prepare("SELECT COUNT(*) AS c FROM intake_events WHERE status = 'published' AND received_at > datetime('now','-1 day')").first();
-  let budget = Math.max(0, PUBLISH_PER_DAY - todays);
-  if (live && !dryRun && budget > 0) { // rows held only because an earlier call hit the daily limit go up as soon as there is room again (they passed every other check)
-    const { results: waiting } = await env.DB.prepare("SELECT * FROM intake_events WHERE status = 'held' AND reason = 'the daily publishing limit was reached' ORDER BY received_at LIMIT ?").bind(budget).all();
-    const removals0 = await loadRemovals(env);
-    for (const row of waiting) {
-      if (removedHome(removals0, row) || (await findNearDuplicate(env, row, row.id))) continue;
-      await env.DB.batch([eventStatement(env, row), env.DB.prepare("UPDATE intake_events SET status = 'published', acted_at = datetime('now') WHERE id = ?").bind(row.id)]);
-      budget--;
-    }
-  }
   const out = [], writes = [], seen = new Set(), sent = [], removals = await loadRemovals(env);
   for (let i = 0; i < rows.length; i++) {
     const res = { index: i, name: String(rows[i] && rows[i].name || "").slice(0, 120) };
@@ -244,8 +233,8 @@ export async function processRows(env, rows, { dryRun = false, doFetch = fetch, 
     [x.lat, x.lng] = pt; x.county = countyOfCity(x.city) || nearestCounty(x.lat, x.lng, evs);
     const im = await checkImage(x.image, x, doFetch); x.image = im.image; if (im.note) res.image = im.note; else if (x.image) res.image = "linked";
     if (km(pt, CITY[x.city]) > 60) { res.verdict = "rejected"; res.reasons = ["the pin is too far from the city"]; continue; }
-    if (live && budget > 0) { res.verdict = "published"; budget--; res.map = `https://socallights.app/#e-${x.id}`; if (!dryRun) writes.push(intakeStatement(env, x, "published", ""), eventStatement(env, x)); }
-    else { res.verdict = "held"; res.reasons = [live ? "the daily publishing limit was reached" : "passed every check; publishing is switched off, so the owner publishes it from Admin"]; if (!dryRun) writes.push(intakeStatement(env, x, "held", res.reasons[0])); }
+    if (live) { res.verdict = "published"; res.map = `https://socallights.app/#e-${x.id}`; if (!dryRun) writes.push(intakeStatement(env, x, "published", ""), eventStatement(env, x)); }
+    else { res.verdict = "held"; res.reasons = ["passed every check; publishing is switched off, so the owner publishes it from Admin"]; if (!dryRun) writes.push(intakeStatement(env, x, "held", res.reasons[0])); }
   }
   if (!dryRun) {
     for (const r of out) if (r._store) { const s = r._store, x = s.x; writes.push(intakeStatement(env, { ...x, id: s.id }, "rejected", (r.reasons || []).join("; ").slice(0, 400))); }
