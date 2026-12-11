@@ -7,7 +7,7 @@ import { eventStats, EVENT_COLS } from "../../_lib/eventhealth.js";
 
 export async function onRequestGet({ env }) {
   const n = async (sql) => (await env.DB.prepare(sql).first()).n;
-  const safe = (p) => p.catch(() => 0);
+  const safe = (p) => p.catch(() => null); // null, not 0: a failed count must not show as "nothing waiting"
   const [pending, approved, subs, contests, contestsAll, users, installers, reports, claims, grok, orders, evs] = await Promise.all([
     safe(n("SELECT COUNT(*) AS n FROM posts WHERE status = 'pending' AND contest_id IS NULL")),
     safe(n("SELECT COUNT(*) AS n FROM posts WHERE status = 'approved' AND contest_id IS NULL")),
@@ -26,5 +26,5 @@ export async function onRequestGet({ env }) {
   const overlaps = pairs(posts, evs.filter((e) => e.address)).exact.length;
   // "events" is what the public map shows (the Events tab badge); confirmed and expected add up to it
   const map = eventStats(evs, posts).map;
-  return json({ pending, approved, subs, contests, contestsAll, events: map.total, eventsConfirmed: map.confirmed, eventsExpected: map.expected, users, installers, reports, overlaps, claims, grok, orders });
+  return json({ pending, approved, subs, contests, contestsAll, events: map.total, eventsConfirmed: map.confirmed, eventsExpected: map.expected, users, installers, reports, overlaps, claims, grok, orders }, { headers: { "cache-control": "no-store" } });
 }
