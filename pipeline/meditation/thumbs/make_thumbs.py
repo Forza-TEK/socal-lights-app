@@ -130,7 +130,25 @@ def library():
     s+=R(810,440,170,170,'#5c2330','rx="60"')+R(775,540,240,90,'#6e2b3a','rx="30"')+R(762,515,55,120,'#7d3343','rx="26"')+R(975,515,55,120,'#7d3343','rx="26"')
     s+=P('M1040,430 L1120,430 L1102,365 L1058,365 Z','#ffd08a')+L(1080,430,1080,632,'#c9964f',8)+E(1080,636,38,8,'#c9964f')
     return s
-V=[('euiEeLb0fbY','tide',tide,['Set It','Down'],'Guided Sleep Meditation','Ocean Waves'),
+def nighttrain():
+    s=sky('#071428','#1b3358','#6f8fb8')+stars(130,31,320)+moon(220,140,40)
+    s+=P('M0,470 L200,330 L400,450 L620,300 L860,440 L1080,320 L1280,430 L1280,720 L0,720 Z','#2f4a78')
+    r=random.Random(32)
+    for x in range(0,1320,55): s+=pine(x+r.uniform(-15,15),560+r.uniform(-20,15),r.uniform(100,170),'#142a4d')
+    s+=P('M0,560 C300,520 600,600 900,560 C1100,535 1200,580 1280,565 L1280,720 L0,720 Z','#dfeaf7')
+    s+=P('M-20,640 C300,600 700,640 1300,590','none','stroke="#8aa0bd" stroke-width="10"')
+    x0=130
+    s+=R(x0-20,520,1100,18,'#0b1930','rx="6"')
+    for i in range(5):
+        x=x0+i*215
+        s+=R(x,430,200,92,'#1f6b4a','rx="14"')+R(x,500,200,14,'#134430')
+        for j in range(3): s+=R(x+16+j*60,448,46,42,'#ffcb6b','rx="8"')
+        s+='<defs>'+rad('tg%d'%i,'#ffb450',.5)+'</defs>'+E(x+100,520,150,60,'url(#tg%d)'%i)
+    s+=R(x0-60,455,50,67,'#1a5a3e','rx="10"')+C(x0-35,420,16,'#ffe9a8')
+    s+=pine(80,700,330,'#0a1a2c','#eef5ff')+pine(1210,700,360,'#0a1a2c','#eef5ff')
+    return s+snow(33,380)
+V=[('NEWID','train',nighttrain,['Last Train','Through Snow'],'Guided Sleep Story','Soft Snow'),
+('euiEeLb0fbY','tide',tide,['Set It','Down'],'Guided Sleep Meditation','Ocean Waves'),
 ('iJsasqPnoLo','greenhouse',greenhouse,['Greenhouse','Rain'],'Guided Sleep Meditation','Gentle Rain'),
 ('vUkZ5qe-YEQ','snowfall',snowfall,['Quiet','Snowfall'],'Guided Sleep Meditation','Soft Snow'),
 ('VlzXwikOZRQ','quietsea',quietsea,['The Quiet','Sea'],'Guided Sleep Story','Ocean Waves'),
@@ -149,7 +167,7 @@ def page(v,square):
 <div class="a" style="left:66px;top:{210+int(size*2.1)}px;font:600 38px Lora;text-shadow:0 3px 12px #000">{kind}<br><span style="font:400 31px Lora;opacity:.85">{amb}</span></div>
 <div class="a" style="left:66px;bottom:36px;font:600 24px Lora;letter-spacing:5px;opacity:.9">RELAXATION MEDITATION</div>'''
     size=min(190,int(1500/max(len(l) for l in lines)))
-    return f'''<style>{CSS}</style><div class="a" style="left:0;top:0;width:1400px;height:1400px;overflow:hidden"><svg width="1400" height="1400" viewBox="{ {'quietsea':500,'cabin':520,'greenhouse':540,'lighthouse':520,'library':530,'switchoff':540,'tide':520,'snowfall':540}[key] } 0 720 720">{art}</svg></div>
+    return f'''<style>{CSS}</style><div class="a" style="left:0;top:0;width:1400px;height:1400px;overflow:hidden"><svg width="1400" height="1400" viewBox="{ {'quietsea':500,'cabin':520,'greenhouse':540,'lighthouse':520,'library':530,'switchoff':540,'tide':520,'snowfall':540,'train':300}[key] } 0 720 720">{art}</svg></div>
 <div class="a" style="left:0;top:0;width:1400px;height:1400px;background:linear-gradient(#030615e6,#03061573 36%,transparent 55%,transparent 82%,#030615cc)"></div>
 <div class="a" style="left:0;width:1400px;top:70px;text-align:center;font:700 {size}px/1.05 Lora;text-shadow:0 6px 30px #000c">{lines[0]}<br><span style="color:#ffe3a6">{lines[1]}</span></div>
 <div class="a" style="left:0;width:1400px;bottom:140px;text-align:center"><span style="background:#ffd479;color:#14182e;font:700 56px Lora;padding:14px 40px;border-radius:60px">1 HOUR SLEEP</span></div>
