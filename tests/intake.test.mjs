@@ -7,7 +7,7 @@ import { onRequest as intake } from "../functions/api/intake/events.js";
 import { onRequest as workOrder } from "../functions/api/intake/work-order.js";
 import { onRequestGet as adminGet, onRequestPost as adminPost } from "../functions/api/admin/grok.js";
 import { onRequestPost as removalsPost } from "../functions/api/admin/removals.js";
-import { checkFields, checkImage, normalizeKinds, MAX_ROWS, PUBLISH_PER_DAY } from "../functions/_lib/intake.js";
+import { checkFields, checkImage, normalizeKinds, MAX_ROWS } from "../functions/_lib/intake.js";
 
 const KEY = "test-intake-key-0123456789abcdef";
 const NOW = "2026-11-15T20:00:00Z", TODAY = "2026-11-15";
@@ -287,25 +287,15 @@ test("a full call with photo links (one address lookup and one link check per ro
   });
 });
 
-test("the daily publishing cap holds rows instead of publishing them", async () => {
+test("there is no daily publishing cap: a passing row still publishes after 3000 already went out today", async () => {
   await run(async () => {
     const { env, raw } = mk();
     const ins = raw.prepare("INSERT INTO intake_events (id,status,name) VALUES (?, 'published', 'n')");
-    for (let i = 0; i < PUBLISH_PER_DAY; i++) ins.run("grok-fill-" + i);
-    const r = await send(env, [good()]); assert.equal(r.body.results[0].verdict, "held"); assert.match(r.body.results[0].reasons[0], /daily/);
-  });
-});
-
-test("rows held by the daily cap go up on the next call once there is room", async () => {
-  await run(async () => {
-    const { env, raw } = mk();
-    const ins = raw.prepare("INSERT INTO intake_events (id,status,name) VALUES (?, 'published', 'n')");
-    for (let i = 0; i < PUBLISH_PER_DAY; i++) ins.run("grok-fill-" + i);
-    const r = await send(env, [good()]); assert.equal(r.body.results[0].verdict, "held");
-    raw.prepare("UPDATE intake_events SET received_at = datetime('now','-2 days') WHERE id LIKE 'grok-fill-%'").run();
-    await send(env, [good({ name: "A Different Night of Lights", address: "1 Other St, Pasadena, CA 91101" })]);
-    assert.equal(raw.prepare("SELECT status FROM intake_events WHERE id = ?").get(r.body.results[0].id).status, "published");
-    assert.ok(raw.prepare("SELECT id FROM events WHERE id = ?").get(r.body.results[0].id));
+    for (let i = 0; i < 3000; i++) ins.run("grok-fill-" + i);
+    const r = await send(env, [good()]);
+    assert.equal(r.body.results[0].verdict, "published", JSON.stringify(r.body.results[0]));
+    assert.equal(raw.prepare("SELECT status FROM events WHERE id = ?").get(r.body.results[0].id).status, "confirmed");
+    assert.doesNotMatch(readFileSync("functions/_lib/intake.js", "utf8"), /PUBLISH_PER_DAY|daily publishing limit/);
   });
 });
 

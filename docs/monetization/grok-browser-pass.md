@@ -67,7 +67,7 @@ Field rules (the same rules our sweeps use; a row that breaks one is `rejected` 
                { "index": 2, "verdict": "rejected", "reasons": ["hours must be the real times from the page ..."] } ] }
 ```
 - `published`: on the map now. `image` is `linked` when your photo link was kept, or `image dropped: <reason>` when it was not (the event is still published).
-- `held`: passed every check but publishing is switched off (or the daily cap of 600 published rows was reached); the owner publishes it from Admin.
+- `held`: passed every check but publishing is switched off (`GROK_INTAKE_PUBLISH=0`); the owner publishes it from Admin. There is no daily publishing cap: when publishing is on, every row that passes the checks goes on the map.
 - `duplicate`: already known. Do not resend.
 - `rejected`: read `reasons`; fix and resend once, or skip. A "lookup was unavailable" reason means resend later.
 
