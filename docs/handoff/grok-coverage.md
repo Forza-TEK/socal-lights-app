@@ -90,6 +90,22 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Grok coverage update — 2026-12-12 (intake run + browser pass)
+
+### Results
+- **Intake run (live):** **187 published, 0 held, 2 duplicate, 0 rejected.** (~191 more duplicates and 7 address/city rejects were caught at dry-run and not sent.)
+  - By source: Eventbrite 136, Mission Viejo Activities Committee home-lighting winners PDF 32, CivicPlus calendar RSS & city pages 11, libcal library calendars 5 (Riverside County, OCPL, La Palma), LA County Library 3.
+  - Hospitality: 32 (19 NYE, 10 Santa). Home displays: 32 (Mission Viejo winners PDF, no-hours format; Yorba Linda had no new homes).
+  - Empty cities filled: **Lawndale**, **La Palma**, **Imperial Beach** (233 still empty, down from 236).
+  - Focus categories: `tree-lighting` 25 -> 27 (min 150); `menorah` stayed 4 (Hanukkah ended Dec 12 nightfall); `thanksgiving` 1 (season over).
+  - Intake updates: 1 confirmed & hours fixed (Artesia Jingle Bell Express, `4pm–8pm`); 2 photo candidates rejected by CDN link checker (Terranea, Ritz-Carlton Laguna Niguel); 26 of 28 photo candidates dropped on review.
+- **Browser pass (live):** **3 new events published** (Santa Paws in Azusa, Santa's Jolly Journey in Monterey Park, Imaginarium Holiday Magic at Lakewood Center) and **6 updates applied** (5 confirms including hours fixes for Southern Oaks Christmas Lights and Las Posadas on Olvera Street, plus 1 photo linked for Las Posadas on Olvera Street).
+
+### Sources checked & proposed additions
+- **CivicPlus calendar RSS** (`https://<domain>/RSSFeed.aspx?ModID=58&CID=All-calendar.xml`): checked 211 city domains (41 returned items), yielding 9 new rows (Chula Vista, Malibu, Azusa, Monterey Park, Murrieta) plus Artesia confirm/hours fix. Works even when HTML event pages sit behind Cloudflare (`chulavistaca.gov`).
+- **Proposed watchlist additions:** `mvactivities.com/PDF/HomeLightingWinners.pdf`, plus CivicPlus RSS for `azusaca.gov`, `montereypark.ca.gov`, `murrietaca.gov`, `malibucity.org`, `chulavistaca.gov`, `cityofartesia.us`.
+- **Blocked hosts:** 51 logged in `run-2026-12-12/browser-queue.json`.
+
 ## Grok coverage update — 2026-12-10 (intake run, 9:09–about 9:55 AM PT)
 
 ### Results
