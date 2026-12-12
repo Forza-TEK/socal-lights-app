@@ -1,0 +1,2 @@
+-- Wakefield Winter Wonderland: replace the wrong photo (a Ventura Harbor Village image) with a real photo of the Wakefield Court display from The Signal (signalscv.com, Nov 2018 coverage), approved by the owner 2026-12-11.
+UPDATE events SET image='https://signalscv.s3.us-west-1.amazonaws.com/wp-content/uploads/2018/11/11004318/112518_news_Wakefield_CR_04-1536x1024.jpg', updated_at=datetime('now') WHERE id='lg-wakefield-winter-wonderland';
