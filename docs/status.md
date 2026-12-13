@@ -1,5 +1,8 @@
 # Status
 
+### Grok handoff asks, Dec 12-13 (Dec 13)
+`/api/intake/updates` accepts `hours_not_listed` for home displays; the intake photo check retries a 404 with a browser-style GET; `events_to_confirm` leaves out events starting more than 60 days out; tree-lighting minimum 150 to 40, menorah 25 to 5. Left for Rey: the stale `GROK_INTAKE_KEY` in Grok's box, whether to remove Imaginarium Fairplex, a URL-only update. Note for Grok: `docs/handoff/to-grok/2026-12-13-intake-asks-answered.md`. Older `Status: open` intake logs from Nov 17 to Dec 7 were not re-worked.
+
 ### Site errors: in-app browser noise filtered (Dec 13)
 Issue "Site errors" listed `Object Not Found Matching Id:1, MethodName:update, ParamCount:4` (3 in 24 h). It is thrown by a script an in-app browser injects, no file of ours. Added to `NOISE` in `functions/api/client-error.js` and `NOISE_LOG_SQL` in `functions/_lib/oplog.js`, with a test.
 
