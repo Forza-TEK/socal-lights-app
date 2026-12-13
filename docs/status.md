@@ -1,5 +1,8 @@
 # Status
 
+### Uploaded videos publish without approval (Dec 13, migration 0321)
+Owner asked to auto-approve everything submitted. What was actually waiting: houses and events already publish on their own unless a safety hold applies (address not found, text trips the review words, busy day), so the only routine manual step was uploaded video clips. Clips on houses, events and contest entries now go live at once (`setVideoFile`, `setEventClip`, event clip route, messages in videobox/add-house/contest-enter; `?v=20261213e` on videobox.js). Migration 0321 approves the two clips already waiting (Kaucher Family, Bollman House). Admin can still Remove a clip. Deliberately NOT opened up: event claims (approving makes someone the event's manager), the review-word and unfound-address holds, other-city contest entries, installer profiles with review-word text. Owner can say if they want any of those opened too. Not seen on a phone.
+
 ### St. Albans (San Marino) added (Dec 13, migration 0320)
 Owner shared a reel (@jackielee_re, six San Gabriel Valley displays). Checked against the live DB: Upper Hastings Ranch, Harbeck Lights, Christmas Tree Lane (Altadena), Enchant and Descanso were already on the map. Only St. Albans Road, San Marino was missing; added `st-albans-san-marino-lights` (drive, free, expected, Dec 13-26 season window, street pin from OpenStreetMap, source link is the reel). No dates or hours are published anywhere I found, so it is `expected`. Not seen on a phone.
 

@@ -22,16 +22,12 @@ const photo = (env, key, cookie = "") => getPhoto({ params: { path: key.split("/
 const admin = (env, body) => adminVideo({ request: new Request(`${ORIGIN}/api/admin/event-video`, { method: "POST", body: JSON.stringify(body) }), env });
 const row = (raw) => raw.prepare("SELECT * FROM events WHERE id = 'clipev'").get();
 
-test("an event's clip waits for approval: only its organizer can watch it, then Admin approves and everyone can", async () => {
+test("an event's clip is live at once: everyone can watch it without Admin approval", async () => {
   const { env, raw } = mk(), u = await addUser(raw, "u1", "owner@example.com"); seed(raw);
   const r = await put(env, MP4(2000), u.cookie), b = await r.json();
-  assert.equal(r.status, 200); assert.equal(b.video.waiting, true);
-  const key = row(raw).video_file; assert.match(key, /^ev\/clipev\/\d+\.mp4$/); assert.equal(row(raw).video_ok, 0);
-  assert.equal((await photo(env, key)).status, 404, "a visitor cannot watch a clip that is waiting");
-  assert.equal((await photo(env, key, u.cookie)).status, 200, "its organizer can");
-  assert.equal("vf" in rowToEvent(row(raw)), false, "not in the public event");
-  assert.equal((await admin(env, { id: "clipev", action: "approve" })).status, 200);
-  assert.equal((await photo(env, key)).status, 200, "everyone can once approved");
+  assert.equal(r.status, 200); assert.equal(b.video.waiting, false);
+  const key = row(raw).video_file; assert.match(key, /^ev\/clipev\/\d+\.mp4$/); assert.equal(row(raw).video_ok, 1);
+  assert.equal((await photo(env, key)).status, 200, "everyone can watch it");
   assert.equal(rowToEvent(row(raw)).vf, "/api/photo/" + key); assert.equal("vf" in rowToListEvent(row(raw)), false, "the list stays light: the clip address is a detail-only field");
 });
 
