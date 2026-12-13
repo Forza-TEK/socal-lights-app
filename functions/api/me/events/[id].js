@@ -189,5 +189,5 @@ export async function onRequestPut({ params, request, env }) {
   if (!ev) return err(400, "That event isn't on the map.");
   const r = await setEventClip(env, ev, await request.arrayBuffer());
   if (r.error) return err(r.status, r.error);
-  return json({ ok: true, video: { link: "", file: r.video.file, ok: false, waiting: true } });
+  return json({ ok: true, video: { link: "", file: r.video.file, ok: true, waiting: false } });
 }

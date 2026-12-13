@@ -15,8 +15,8 @@ export async function setEventClip(env, ev, buf) {
   const key = `ev/${ev.id}/${Date.now()}.${kind.ext}`; // a new name every time: videos are cached by their address
   await env.PHOTOS.put(key, buf, { httpMetadata: { contentType: kind.type } });
   if (ev.video_file) await env.PHOTOS.delete(ev.video_file);
-  await env.DB.prepare("UPDATE events SET video = '', video_file = ?, video_ok = 0, updated_at = datetime('now') WHERE id = ?").bind(key, ev.id).run();
-  return { video: { link: "", file: key, ok: false } };
+  await env.DB.prepare("UPDATE events SET video = '', video_file = ?, video_ok = 1, updated_at = datetime('now') WHERE id = ?").bind(key, ev.id).run(); // uploads publish without review; Admin can still Remove a clip
+  return { video: { link: "", file: key, ok: true } };
 }
 export async function setEventLink(env, ev, raw) {
   const text = String(raw || "").trim();
