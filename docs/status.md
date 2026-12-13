@@ -1,5 +1,8 @@
 # Status
 
+### Admin can confirm an installer's claim on a home (Dec 13)
+Owner asked why the dashboard still said "installer claim on a home, to confirm" after they confirmed. DB: the claim (Heritage Square Reindeer Garden, Oxnard, naming In the Mix Events) is still unconfirmed. What the owner switched on was the installer profile, a different action. Confirming a claim existed only on the installer's own page, and this installer has no owner account, so nobody could clear it. Now the installer's record in Admin lists a "Confirm: <home> was installed by <installer>" button for each unconfirmed claim (new `confirm_home` action in `functions/api/admin/installers/[id].js`, same effect and homeowner email as the installer's own confirm). Test added; `?v=20261213d`. Not seen on a phone; the claim stays open until the owner taps Confirm.
+
 ### Admin: a pending installer can now be switched on (Dec 13)
 Owner asked where to switch on the installer waiting for approval. Bug found: the Installers tab showed a `pending` installer as "Active" with a "Hide" button, so there was no way to switch it on (the API's `show` action already sets it active). Now a pending installer shows "Waiting for you" with a "Switch on" button (also in the installer's detail view). `public/admin/admin.js`, `?v=20261213b`. Claude did not switch anyone on; In the Mix Events is still waiting. Not seen on a phone.
 
