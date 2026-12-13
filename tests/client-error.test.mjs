@@ -25,7 +25,9 @@ test("the map loads the beacon, and it stays small and sends only what the endpo
 test("iOS autofill and in-app browser scripts are noise: not stored, hidden if already stored, and the beacon ignores errors with no file of ours", async () => {
   const { env, raw } = newEnv();
   await post(env, { m: "ReferenceError: Can't find variable: _AutofillCallbackHandler", f: "", p: "/", l: 1 });
+  await post(env, { m: "Object Not Found Matching Id:1, MethodName:update, ParamCount:4", f: "", p: "/", l: 0 });
   assert.equal(rows(raw).length, 0);
+  raw.prepare("INSERT INTO ops_log (kind, detail) VALUES ('client_error', '/ Object Not Found Matching Id:1, MethodName:update, ParamCount:4')").run();
   raw.prepare("INSERT INTO ops_log (kind, detail) VALUES ('client_error', '/ :1 ReferenceError: Can''t find variable: _AutofillCallbackHandler')").run();
   const { errorsLast7 } = await import("../functions/_lib/adminhealth.js");
   assert.equal((await errorsLast7(env)).total, 0, "a stored noise row is not counted on the dashboard");

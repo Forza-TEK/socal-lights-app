@@ -37,7 +37,7 @@ export const INFO_LOG_SQL = "((kind IN ('outreach','ads') AND detail NOT LIKE '%
 
 // Browser errors that are not ours: iOS autofill and in-app browsers inject their own scripts into the page and those throw (for example "Can't find variable: _AutofillCallbackHandler").
 // They are not stored by the beacon any more; this clause also hides the ones already in the log from the dashboard and the error report.
-export const NOISE_LOG_SQL = "(kind = 'client_error' AND (detail LIKE '%AutofillCallbackHandler%' OR detail LIKE '%webkit.messageHandlers%' OR detail LIKE '%__gCrWeb%'))";
+export const NOISE_LOG_SQL = "(kind = 'client_error' AND (detail LIKE '%AutofillCallbackHandler%' OR detail LIKE '%webkit.messageHandlers%' OR detail LIKE '%__gCrWeb%' OR detail LIKE '%Object Not Found Matching Id%'))";
 
 // Grouped summary since a timestamp ("YYYY-MM-DD HH:MM:SS", UTC): [{ kind, n, last, example }], newest group first.
 export async function opsSince(env, since) {
