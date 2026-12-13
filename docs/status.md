@@ -1,5 +1,8 @@
 # Status
 
+### Site errors: in-app browser noise filtered (Dec 13)
+Issue "Site errors" listed `Object Not Found Matching Id:1, MethodName:update, ParamCount:4` (3 in 24 h). It is thrown by a script an in-app browser injects, no file of ours. Added to `NOISE` in `functions/api/client-error.js` and `NOISE_LOG_SQL` in `functions/_lib/oplog.js`, with a test.
+
 ### Approve buttons inside the Edit windows (Dec 13)
 Owner: "I click on what's editing and there is no way to approve it." The house Edit window and the event Edit window had only Save and Cancel; approving lived only on the detail page / list. Now a house still waiting shows "Save and approve" (plus "Approve video" if it has a clip waiting) in its Edit window, and an event waiting for review shows "Save and publish" (publishes as expected, not confirmed). `public/admin/admin.js` `?v=20261213f`. Not seen in a browser; the admin is behind Access.
 
