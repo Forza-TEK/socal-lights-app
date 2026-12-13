@@ -1,5 +1,8 @@
 # Status
 
+### Dashboard shows installers waiting for approval (Dec 13)
+Owner saw a fourth installer register while the dashboard said 3. Live DB: "In the Mix Events" (inthemixevents.com, no email, registered Dec 13) is `pending`; the dashboard counts only `active` installers, the Installers tab counts all four. The dashboard line now reads "3 installers" with "1 waiting for you to switch on" under it (`functions/api/admin/dashboard.js`, `public/admin/admin.js`, `?v=20261213a`). The installer is still hidden until switched on in Installers; not activated by Claude. Not seen on a phone.
+
 ### Ten Corona decorated Christmas houses added (Dec 12, migration 0318)
 Owner shared the Around Corona "Decorated Christmas Houses" post (a list of ten addresses and streets, no dates or hours). None were on the map. Added as `drive`, `expected`, Dec 12-26, free, "Evenings; check site", venue "Home display (view from the street)". Five have street numbers (Census geocoder); five are streets only (Evergreen Loop 92883, Gingerbread Lane / Candy Cane Lane on Pueblo Rd, W Mission Ct, Grovewood Dr, Wild Dunes Cir), pinned on the street (OpenStreetMap, Census; Grovewood pin comes from a house on that street). Source link is the post itself (instagram.com/p/Dg1a-GOOhzP/, @around_corona, Dec 12; caption list matches the ten rows). Validator: 0 errors, shared-url warnings expected for a roundup. Not seen on a phone; live DB check after merge.
 
