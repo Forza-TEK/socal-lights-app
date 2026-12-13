@@ -1,7 +1,7 @@
 // SoCal Lights admin: review houses, manage published posts, edit events.
-import { CITY } from "/cities.js?v=20261211b";
+import { CITY } from "/cities.js?v=20261213a";
 import { SEASONS, defaultSeason } from "/seasons.js?v=20261115a";
-import { attachAddress } from "/addflow.js?v=20261211b";
+import { attachAddress } from "/addflow.js?v=20261213a";
 import { areaHtml, wireAreas } from "/areapick.js?v=20261102a";
 import { renderEmails } from "/admin/emails.js?v=20261116b";
 import { renderHelp } from "/admin/help.js?v=20261116b";
@@ -1359,7 +1359,7 @@ async function renderDashboard() {
     ${d.staleJobs && d.staleJobs.length ? `<div class="sysnote" role="status"><details><summary><span><b>Heads up:</b> ${d.staleJobs.length === 1 ? "a scheduled job has" : d.staleJobs.length + " scheduled jobs have"} not checked in. Reminders, backups and event updates may be late.</span><span class="stmore">See which</span></summary>${d.staleJobs.slice(0, 5).map((j) => `<span>${esc(j.line)}</span>`).join("")}${d.staleJobs.length > 5 ? `<span>and ${d.staleJobs.length - 5} more (see Last run of each job).</span>` : ""}<span>To run one now: GitHub &gt; Actions &gt; pick the job &gt; Run workflow.</span></details></div>` : ""}
     <section class="glance" aria-label="At a glance">
       <div><h2 class="dh">Today</h2><ul>${gl(d.today.homes, "new houses")}${gl(d.today.events, "events submitted")}${gl(d.today.entries, "contest entries")}${gl(d.people.litToday, "lights switched on")}</ul></div>
-      <div><h2 class="dh">On the site now</h2><ul>${gl(d.live.homes, "published houses")}${gl(d.live.events, "map events", `${fmt(d.live.eventsConfirmed)} confirmed · ${fmt(d.live.eventsExpected)} expected`)}${gl(d.live.contests, "contests running")}${gl(d.live.installers, "installers")}</ul></div>
+      <div><h2 class="dh">On the site now</h2><ul>${gl(d.live.homes, "published houses")}${gl(d.live.events, "map events", `${fmt(d.live.eventsConfirmed)} confirmed · ${fmt(d.live.eventsExpected)} expected`)}${gl(d.live.contests, "contests running")}${gl(d.live.installers, "installers", d.live.installersPending ? `${fmt(d.live.installersPending)} waiting for you to switch on` : "")}</ul></div>
     </section>
     ${healthCard(d.health)}
     ${revenueStrip(d.revenue, true)}
