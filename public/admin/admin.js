@@ -266,6 +266,7 @@ async function shrink(f) {
   try { const bmp = await createImageBitmap(f), k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height); const b = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85)); return b ? new File([b], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f; } catch { return f; }
 }
 function editPost(p, startTab = "details") {
+  const isWaiting = !p.contest && !!(WAITH && WAITH.some((x) => x.id === p.id)); // a house still waiting gets an approve button right here
   const m = $("#modal"), close = () => { m.hidden = true; m.innerHTML = ""; };
   m.innerHTML = `<div class="card wide" role="dialog" aria-modal="true"><div class="mh"><h2>Edit house</h2><button class="xbtn" type="button" id="mClose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="seg" id="pTabs" role="group" aria-label="Show" style="margin-bottom:14px"><button type="button" data-ptab="details" aria-pressed="true">Details</button><button type="button" data-ptab="photos" aria-pressed="false">Photos <span id="pPhotosN"></span></button></div>
@@ -279,7 +280,7 @@ function editPost(p, startTab = "details") {
       + ff("pArea", "Areas served", areaHtml({ id: "pArea", value: p.area }), { hint: AREAS_HINT }), { id: "pProSec", hide: p.kind !== "installer" })}
     ${fsec("About", "", ff("pSeason", "Season", `<select id="pSeason">${Object.entries(SEASONS).map(([k, v]) => `<option value="${k}" ${k === (p.season || "christmas") ? "selected" : ""}>${esc(v.label)}</option>`).join("")}</select>`, { c: "c3" })
       + ff("pDesc", "Description", `<textarea id="pDesc" maxlength="1200" rows="4">${esc(p.desc)}</textarea>`, { hint: "Shown on the listing." }))}
-    <div class="mfoot sticky"><button class="btn ice" type="submit">Save</button><button class="btn ghost" type="button" data-mcancel>Cancel</button><span class="msg" id="pMsg" role="status"></span></div>
+    <div class="mfoot sticky"><button class="btn ice" type="submit">Save</button>${isWaiting ? '<button class="btn main" type="button" id="pApprove">Save and approve</button>' : ""}${p.video_file && !p.video_ok ? '<button class="btn main" type="button" id="pVidOk">Approve video</button>' : ""}<button class="btn ghost" type="button" data-mcancel>Cancel</button><span class="msg" id="pMsg" role="status"></span></div>
   </form>${transferBox("home", p.id)}</div>`;
   m.hidden = false; m.querySelector("#mClose").onclick = () => { close(); if (photosChanged) render(); };
   let photosChanged = false;
@@ -319,12 +320,16 @@ function editPost(p, startTab = "details") {
   };
   wireAreas(m);
   paint(); showTab(startTab);
+  const act = async (action, label, doneMsg) => { const msg = $("#pMsg"); msg.className = "msg"; msg.textContent = label; try { await api("/api/admin/posts/" + p.id, { method: "POST", body: JSON.stringify({ action }) }); toast(doneMsg); close(); HOPEN = ""; setDetail(""); render(); refreshCounts(); } catch (er) { msg.className = "msg err"; msg.textContent = er.message; } };
+  if ($("#pVidOk")) $("#pVidOk").onclick = () => act("video_approve", "Approving the video…", "Video approved: visitors can watch it");
+  if ($("#pApprove")) $("#pApprove").onclick = async () => { const f = $("#pForm"); f.requestSubmit ? f.dataset.then = "approve" : 0; f.requestSubmit(); };
   $("#pForm").onsubmit = async (x) => {
     x.preventDefault(); const msg = $("#pMsg"); msg.className = "msg"; msg.textContent = "Saving…";
     const body = { action: "edit", biz: $("#pBiz").value, title: $("#pTitle").value, city: $("#pCity").value, season: $("#pSeason").value, kind: $("#pKind").value, street: $("#pStreet").value, zip: $("#pZip").value, desc: $("#pDesc").value };
     // Phone, website and areas served belong to installers only; a homeowner listing leaves them as they are
     if ($("#pKind").value === "installer") Object.assign(body, { area: $("#pArea").value, web: $("#pWeb").value, phone: $("#pPhone").value });
-    try { await api("/api/admin/posts/" + p.id, { method: "POST", body: JSON.stringify(body) }); close(); render(); }
+    const thenApprove = $("#pForm").dataset.then === "approve"; delete $("#pForm").dataset.then;
+    try { await api("/api/admin/posts/" + p.id, { method: "POST", body: JSON.stringify(body) }); if (thenApprove) { msg.textContent = "Publishing…"; await api("/api/admin/posts/" + p.id, { method: "POST", body: JSON.stringify({ action: "approve" }) }); toast("Published"); close(); HOPEN = ""; setDetail(""); render(); refreshCounts(); return; } close(); render(); }
     catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
   };
 }
@@ -403,13 +408,14 @@ function wireSubsBulk(main) {
 let photoKey = null;
 document.addEventListener("keydown", (e) => photoKey && photoKey(e));
 // A small edit window for records with a few plain fields (submitted events, waiting contests)
-function editSimple({ title, fields, values, save }) {
+function editSimple({ title, fields, values, save, then }) {
   const m = $("#modal"), close = () => { m.hidden = true; m.innerHTML = ""; };
   m.hidden = false;
   const fld = (f) => ff("es-" + f.k, f.label, f.area ? `<textarea id="es-${f.k}" rows="3" maxlength="${f.max || 600}">${esc(values[f.k] || "")}</textarea>` : `<input id="es-${f.k}" type="${f.type || "text"}" maxlength="${f.max || 120}" value="${esc(values[f.k] || "")}" ${f.ph ? `placeholder="${esc(f.ph)}"` : ""}>`, { c: f.wide ? "c6" : "c3" });
-  m.innerHTML = modalFrame(title, `<form class="f" id="esForm" novalidate>${fsec("Details", "", fields.map(fld).join(""))}<div class="mfoot sticky"><button class="btn ice" type="submit">Save</button><button class="btn ghost" type="button" data-mcancel>Cancel</button><span class="msg" id="esMsg" role="status"></span></div></form>`, true);
+  m.innerHTML = modalFrame(title, `<form class="f" id="esForm" novalidate>${fsec("Details", "", fields.map(fld).join(""))}<div class="mfoot sticky"><button class="btn ice" type="submit">Save</button>${then ? `<button class="btn main" type="button" id="esThen">${esc(then.label)}</button>` : ""}<button class="btn ghost" type="button" data-mcancel>Cancel</button><span class="msg" id="esMsg" role="status"></span></div></form>`, true);
   m.querySelector("#mClose").onclick = close;
-  $("#esForm").onsubmit = async (e) => { e.preventDefault(); const body = {}; fields.forEach((f) => (body[f.k] = $("#es-" + f.k).value)); try { await save(body); close(); toast("Saved"); } catch (er) { const x = $("#esMsg"); x.className = "msg err"; x.textContent = er.message; } };
+  let andThen = false; if (then) $("#esThen").onclick = () => { andThen = true; $("#esForm").requestSubmit(); };
+  $("#esForm").onsubmit = async (e) => { e.preventDefault(); const body = {}; fields.forEach((f) => (body[f.k] = $("#es-" + f.k).value)); const go = andThen; andThen = false; try { await save(body); if (go) { await then.run(); close(); toast(then.done); } else { close(); toast("Saved"); } } catch (er) { const x = $("#esMsg"); x.className = "msg err"; x.textContent = er.message; } };
 }
 const SUBF = [{ k: "name", label: "Event name", wide: true }, { k: "venue", label: "Venue" }, { k: "address", label: "Address" }, { k: "city", label: "City" }, { k: "start_date", label: "Starts (YYYY-MM-DD)", max: 10 }, { k: "end_date", label: "Ends (YYYY-MM-DD)", max: 10 }, { k: "hours", label: "Hours" }, { k: "price", label: "Price" }, { k: "url", label: "Event page", type: "url", max: 300, wide: true }, { k: "contact_email", label: "Contact email", type: "email" }, { k: "blurb", label: "About", area: true, wide: true }];
 const CONF = [{ k: "name", label: "Contest name", wide: true }, { k: "org", label: "Run by" }, { k: "city", label: "City" }, { k: "contact_email", label: "Organizer email", type: "email" }, { k: "site", label: "Website", type: "url", max: 200 }, { k: "entries_close", label: "Entries close (YYYY-MM-DD)", max: 10 }, { k: "vote_start", label: "Voting starts", max: 10 }, { k: "vote_end", label: "Voting ends", max: 10 }, { k: "descr", label: "Welcome message", area: true, wide: true, max: 1000 }];
@@ -419,7 +425,7 @@ $("#main").addEventListener("click", (e) => {
     const catF = cats.map((k, i) => ({ k: "cd" + i, label: "About “" + k + "” (one line, shown under the category)", wide: true, max: 140 })), vals = { ...x, contact_email: x.contact_email || x.owner_email }; cats.forEach((k, i) => (vals["cd" + i] = cd[k] || ""));
     return editSimple({ title: "Edit contest", fields: [...CONF, ...catF], values: vals, save: async (b) => { const catDescs = {}; cats.forEach((k, i) => { delete b["cd" + i]; }); cats.forEach((k, i) => { const v = (vals["cd" + i] = $("#es-cd" + i).value.trim()); if (v) catDescs[k] = v; }); await api("/api/admin/contests/" + x.id, { method: "POST", body: JSON.stringify({ action: "edit", ...b, catDescs }) }); renderContests(); } }); }
 });
-const editSubmission = (x) => editSimple({ title: "Edit event", fields: SUBF, values: x, save: async (b) => { await api("/api/admin/submissions/" + x.id, { method: "POST", body: JSON.stringify({ action: "edit", ...b }) }); if (tab === "subs") renderSubs(); else if (tab === "dashboard") renderDashboard(); } });
+const editSubmission = (x) => editSimple({ title: "Edit event", fields: SUBF, values: x, then: x.status === "pending" ? { label: "Save and publish", done: "Published", run: async () => { await api("/api/admin/submissions/" + x.id, { method: "POST", body: JSON.stringify({ action: "approve", status: "expected" }) }); refreshCounts(); } } : null, save: async (b) => { await api("/api/admin/submissions/" + x.id, { method: "POST", body: JSON.stringify({ action: "edit", ...b }) }); if (tab === "subs") renderSubs(); else if (tab === "dashboard") renderDashboard(); } });
 // A row on the dashboard goes to that record: the right tab, already narrowed to it, so its card (with every action) is the first thing you see
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-recent]"); if (!b) return;

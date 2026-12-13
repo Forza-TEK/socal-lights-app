@@ -1,5 +1,8 @@
 # Status
 
+### Approve buttons inside the Edit windows (Dec 13)
+Owner: "I click on what's editing and there is no way to approve it." The house Edit window and the event Edit window had only Save and Cancel; approving lived only on the detail page / list. Now a house still waiting shows "Save and approve" (plus "Approve video" if it has a clip waiting) in its Edit window, and an event waiting for review shows "Save and publish" (publishes as expected, not confirmed). `public/admin/admin.js` `?v=20261213f`. Not seen in a browser; the admin is behind Access.
+
 ### Uploaded videos publish without approval (Dec 13, migration 0321)
 Owner asked to auto-approve everything submitted. What was actually waiting: houses and events already publish on their own unless a safety hold applies (address not found, text trips the review words, busy day), so the only routine manual step was uploaded video clips. Clips on houses, events and contest entries now go live at once (`setVideoFile`, `setEventClip`, event clip route, messages in videobox/add-house/contest-enter; `?v=20261213e` on videobox.js). Migration 0321 approves the two clips already waiting (Kaucher Family, Bollman House). Admin can still Remove a clip. Deliberately NOT opened up: event claims (approving makes someone the event's manager), the review-word and unfound-address holds, other-city contest entries, installer profiles with review-word text. Owner can say if they want any of those opened too. Not seen on a phone.
 
