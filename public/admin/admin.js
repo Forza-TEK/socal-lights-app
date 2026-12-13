@@ -1,7 +1,7 @@
 // SoCal Lights admin: review houses, manage published posts, edit events.
-import { CITY } from "/cities.js?v=20261213c";
+import { CITY } from "/cities.js?v=20261213d";
 import { SEASONS, defaultSeason } from "/seasons.js?v=20261115a";
-import { attachAddress } from "/addflow.js?v=20261213c";
+import { attachAddress } from "/addflow.js?v=20261213d";
 import { areaHtml, wireAreas } from "/areapick.js?v=20261102a";
 import { renderEmails } from "/admin/emails.js?v=20261116b";
 import { renderHelp } from "/admin/help.js?v=20261116b";
@@ -1227,6 +1227,7 @@ async function openInstaller(id) {
     <div class="stats pstats"><div class="stat"><b>${d.homes.length}</b><span>homes linked</span></div><div class="stat"><b>${conf}</b><span>confirmed</span></div><div class="stat"><b>${d.views7}</b><span>page views, 7 days</span></div><div class="stat"><b>${d.leads.length}</b><span>quote requests</span></div></div>
     ${d.owner ? psec("Owner account", 1, prow(`data-pf-user="${esc(d.owner.id)}"`, "☺", d.owner.name || d.owner.email, d.owner.email)) : `<h3 class="psec">Owner account</h3><p class="meta" style="margin:0">${i.owner_email ? esc(i.owner_email) + " has no account yet." : "Nobody has claimed this profile."}</p>`}
     ${psec("Homes linked to this installer", d.homes.length, d.homes.map((h) => prow(`data-pf-post="${esc(h.id)}"`, "⌂", h.title, `${h.city || ""} · ${h.poster_type === "installer" ? "posted by the installer" : h.installer_confirmed ? "confirmed" : "claimed by the homeowner, not confirmed"} · ${ago(h.created_at)}`, [h.status === "approved" ? "Live" : h.status === "pending" ? "Waiting" : h.status, h.status === "approved" ? "ok" : h.status === "pending" ? "warn" : ""])).join(""))}
+    ${d.homes.filter((h) => h.status === "approved" && !h.installer_confirmed && h.poster_type !== "installer").map((h) => `<div class="mfoot" style="margin:-4px 0 12px"><button class="btn ice sm" type="button" data-iconf="${esc(h.id)}">Confirm: ${esc(h.title)} was installed by ${esc(i.name)}</button><span class="msg" role="status"></span></div>`).join("")}
     ${live.length > 1 ? `<div class="mfoot" style="margin:-4px 0 12px"><button class="btn danger sm" type="button" id="iDownAll">Take all ${live.length} live homes off the map</button><span class="meta">They go back to Houses waiting, nothing is deleted. Each one can be published again.</span><span class="msg" id="iDownMsg" role="status"></span></div>` : ""}
     ${psec("Recent quote requests", d.leads.length, d.leads.map((l) => `<li><div class="dli" style="cursor:default">${dico("mail")}<span class="dt"><b>${esc(l.name)}</b><small>${esc(l.email)}${l.phone ? " · " + esc(l.phone) : ""} · ${ago(l.created_at)}</small></span></div></li>`).join(""))}
     ${d.history.length ? `<h3 class="psec">Admin history</h3><ul class="meta" style="margin:0;padding-left:18px">${d.history.map((h) => `<li>${when(h.at)} · ${esc(h.admin || "admin")} ${esc(VERB[h.action] || h.action)}</li>`).join("")}</ul>` : ""}
@@ -1245,6 +1246,7 @@ async function openInstaller(id) {
   wireAreas(m); m.querySelector("#mClose").onclick = close;
   const msg = (t, bad) => { const e = $("#iMsg"); e.className = bad ? "msg err" : "msg"; e.textContent = t; };
   $("#iForm").onsubmit = async (e) => { e.preventDefault(); const body = { action: "edit" }; m.querySelectorAll("[data-f]").forEach((el) => (body[el.dataset.f] = el.value)); try { await instAct(i.id, body); toast("Saved"); await openInstaller(i.id); refreshCounts(); } catch (er) { msg(er.message, true); } };
+  m.querySelectorAll("[data-iconf]").forEach((b) => (b.onclick = async () => { b.disabled = true; try { await instAct(i.id, { action: "confirm_home", post: b.dataset.iconf }); toast("Confirmed"); close(); renderInstallers(); refreshCounts(); } catch (x) { b.disabled = false; toast(x.message, true); } }));
   const down = $("#iDownAll"); if (down) down.onclick = async () => {
     if (!tap(down, "take down " + live.length)) return;
     const mm = $("#iDownMsg"); down.disabled = true; let n = 0, fail = "";
