@@ -1,7 +1,7 @@
 // SoCal Lights admin: review houses, manage published posts, edit events.
-import { CITY } from "/cities.js?v=20261213b";
+import { CITY } from "/cities.js?v=20261213c";
 import { SEASONS, defaultSeason } from "/seasons.js?v=20261115a";
-import { attachAddress } from "/addflow.js?v=20261213b";
+import { attachAddress } from "/addflow.js?v=20261213c";
 import { areaHtml, wireAreas } from "/areapick.js?v=20261102a";
 import { renderEmails } from "/admin/emails.js?v=20261116b";
 import { renderHelp } from "/admin/help.js?v=20261116b";
@@ -128,8 +128,10 @@ window.addEventListener("hashchange", () => { const h = location.hash.slice(1).s
 // The numbers on the menu, from one request, so they are right on arrival and after every change
 async function refreshCounts() { try { const c = await api("/api/admin/counts", { cache: "no-store" }); for (const k of Object.keys(c)) if (c[k] != null) setCount(k, c[k]); } catch {} } // a count that failed on the server arrives as null and keeps its last good number
 // Grok and visitors add rows while this page is open: re-read the numbers every minute and when the tab is shown again
-setInterval(() => { if (!document.hidden) refreshCounts(); }, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshCounts(); });
+// The Home cards (today, on the site now, needs you) re-read too, but only while Home is showing and nothing is open, so a form or a modal is never wiped
+const refreshHome = () => { const m = $("#modal"); if (tab === "dashboard" && !document.hidden && (!m || m.hidden)) { const y = window.scrollY; render().then(() => window.scrollTo(0, y)).catch(() => {}); } else if (!document.hidden) refreshCounts(); };
+setInterval(refreshHome, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshHome(); });
 async function render() {
   const main = $("#main");
   refreshCounts();

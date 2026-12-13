@@ -1,5 +1,8 @@
 # Status
 
+### Admin Home cards refresh themselves (Dec 13)
+Owner: "the dashboard isn't updating correctly". Every number on the Home screenshot matched the live DB (26 houses, 4 installers, 1 installer claim, 0 Grok held, 3 contest entries today, 2,747 map events). The real gap: the earlier fix refreshed only the menu badges, while the Home cards loaded once per visit. Now Home re-reads every 60 seconds and when the tab is shown again, only while Home is showing and no modal is open, and keeps the scroll position (`public/admin/admin.js`, `?v=20261213c`). Not seen on a phone.
+
 ### Admin: a pending installer can now be switched on (Dec 13)
 Owner asked where to switch on the installer waiting for approval. Bug found: the Installers tab showed a `pending` installer as "Active" with a "Hide" button, so there was no way to switch it on (the API's `show` action already sets it active). Now a pending installer shows "Waiting for you" with a "Switch on" button (also in the installer's detail view). `public/admin/admin.js`, `?v=20261213b`. Claude did not switch anyone on; In the Mix Events is still waiting. Not seen on a phone.
 
