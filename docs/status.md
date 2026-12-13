@@ -1,5 +1,8 @@
 # Status
 
+### Admin: a pending installer can now be switched on (Dec 13)
+Owner asked where to switch on the installer waiting for approval. Bug found: the Installers tab showed a `pending` installer as "Active" with a "Hide" button, so there was no way to switch it on (the API's `show` action already sets it active). Now a pending installer shows "Waiting for you" with a "Switch on" button (also in the installer's detail view). `public/admin/admin.js`, `?v=20261213b`. Claude did not switch anyone on; In the Mix Events is still waiting. Not seen on a phone.
+
 ### Rodeo Drive holiday lights added (Dec 13, migration 0319)
 Owner shared a reel (@lianturnbo, 15 SoCal Christmas spots). Checked each against the live DB: everything was already on the map (Ladera Ranch and Mission Viejo homes, Enchant L.A., The Grove, Americana, Coronado / Hotel del, Mission Inn, Newport boat parade, Irvine Spectrum, Terrace Theater Plaza, Holidayz at the Park, Dana Point lights, Irvine Park train, Hikari, Capistrano Lights) except Rodeo Drive. Added `rodeo-drive-holiday-lights` (walk, free, 2026-11-19 to 2027-01-03, "Evenings; check site", Rodeo Dr pin from OpenStreetMap, Rodeo Drive official site link (rodeodrive-bh.com; the Beverly Press press-release page, which backs the Nov 19 lighting, failed the CI link check)). The Nov 19 lighting is in the city's press release; the Jan 3 end date is from the reel only (no official end date found). Not seen on a phone.
 ### Dashboard shows installers waiting for approval (Dec 13)
