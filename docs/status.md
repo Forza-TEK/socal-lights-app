@@ -1,5 +1,8 @@
 # Status
 
+### St. Albans (San Marino) added (Dec 13, migration 0320)
+Owner shared a reel (@jackielee_re, six San Gabriel Valley displays). Checked against the live DB: Upper Hastings Ranch, Harbeck Lights, Christmas Tree Lane (Altadena), Enchant and Descanso were already on the map. Only St. Albans Road, San Marino was missing; added `st-albans-san-marino-lights` (drive, free, expected, Dec 13-26 season window, street pin from OpenStreetMap, source link is the reel). No dates or hours are published anywhere I found, so it is `expected`. Not seen on a phone.
+
 ### Admin can confirm an installer's claim on a home (Dec 13)
 Owner asked why the dashboard still said "installer claim on a home, to confirm" after they confirmed. DB: the claim (Heritage Square Reindeer Garden, Oxnard, naming In the Mix Events) is still unconfirmed. What the owner switched on was the installer profile, a different action. Confirming a claim existed only on the installer's own page, and this installer has no owner account, so nobody could clear it. Now the installer's record in Admin lists a "Confirm: <home> was installed by <installer>" button for each unconfirmed claim (new `confirm_home` action in `functions/api/admin/installers/[id].js`, same effect and homeowner email as the installer's own confirm). Test added; `?v=20261213d`. Not seen on a phone; the claim stays open until the owner taps Confirm.
 ### Admin Home cards refresh themselves (Dec 13)
