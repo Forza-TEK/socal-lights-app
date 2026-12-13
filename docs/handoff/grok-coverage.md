@@ -90,6 +90,21 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Grok coverage update — 2026-12-13 (intake run + browser pass)
+
+### Results
+- **Intake run (live):** **166 published, 0 held, 2 duplicate, 0 rejected.** (118 Christmas, 48 New Year's; 74 hospitality venues; 154 published with a photo and 0 dropped by API; no 401/503.)
+  - Batches: Eventbrite pass 1 (79), Eventbrite pass 2 (75), Monrovia 2026 decorating-contest winners map (`monrovianow.com`, 7 home displays without hours; 1 skipped with no house number), manual (5).
+  - Empty cities filled: **El Centro**, **Imperial Beach**, **Irwindale**, **Lytle Creek**, **Rialto**, **Spring Valley** (263 still empty, down from 269).
+  - Focus categories (before -> after, min): `parade` 23 -> 25 (60); `tree-lighting` 22 -> 22 (150); `markets` 47 -> 53 (60); `runs` 80 -> 85 (90); `menorah` 1 -> 1 (25); `thanksgiving` 0 -> 1 (30).
+  - Intake updates: 4 confirmed (MOXI, Knott's, Queen Mary, Living Coast — hours/price fixed on Queen Mary, hours fixed on Living Coast), 2 photos added (Imaginarium Lakewood, LEGOLAND; 2 of 103 work-order candidates kept).
+- **Browser pass (live):** **23 new events published** (10 Twentynine Palms 2026 Holiday Light Tour homes, Yucaipa Tony Bennett Christmas, 2 Sierra Madre Playhouse holiday shows, Wrightwood Village Trail Nights of Lights, and 9 SoCal CA State Parks First Day Hikes for Jan 1, 2027), 1 duplicate, 0 held/rejected; **2 updates applied** (`universal-eve` confirmed & hours updated, `plunge-noon-year` confirmed). Filled empty cities **Wrightwood**, **San Simeon**, and **Buttonwillow** (and added upcoming events to Yucaipa and Sierra Madre).
+
+### Sources checked & proposed additions
+- **Eventbrite** (pass 1 focus keywords: 4,564 jobs; pass 2 pages 2–3: 1,422 jobs), **CivicPlus RSS** rerun (40 cities, nothing new), **Monrovia winners map**, NYE hospitality leads, empty-city checks, and **CA State Parks ArcGIS FeatureServer** (`CSP_Events_v1.2_Public/FeatureServer/0`, 91 First Day Hike records).
+- **Proposed watchlist additions:** `monrovianow.com` (yearly Christmas decorating winners + map), `visitcmod.org` (Noon Year's Eve & holiday family events, Escondido), Twentynine Palms holiday lights tour (`ci.twentynine-palms.ca.us`, browser/JS), `sierramadreplayhouse.org` (holiday show series), `yucaipa.gov/calendar/` (mark blocked: 202 bot challenge from box, browser only), CA State Parks First Day Hikes FeatureServer (`CSP_Events_v1.2_Public/FeatureServer/0`).
+- **Blocked hosts:** 57 logged in `run-2026-12-13/browser-queue.json`.
+
 ## Grok coverage update — 2026-12-12 (intake run + browser pass)
 
 ### Results
