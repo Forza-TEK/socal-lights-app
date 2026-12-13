@@ -73,11 +73,8 @@ def frame(t):
         wrap_center(d, CFG["endcard"][2], 1130, FM(40), (200, 205, 230, int(255 * a)))
     return img
 nar, sr = sf.read("narr.wav"); N = int(T_END * sr); aud = np.zeros(N); aud[:len(nar)] += nar * 0.95
-n = np.arange(N) / sr; mus = np.zeros(N)
-for f0, g in ((110.0, 1.0), (164.81, 0.7), (220.0, 0.5), (277.18, 0.35)):
-    mus += g * np.sin(2 * np.pi * f0 * n + 0.6 * np.sin(2 * np.pi * 0.11 * n))
-mus *= 0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * n); mus /= np.abs(mus).max()
-fade = np.minimum(1, np.minimum(n / 1.5, (T_END - n) / 1.5)); aud = aud + mus * 0.07 * fade; aud /= max(1, np.abs(aud).max() / 0.95)
+# narration only, no music bed (Rey, Dec 13 2026)
+aud /= max(1, np.abs(aud).max() / 0.95)
 sf.write("mix.wav", aud, sr)
 cmd = ["/usr/local/bin/ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", "mix.wav",
        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", f"{T_END:.2f}", "-movflags", "+faststart", CFG["out"]]

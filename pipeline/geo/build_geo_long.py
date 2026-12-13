@@ -76,10 +76,9 @@ def frame(t):
         wrap(d, CFG["endcard"][2], W / 2, 700, FM(40), (200, 205, 230, int(255 * a)), 1500)
     return img
 nar, sr = sf.read("narr.wav"); N = int(T_END * sr); aud = np.zeros(N); aud[:len(nar)] += nar * 0.95
-n = np.arange(N) / sr; mus = np.zeros(N)
-for f0, g in ((110.0, 1.0), (164.81, 0.7), (220.0, 0.5), (277.18, 0.35)): mus += g * np.sin(2 * np.pi * f0 * n + 0.6 * np.sin(2 * np.pi * 0.11 * n))
-mus *= 0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * n); mus /= np.abs(mus).max()
-fade = np.minimum(1, np.minimum(n / 2, (T_END - n) / 2)); aud = aud + mus * 0.06 * fade; aud /= max(1, np.abs(aud).max() / 0.95); sf.write("mix.wav", aud, sr)
+# narration only, no music bed (Rey, Dec 13 2026)
+aud /= max(1, np.abs(aud).max() / 0.95)
+sf.write("mix.wav", aud, sr)
 if len(sys.argv) > 2:  # preview: python3 build_geo_long.py scenes.json 12.5 -> frame png
     frame(float(sys.argv[2])).save(f"prev_{sys.argv[2]}.png"); sys.exit()
 cmd = ["/usr/local/bin/ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", "mix.wav",
