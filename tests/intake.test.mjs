@@ -408,3 +408,10 @@ test("the same-URL rule still applies to events that are not home displays", asy
     const r = await send(env, [b]); assert.equal(r.body.results[0].verdict, "duplicate");
   });
 });
+
+test("photo link check: a CDN that 404s our HEAD but serves a browser keeps the picture", async () => {
+  const mkf = (getRes) => async (u, o) => (o.method === "HEAD" ? new Response(null, { status: 404 }) : getRes);
+  const row = { name: "X", url: "https://example.org/x" };
+  assert.equal((await checkImage("https://cdn.example.org/a.jpg", row, mkf(new Response("x", { status: 206, headers: { "content-type": "image/jpeg" } })))).image, "https://cdn.example.org/a.jpg");
+  assert.match((await checkImage("https://cdn.example.org/a.jpg", row, mkf(new Response("no", { status: 404 })))).note, /no longer exists/);
+});

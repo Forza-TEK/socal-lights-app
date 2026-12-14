@@ -159,3 +159,18 @@ test("update call records last_attempt; work order shows it and skip_attempted_d
     const w7 = await wo("?skip_attempted_days=7"); assert.equal(w7.paging.events_to_confirm_total, 3); assert.equal(w7.paging.skip_attempted_days, 7);
   });
 });
+
+test("home display confirms without hours via hours_not_listed; other events cannot", async () => {
+  await run(async () => {
+    const { env, raw, add } = mk(); add("home1", { name: "Elm Street Home" }); add("show1");
+    raw.prepare("UPDATE events SET type='drive', address='12 Elm St, Riverside, CA 92501' WHERE id='home1'").run();
+    const nh = (id) => row(id, { shows: ["date", "place", "hours_not_listed"] });
+    assert.ok(checkUpdate(row("home1", { shows: ["date", "time", "place", "hours_not_listed"] }), TODAY).problems, "both is a contradiction");
+    const r = await call(env, { rows: [nh("home1"), nh("show1")] });
+    assert.equal(r.body.results[0].verdict, "applied");
+    assert.equal(state(raw, "home1").status, "confirmed");
+    assert.match(state(raw, "home1").hours, /Hours not listed/);
+    assert.equal(r.body.results[1].verdict, "rejected");
+    assert.equal(state(raw, "show1").status, "expected");
+  });
+});

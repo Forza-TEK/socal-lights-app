@@ -7,7 +7,7 @@ import { clean } from "./util.js";
 import { line } from "./fields.js";
 import { ptToday } from "./time.js";
 import { normalizeHours, freeFlagProblem } from "../../scripts/event-rules.mjs";
-import { cleanPageUrl, checkImage, publishingOn, SHOWS } from "./intake.js";
+import { cleanPageUrl, checkImage, publishingOn, isHomeRow, SHOWS, NO_HOURS, HOURS_NOT_LISTED } from "./intake.js";
 
 export const MAX_UPDATES = 8, UPDATE_PER_DAY = 600, BIG_SHIFT_DAYS = 60;
 export const UPDATE_FIELDS = ["id", "url", "shows", "evidence", "seen", "start", "end", "hours", "price", "free", "image_url", "cancelled"];
@@ -47,7 +47,9 @@ export function checkUpdate(r, today = ptToday()) {
   if (content || confirmOnly) {
     const needShows = ["start", "hours", "price"].some((k) => u[k] !== undefined) || confirmOnly; // a cancellation only needs the page and what it says
     const shows = Array.isArray(r.shows) ? r.shows.map(String) : [];
-    if (needShows) for (const s of SHOWS) if (!shows.includes(s)) p.push(`"shows" must list "${s}": only send what the event's own page states (date, time and place)`);
+    u.noHours = shows.includes(NO_HOURS); // a home display on an official map that lists no hours (checked against the event in processUpdates)
+    if (u.noHours && (shows.includes("time") || u.hours !== undefined)) p.push(`send no hours and no "time" in shows with "${NO_HOURS}" (they contradict each other)`);
+    if (needShows) for (const s of SHOWS) if (!shows.includes(s) && !(s === "time" && u.noHours)) p.push(`"shows" must list "${s}": only send what the event's own page states (date, time and place)`);
     if (u.evidence.length < 10) p.push("evidence must quote what the page says (10+ characters)");
     if (!isDate(u.seen) || u.seen > today || u.seen < monthsOut(today, -1)) p.push("seen must be the day you read the page (within the last month)");
   }
@@ -64,7 +66,7 @@ export async function processUpdates(env, rows, { dryRun = false, doFetch = fetc
   const ph = (n) => Array(n).fill("?").join(",");
   const events = {}, owned = new Set(), paid = new Set();
   if (ids.length) {
-    for (const e of (await env.DB.prepare(`SELECT id, name, start_date, end_date, hours, price, free, status, image, owner_photos FROM events WHERE id IN (${ph(ids.length)})`).bind(...ids).all()).results) events[e.id] = e;
+    for (const e of (await env.DB.prepare(`SELECT id, name, start_date, end_date, hours, price, free, status, image, owner_photos, type, address FROM events WHERE id IN (${ph(ids.length)})`).bind(...ids).all()).results) events[e.id] = e;
     for (const r of (await env.DB.prepare(`SELECT DISTINCT event_id FROM event_submissions WHERE event_id IN (${ph(ids.length)})`).bind(...ids).all()).results) owned.add(r.event_id);
     for (const r of (await env.DB.prepare(`SELECT DISTINCT event_id FROM feature_orders WHERE event_id IN (${ph(ids.length)}) AND status IN ('paid','held')`).bind(...ids).all()).results) paid.add(r.event_id);
   }
@@ -80,6 +82,10 @@ export async function processUpdates(env, rows, { dryRun = false, doFetch = fetc
     seen.add(u.id); res.name = ev.name;
     const before = SNAP(ev), after = { ...before };
     let kind = c.content ? "change" : "confirm", note = "";
+    if (u.noHours) {
+      if (!isHomeRow(ev)) { res.verdict = "rejected"; res.reasons = [`"${NO_HOURS}" is only for a home display: a street address with a number and type "drive" or "family"`]; continue; }
+      if (!before.hours || /check site/i.test(before.hours) || /^(tbd|tba|see site|varies)$/i.test(before.hours)) after.hours = HOURS_NOT_LISTED;
+    }
     if (u.start !== undefined) { after.start = u.start; after.end = u.end; }
     if (u.hours !== undefined) after.hours = u.hours;
     if (u.price !== undefined) { after.price = u.price; after.free = u.free; }
