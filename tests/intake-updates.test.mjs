@@ -159,3 +159,16 @@ test("update call records last_attempt; work order shows it and skip_attempted_d
     const w7 = await wo("?skip_attempted_days=7"); assert.equal(w7.paging.events_to_confirm_total, 3); assert.equal(w7.paging.skip_attempted_days, 7);
   });
 });
+
+test("hours_not_listed confirms a home display that has no hours on its official page; refused for other events or with hours", async () => {
+  await run(async () => {
+    const { env, raw, add } = mk(); add("h", { name: "4 Candlewind Court", hours: "" }); add("s");
+    raw.prepare("UPDATE events SET type='drive' WHERE id='h'").run();
+    const ok = await call(env, { rows: [row("h", { shows: ["date", "place", "hours_not_listed"] })] });
+    assert.equal(ok.body.results[0].verdict, "applied");
+    const st = state(raw, "h"); assert.equal(st.status, "confirmed"); assert.match(st.hours, /Hours not listed/);
+    const bad = await call(env, { rows: [row("s", { shows: ["date", "place", "hours_not_listed"] })] });
+    assert.equal(bad.body.results[0].verdict, "rejected"); assert.match(bad.body.results[0].reasons[0], /home display/);
+    assert.ok(checkUpdate(row("h", { shows: ["date", "place", "hours_not_listed"], hours: "6pm" }), TODAY).problems);
+  });
+});

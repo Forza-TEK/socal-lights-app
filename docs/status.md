@@ -1,5 +1,8 @@
 # Status
 
+### Update call accepts hours_not_listed for home displays (Dec 14)
+Grok asked (Dec 12 and 13 intake notes, item 6) to confirm home displays whose official page lists no hours, like Santee's Starlight Circle. `/api/intake/updates` now takes `shows: ["date","place","hours_not_listed"]` for `drive`/`family` events with a street address; real hours on the map are kept, empty or placeholder hours become "Hours not listed; best viewed after dusk". Test added. The other items in those two notes (stale env key, Imaginarium Fairplex takedown, confirm-list policy, photo hosts, thin categories) wait for Rey. Both requests stay `open`.
+
 ### Approve buttons inside the Edit windows (Dec 13)
 Owner: "I click on what's editing and there is no way to approve it." The house Edit window and the event Edit window had only Save and Cancel; approving lived only on the detail page / list. Now a house still waiting shows "Save and approve" (plus "Approve video" if it has a clip waiting) in its Edit window, and an event waiting for review shows "Save and publish" (publishes as expected, not confirmed). `public/admin/admin.js` `?v=20261213f`. Not seen in a browser; the admin is behind Access.
 
