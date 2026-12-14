@@ -2330,3 +2330,6 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 
 ## Handoff packs rebuilt for Claude Design and Motion (Dec 9)
 - Six zips (Run a contest in two parts) rebuilt from fresh captures of all 44 videos, computer and phone, all clean: sponsor phone fixed (recorder taps the first line of a wrapped link), demo "Past results" has a finished contest, demo dates moved to Dec 19 to 21 (add-event, feature, event-partner had gone stale). Narration approved by the owner. Live videos were replaced Dec 7 (PR 894) by the recorder's own versions; the designed versions replace them only after the owner approves.
+
+## 2026-12-14 (routine)
+- Photo check keeps cdn-cgi/image links that 404 from our Worker. Starlight Circle, library rows and Ring of Lights rows left for Rey.

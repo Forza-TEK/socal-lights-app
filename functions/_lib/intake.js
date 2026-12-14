@@ -170,7 +170,8 @@ export async function checkImage(raw, row, doFetch = fetch) {
     // some image CDNs (Terranea, Marriott) answer a HEAD or an unknown agent with 404 though the picture loads in a browser: look once more the way a browser does before calling it gone
     if (r.status === 404 || r.status === 410) { const g = await doFetch(u, { method: "GET", redirect: "manual", headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36", accept: "image/*,*/*;q=0.8", range: "bytes=0-0" }, signal: AbortSignal.timeout(3000) }); if (g.ok || g.status === 206) r = g; try { g.body && g.body.cancel && g.body.cancel(); } catch {} }
     if (r.status >= 300 && r.status < 400) { const to = r.headers.get("location") || ""; if (!/^https:\/\//i.test(new URL(to, u).href)) return { image: "", note: "image dropped: it redirects to a non-https address" }; }
-    else if (r.status === 404 || r.status === 410) return { image: "", note: "image dropped: the link no longer exists" };
+    // a cdn-cgi/image link on another Cloudflare zone cannot be fetched from our Worker (the zone refuses it) though browsers load it: cannot tell, keep it
+    else if ((r.status === 404 || r.status === 410) && !/^\/cdn-cgi\/image\//.test(x.pathname)) return { image: "", note: "image dropped: the link no longer exists" };
     else if (r.ok) { const t = (r.headers.get("content-type") || "").toLowerCase(); if (t && !/^image\//.test(t)) return { image: "", note: "image dropped: the link is not a picture" }; const n = Number(r.headers.get("content-length") || 0); if (n > 15 * 1024 * 1024) return { image: "", note: "image dropped: file is over 15 MB" }; }
   } catch { /* cannot tell: keep it */ }
   return { image: x.href };
