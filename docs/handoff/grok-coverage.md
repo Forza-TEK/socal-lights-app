@@ -90,6 +90,23 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Grok coverage update — 2026-12-14 (intake run + browser pass)
+
+### Results
+- **Intake run (live):** **181 published, 0 held, 0 duplicate, 1 rejected then re-sent with coordinates and published** (counted in the 181). Dry runs caught about 50 duplicates and 28 bad rows, fixed or dropped before sending.
+  - Sources: Eventbrite 135, Fever 17, San Dimas Holiday House Decorating Contest homes 11, LA County Library 8, RunSignup 6, Burbank library 1, Commerce city calendar 1, iTickets/iDriveSoCal 2.
+  - 160 of 181 with a photo; about 45 hospitality; 42 New Year's rows (27 NYE). Upcoming Christmas events 1,444 -> 1,583.
+  - Empty cities filled: **Calimesa**, **Fillmore**, **La Crescenta**, **La Verne**, **Midway City**, **San Dimas** (265 -> 259).
+  - Focus categories (count/min, before -> after): parade 13/60 -> 14/60; runs 59/90 -> 67/90; markets 36/60 -> 37/60; ice-snow 39/40 -> met; tree-lighting 17/40 -> 17/40; menorah 0/5.
+  - Updates: 2 Mission Viejo homes confirmed with `hours_not_listed`, 1 photo linked (A Jet Set Christmas!). Terranea and Ritz-Carlton photos still dropped at dry run; not sent live.
+- **Browser pass:** 28 focus items, 3 found / 11 not-found / 14 blocked. Nothing posted live; Starlight Circle confirm rejected at dry run (`hours_not_listed` needs type drive/family with a street address).
+
+### Sources checked & proposed additions
+- **New sources used:** Fever listing pages (LA, San Diego, Orange County; JSON-LD), La Verne Daily News holiday guide (`lavernedaily.org/sleigh/`, links the San Dimas contest map), Burbank Public Library Communico (`burbank.libnet.info/eeventcaldata`), RunSignup REST (`runsignup.com/Rest/races`), iDriveSoCal (`idrivesocal.com/events/`), Mission Viejo MVAC winners PDF.
+- **Parades:** Naples Island boat parade (Long Beach) is cancelled for 2026 (El Niño high tides).
+- **Proposed blocked-sites additions:** tixr.com, ra.co, posh.vip, candlelightexperience.com, yelp.com, palosverdesmagazine.com, monroviaca.gov, costamesaca.gov, runningintheusa.com (403); outlooknewspapers.com (429); palmspringslife.com (520); sandimasca.gov (404 on calendar/news); arroyogrande.org (connection failed).
+- **Blocked hosts:** 66 logged in `run-2026-12-14/browser-queue.json`.
+
 ## Grok coverage update — 2026-12-13 (intake run + browser pass)
 
 ### Results
