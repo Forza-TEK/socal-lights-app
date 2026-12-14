@@ -159,3 +159,20 @@ test("update call records last_attempt; work order shows it and skip_attempted_d
     const w7 = await wo("?skip_attempted_days=7"); assert.equal(w7.paging.events_to_confirm_total, 3); assert.equal(w7.paging.skip_attempted_days, 7);
   });
 });
+
+test("hours_not_listed confirms a home display without hours; refused for non-homes and with hours or time", async () => {
+  await run(async () => {
+    const { env, raw, add } = mk();
+    add("home1", { start: "2026-12-20", end: "2026-12-27" });
+    raw.prepare("UPDATE events SET type = 'drive' WHERE id = 'home1'").run();
+    add("show1", { start: "2026-12-20", end: "2026-12-27" });
+    const nh = (id, o = {}) => row(id, { shows: ["date", "place", "hours_not_listed"], ...o });
+    const r = (await call(env, { rows: [nh("home1"), nh("show1")] })).body.results;
+    assert.equal(r[0].verdict, "applied");
+    assert.equal(state(raw, "home1").status, "confirmed");
+    assert.equal(r[1].verdict, "rejected");
+    assert.match(r[1].reasons[0], /only for a home display/);
+    assert.ok(checkUpdate(nh("home1", { hours: "6pm" }), TODAY).problems);
+    assert.ok(checkUpdate(nh("home1", { shows: ["date", "time", "place", "hours_not_listed"] }), TODAY).problems);
+  });
+});
