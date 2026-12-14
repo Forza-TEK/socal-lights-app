@@ -168,7 +168,10 @@ export async function checkImage(raw, row, doFetch = fetch) {
   try { // one quick look: drop it only when the address clearly is not a picture (a page, or gone). A site that refuses our check (403, 429, timeouts) is kept: visitors' browsers can still load it, and the card falls back to a stock photo if not.
     const r = await doFetch(u, { method: "HEAD", redirect: "manual", headers: { "user-agent": "SoCalLights.app link check" }, signal: AbortSignal.timeout(3000) });
     if (r.status >= 300 && r.status < 400) { const to = r.headers.get("location") || ""; if (!/^https:\/\//i.test(new URL(to, u).href)) return { image: "", note: "image dropped: it redirects to a non-https address" }; }
-    else if (r.status === 404 || r.status === 410) return { image: "", note: "image dropped: the link no longer exists" };
+    else if (r.status === 404 || r.status === 410) { // some CDNs answer a HEAD or an unknown user agent with 404: look once more like a browser before saying it is gone
+      let g = null; try { g = await doFetch(u, { method: "GET", redirect: "manual", headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", range: "bytes=0-0", accept: "image/*" }, signal: AbortSignal.timeout(3000) }); } catch { /* cannot tell: keep it */ }
+      if (g && (g.status === 404 || g.status === 410)) return { image: "", note: "image dropped: the link no longer exists" };
+    }
     else if (r.ok) { const t = (r.headers.get("content-type") || "").toLowerCase(); if (t && !/^image\//.test(t)) return { image: "", note: "image dropped: the link is not a picture" }; const n = Number(r.headers.get("content-length") || 0); if (n > 15 * 1024 * 1024) return { image: "", note: "image dropped: file is over 15 MB" }; }
   } catch { /* cannot tell: keep it */ }
   return { image: x.href };

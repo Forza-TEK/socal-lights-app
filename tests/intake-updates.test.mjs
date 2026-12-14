@@ -11,7 +11,7 @@ const KEY = "test-intake-key-0123456789abcdef", NOW = "2026-11-15T20:00:00Z", TO
 const mk = (extra = {}) => {
   const { env, raw } = newEnv({ GROK_INTAKE_KEY: KEY, ...extra });
   const ev = raw.prepare("INSERT INTO events (id,name,county,city,type,start_date,end_date,status,free,price,hours,lat,lng,blurb,url,season,venue,address,image) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
-  const add = (id, o = {}) => ev.run(id, o.name || "Old Town Lights " + id, "Riverside", "Riverside", "show", o.start || "2026-12-05", o.end || "2026-12-05", o.status || "expected", o.free ?? 1, o.price || "Free", o.hours || "6pm–9pm; check site", 33.98, -117.37, "A holiday show.", "https://example.org/" + id, "christmas", "Venue", "100 Main St, Riverside, CA 92501", o.image === undefined ? null : o.image);
+  const add = (id, o = {}) => ev.run(id, o.name || "Old Town Lights " + id, "Riverside", "Riverside", o.type || "show", o.start || "2026-12-05", o.end || "2026-12-05", o.status || "expected", o.free ?? 1, o.price || "Free", o.hours ?? "6pm–9pm; check site", 33.98, -117.37, "A holiday show.", "https://example.org/" + id, "christmas", "Venue", o.address || "100 Main St, Riverside, CA 92501", o.image === undefined ? null : o.image);
   return { env, raw, add };
 };
 const call = (env, body, path = "updates", handler = updates, method = "POST", key = KEY) => handler({ request: new Request("https://socallights.app/api/intake/" + path, { method, headers: { "content-type": "application/json", ...(key ? { authorization: "Bearer " + key } : {}) }, body: method === "GET" ? undefined : JSON.stringify(body) }), env }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => ({})) }));
@@ -157,5 +157,18 @@ test("update call records last_attempt; work order shows it and skip_attempted_d
     assert.deepEqual(await ids("?skip_attempted_days=7"), ["chg", "never", "old"], "same and bad (unchanged, skipped today) are left out; chg changed so it stays; old was 14 days ago");
     assert.deepEqual(await ids("?skip_attempted_days=30"), ["chg", "never"], "old is left out within 30 days");
     const w7 = await wo("?skip_attempted_days=7"); assert.equal(w7.paging.events_to_confirm_total, 3); assert.equal(w7.paging.skip_attempted_days, 7);
+  });
+});
+
+test("hours_not_listed: confirms a home display with no hours; refused for other events and with hours", async () => {
+  await run(async () => {
+    const { env, raw, add } = mk(); add("home", { type: "drive", hours: "" }); add("show");
+    const r = row("home", { shows: ["date", "place", "hours_not_listed"] });
+    const d = await call(env, { rows: [r, row("show", { shows: ["date", "place", "hours_not_listed"] }), row("home", { shows: ["date", "place", "hours_not_listed"], hours: "6pm" })] });
+    assert.equal(d.body.results[0].verdict, "applied");
+    assert.equal(state(raw, "home").status, "confirmed");
+    assert.match(state(raw, "home").hours, /Hours not listed/);
+    assert.equal(d.body.results[1].verdict, "rejected");
+    assert.equal(d.body.results[2].verdict, "rejected");
   });
 });
