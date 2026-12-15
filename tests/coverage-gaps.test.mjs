@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { SEASONS } from "../public/seasons.js";
-import { CATEGORIES, activeSeasons } from "../scripts/coverage-categories.mjs";
+import { CATEGORIES, activeSeasons, categoryEnded } from "../scripts/coverage-categories.mjs";
 import { countCategory, statusOf, seasonReport, groupRanking, watchlistStatus, workOrder, formatReport, formatWorkOrder, loadWatchlist } from "../scripts/coverage-gaps.mjs";
 import { parseCities } from "../scripts/coverage-report.mjs";
 
@@ -104,4 +104,18 @@ test("--blocked lists the watchlist venues the bot cannot read, for the browser 
   const { formatBlocked, blockedVenues } = await import("../scripts/coverage-gaps.mjs"), w = loadWatchlist();
   assert.ok(blockedVenues(w).length >= 5); const t = formatBlocked(w); assert.match(t, /browser pass/); assert.match(t, /SeaWorld/);
   assert.match(readFileSync("docs/browser-pass.md", "utf8"), /coverage-gaps\.mjs --blocked/);
+});
+
+test("categories with an `until` date drop out of the reports once it has passed (until next summer)", () => {
+  const find = (s, id) => CATEGORIES[s].find((c) => c.id === id);
+  const names = (rep) => rep.flatMap((s) => s.categories.map((c) => c.id));
+  assert.ok(names(seasonReport([], "2026-12-10")).includes("menorah"));
+  for (const day of ["2026-12-15", "2027-01-03"]) {
+    const ids = names(seasonReport([], day));
+    for (const id of ["menorah", "tree-lighting", "thanksgiving"]) assert.ok(!ids.includes(id), `${id} is retired on ${day}`);
+    if (day < "2027") assert.ok(ids.includes("santa"), "other categories stay");
+  }
+  assert.ok(names(seasonReport([], "2026-11-20")).includes("thanksgiving"), "thanksgiving still counts before it ends");
+  assert.ok(categoryEnded(find("christmas", "tree-lighting"), "2026-12-14"));
+  assert.ok(!categoryEnded(find("christmas", "santa"), "2026-12-14"));
 });
