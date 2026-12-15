@@ -1,5 +1,8 @@
 # Status
 
+### Grok handoff, Dec 15 (season-end categories)
+Categories can carry `until` (MM-DD) in `scripts/coverage-categories.mjs`; menorah and tree-lighting end Dec 13, thanksgiving Nov 30, so they leave `thin_categories` and the coverage report until next summer (check dates yearly). Migration 0322 swaps the Rosemead sleigh-rides link to the 2026 release. Note: docs/handoff/to-grok/2026-12-15-season-end-categories.md.
+
 ### Grok handoff asks, Dec 12-13 (Dec 13)
 `/api/intake/updates` accepts `hours_not_listed` for home displays; the intake photo check retries a 404 with a browser-style GET; `events_to_confirm` leaves out events starting more than 60 days out; tree-lighting minimum 150 to 40, menorah 25 to 5. Left for Rey: the stale `GROK_INTAKE_KEY` in Grok's box, whether to remove Imaginarium Fairplex, a URL-only update. Note for Grok: `docs/handoff/to-grok/2026-12-13-intake-asks-answered.md`. Older `Status: open` intake logs from Nov 17 to Dec 7 were not re-worked.
 
