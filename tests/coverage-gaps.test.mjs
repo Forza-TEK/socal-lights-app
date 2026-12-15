@@ -105,3 +105,12 @@ test("--blocked lists the watchlist venues the bot cannot read, for the browser 
   assert.ok(blockedVenues(w).length >= 5); const t = formatBlocked(w); assert.match(t, /browser pass/); assert.match(t, /SeaWorld/);
   assert.match(readFileSync("docs/browser-pass.md", "utf8"), /coverage-gaps\.mjs --blocked/);
 });
+
+test("categories that are over for the year drop out of the report, and return in October", () => {
+  const ids = (today) => seasonReport([], today, ["christmas"])[0].categories.map((c) => c.id);
+  assert.ok(ids("2026-12-10").includes("menorah") && ids("2026-12-10").includes("tree-lighting"));
+  assert.ok(!ids("2026-12-15").includes("menorah") && !ids("2026-12-15").includes("tree-lighting"));
+  assert.ok(ids("2026-12-15").includes("santa"), "other categories stay");
+  assert.ok(!ids("2027-01-03").includes("tree-lighting"), "and stay out in January");
+  assert.ok(ids("2026-11-14").includes("menorah"), "back in the lead-in");
+});

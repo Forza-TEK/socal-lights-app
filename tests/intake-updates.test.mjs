@@ -159,3 +159,14 @@ test("update call records last_attempt; work order shows it and skip_attempted_d
     const w7 = await wo("?skip_attempted_days=7"); assert.equal(w7.paging.events_to_confirm_total, 3); assert.equal(w7.paging.skip_attempted_days, 7);
   });
 });
+
+test("confirming a home display whose page lists no hours: hours_not_listed stands in for time", async () => {
+  await run(async () => {
+    const { env, raw, add } = mk(); add("a");
+    const ok = await call(env, { rows: [row("a", { shows: ["date", "place", "hours_not_listed"], evidence: "Starlight Circle: no parking Nov 30 to Jan 4, Santee." })] });
+    assert.equal(ok.body.results[0].verdict, "applied"); assert.equal(state(raw, "a").status, "confirmed");
+    assert.ok(checkUpdate(row("a", { shows: ["date", "place", "time", "hours_not_listed"] }), TODAY).problems, "not both");
+    assert.ok(checkUpdate(row("a", { hours: "6pm–9pm", shows: ["date", "place", "hours_not_listed"] }), TODAY).problems, "not with hours");
+    assert.ok(checkUpdate(row("a", { shows: ["date", "place"] }), TODAY).problems, "still needs time or the marker");
+  });
+});

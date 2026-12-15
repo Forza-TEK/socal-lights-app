@@ -7,7 +7,7 @@ import { clean } from "./util.js";
 import { line } from "./fields.js";
 import { ptToday } from "./time.js";
 import { normalizeHours, freeFlagProblem } from "../../scripts/event-rules.mjs";
-import { cleanPageUrl, checkImage, publishingOn, SHOWS } from "./intake.js";
+import { cleanPageUrl, checkImage, publishingOn, SHOWS, NO_HOURS } from "./intake.js";
 
 export const MAX_UPDATES = 8, UPDATE_PER_DAY = 600, BIG_SHIFT_DAYS = 60;
 export const UPDATE_FIELDS = ["id", "url", "shows", "evidence", "seen", "start", "end", "hours", "price", "free", "image_url", "cancelled"];
@@ -47,7 +47,10 @@ export function checkUpdate(r, today = ptToday()) {
   if (content || confirmOnly) {
     const needShows = ["start", "hours", "price"].some((k) => u[k] !== undefined) || confirmOnly; // a cancellation only needs the page and what it says
     const shows = Array.isArray(r.shows) ? r.shows.map(String) : [];
-    if (needShows) for (const s of SHOWS) if (!shows.includes(s)) p.push(`"shows" must list "${s}": only send what the event's own page states (date, time and place)`);
+    // a home display whose official page lists no hours: "hours_not_listed" stands in for "time" (and no hours are sent), like new home rows
+    const noHours = shows.includes(NO_HOURS);
+    if (noHours && (shows.includes("time") || u.hours !== undefined)) p.push(`"${NO_HOURS}" cannot be combined with "time" or with hours`);
+    if (needShows) for (const s of SHOWS) if (!shows.includes(s) && !(s === "time" && noHours)) p.push(`"shows" must list "${s}": only send what the event's own page states (date, time and place)`);
     if (u.evidence.length < 10) p.push("evidence must quote what the page says (10+ characters)");
     if (!isDate(u.seen) || u.seen > today || u.seen < monthsOut(today, -1)) p.push("seen must be the day you read the page (within the last month)");
   }

@@ -1,5 +1,8 @@
 # Status
 
+### Grok handoff: confirm with no hours, retire finished categories (Dec 15)
+From Grok's Dec 12/13 requests: `/api/intake/updates` now takes `hours_not_listed` in place of `time` on confirm rows (no hours sent), and the work order drops `thanksgiving` (after Nov 30), `menorah` (after Dec 12) and `tree-lighting` (after Dec 13) until Oct 1. Tests added. Left open for Rey/Grok: URL swap without confirming, Eventbrite photo checker, stale `GROK_INTAKE_KEY` in Grok's box, Imaginarium Fairplex (Pomona) listing check. Note to Grok: `docs/handoff/to-grok/2026-12-15-confirm-no-hours-and-retired-categories.md`.
+
 ### Approve buttons inside the Edit windows (Dec 13)
 Owner: "I click on what's editing and there is no way to approve it." The house Edit window and the event Edit window had only Save and Cancel; approving lived only on the detail page / list. Now a house still waiting shows "Save and approve" (plus "Approve video" if it has a clip waiting) in its Edit window, and an event waiting for review shows "Save and publish" (publishes as expected, not confirmed). `public/admin/admin.js` `?v=20261213f`. Not seen in a browser; the admin is behind Access.
 
