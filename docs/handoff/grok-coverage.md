@@ -90,6 +90,38 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Grok coverage update — 2026-12-15 (intake run + browser pass)
+
+### Totals
+New events live: 79 published, 6 duplicate, 0 held, 0 rejected (dry-run rejects were fixed before the live send). Updates: 14 photos applied. No confirms were sent.
+
+### Focus (rotated from Dec 14)
+Parades and boat-parade viewings, plus NYE/hospitality, came from new parent sources: CVB calendars (Visit Newport Beach), chamber and downtown WP event feeds, and the SD County Library. Eventbrite was re-run with rotated keywords (boat parade, tree lighting ceremony, NYE countdown, first day, polar bear plunge, Christmas brunch).
+- Parade: 14 → 19 (min 60, THIN). Newport Beach Christmas Boat Parade cruises and viewings for Dec 15–20, Maritime Museum of San Diego Parade of Lights viewing and dinner (Dec 20).
+- Tree-lighting: 16 → 16 (min 40). The season's lightings are past.
+- Markets: 37 → 38. Runs: 65 → 68. Menorah 0/5: Hanukkah ended Dec 12. Thanksgiving 1/30: out of season.
+- NYE share: 14 NYE rows (SLO Symphony, Electric Shakedown SLO, Orla/Regent Santa Monica, Harbor Breeze Long Beach cruise, Newport NYE cruise and Mayor's Table, 7 Eventbrite parties, 4S Ranch Noon Year's Eve) plus 2 New Year's Day cruises.
+
+### Cities filled (were in cities_without_events)
+- **4S Ranch:** Holiday card, letter writing and gift wrap station (Dec 16) and Noon Year's Eve (Dec 31) at 4S Ranch Library, via the SDCL BiblioCommons feed.
+- **Arroyo Grande:** Santa at Heritage House and Gardens (through Dec 22), via christmasagvillage.com.
+Empty cities: 259 before, 257 after. Web checks of Norco, Wrightwood, Orcutt, Templeton, Running Springs, Hacienda Heights, Huntington Park and Santa Ynez found only events dated on or before Dec 13 (or no fixed location).
+
+### Sources checked
+- Visit Newport Beach events: 36 rows sent, 30 published, 6 duplicate.
+- Eventbrite rotated keywords (6186 jobs, 1737 in-window): 30 published.
+- WP Tribe events REST (229 chamber, CVB and downtown domains probed, 13 answered): 13 published (Crestline and Lake Arrowhead Santa's Workshops; SLO Nutcracker, Messiah, Symphony NYE and Electric Shakedown; Cayucos wreath class; Santa Monica Pier Holiday Cheer, Nutcracker Brunch, Hot Sardines, Christmas Day and NYE at Orla; Harbor Breeze NYE).
+- SDCL BiblioCommons: 1,180 events; 3 sent (4S Ranch ×2, Fallbrook Holiday Glow).
+- CivicPlus RSS (~210 domains): 1 new (Moorpark Holiday at the Heights Santa's Workshop, Dec 16). The rest were already on the map.
+- SB County Library: only non-holiday winter programs, so nothing sent.
+- Photo pass: 142 of 624 photo rows had candidates. 14 applied; the rest were dropped (aggregator images, logos, text cards, stock, illustrations).
+
+### Hospitality / hotel-resort
+10 hospitality rows (Regent Santa Monica/Orla ×3, Balboa Bay Resort viewing, Mayor's Table tea and NYE soirée, Newport dinner cruises, and others).
+
+### Browser pass
+18 focus items, 12 found / 4 not-found / 5 blocked. 6 new events published (Marina Park Family Fun Night, Long Beach Santa's Village & Toy Swap, Harborside / Billy's at the Beach / The Winery boat parade viewings, Bodega NYE). 4 updates applied (Rosemead sleigh rides, Disneyland NYE and OC Winter Fest NYE confirmed; L.A. County Holiday Celebration moved to Dec 20). Plus hours corrections. Public events list: 2,963.
+
 ## Grok coverage update — 2026-12-14 (intake run + browser pass)
 
 ### Results
