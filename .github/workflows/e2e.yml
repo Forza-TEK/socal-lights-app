@@ -15,6 +15,10 @@ on:
   schedule:
     - cron: "23 15 * * MON"   # weekly, Monday 15:23 UTC (not on the hour; named weekday: numeric weekdays are off by one in Cloudflare cron, see docs/status.md F-27)
   workflow_dispatch:
+  pull_request:   # also on a PR that edits this workflow or the scripts, so a fix can be seen before it is merged
+    paths:
+      - ".github/workflows/e2e.yml"
+      - "tests/e2e/**"
 permissions:
   contents: read
 concurrency:
