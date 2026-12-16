@@ -90,6 +90,41 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Coverage update — 2026-12-16 (Grok sweep)
+
+New rows sent: 115 (90 published, 25 duplicate, 0 held, 0 rejected). Updates: 1 correction applied (hbcruise dates), 0 confirms, 0 photos.
+
+Empty cities: 261 at start → 258 after (work-order re-fetch). First events added in Orcutt (Christmas at The Stockyard), Santa Ynez (NYE at The Maverick Saloon) and Coto de Caza (Winter Solstice Meditation Hike, Thomas F. Riley Wilderness Park).
+
+Focus categories (start → after):
+
+- parade 21→23 /60 (THIN; still the thinnest by far)
+- ice-snow 38→40+ /40 (reached its minimum and dropped off thin_categories)
+- markets 38→39 /60
+- runs 67→68 /90
+
+Share for NYE and New Year's Day: 21 nye rows plus 1 New Year's Day brunch cruise. Home displays: 29 (Glendora 2026 contest winners, with no hours, per Rey's Dec 10 rule). Hospitality pass: about 37 published rows at bars, hotels, wineries, breweries and cruises.
+
+Parent sources checked today:
+
+- Eventbrite search ld+json, using empty-city and category keywords (parade, ice/snow, NYE, first-day hike, market): 54 sent.
+- my805tix.com (SLO and north Santa Barbara County ticketing): 127 events scanned, 12 published. New parent source.
+- WP Tribe REST on the chamber/visitor-bureau list (from 12-15): 5 Long Beach rows. oldtownsandiego.org returned bad JSON.
+- City of Glendora "2026 Holiday Home Decorating Contest Winners" (News article Dec 14, plus its ArcGIS StoryMap 70004944a74a4e408e88534e9133f20c): 29 homes published.
+- christmasboatparade.com/viewing-restaurants (13 Dine & Watch restaurants): all came back duplicate (already sent 12-15).
+- philharmonicsociety.org Huntington Harbour Cruise of Lights: date correction applied.
+- LA County Parks "Holiday in the Park" (Dec 16–19): all already mapped. Sorensen Park came back duplicate.
+- Buena Park Holiday Home Decorating Contest page: still the 2025 winners. Skipped.
+- Upland "Home for the Holidays" contest: no winners yet (judging TBA).
+- Temecula Valley holiday lights guide (PDF): Temecula, Murrieta and Menifee homes already mapped.
+- Naples Island boat parade: canceled for 2026. Mission Bay boat parade (Dec 12): past.
+- snow-valley.com fetch returned 000. tustinca.org got HTTP 502 (Santa Sleigh calendar).
+
+Suggested watchlist additions: my805tix.com (SLO/SB County ticketing; its event pages list date, time and venue), the City of Glendora contest StoryMap pattern (other cities' ArcGIS StoryMaps parse the same way), bigbearsnowplay.com (season dates pending).
+
+### Browser pass
+22 result objects, 10 found / 3 not-found / 9 blocked. 2 new events published (Jingle Belle Family Cruise with Santa on Mission Bay; Redondo Beach PD Santa Sleigh Route 18, Dec 17). Redondo Route 17 (Dec 16) was rejected in dry run because the intake geocoder couldn't find Avenue G & Palos Verdes Blvd. 2 updates applied (Snoopy House confirmed; Monrovia carriage rides confirmed with hours and price corrected). Torrance and Tustin Santa routes skipped (no start point), Big Bear Snow Play skipped (no season dates). Public events list: 2,619.
+
 ## Grok coverage update — 2026-12-15 (intake run + browser pass)
 
 ### Totals
