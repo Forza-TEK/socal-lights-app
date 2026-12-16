@@ -179,7 +179,26 @@ def ferry():
     for i,(x,y,k) in enumerate([(950,345,16),(920,310,22),(875,280,28)]): s+=C(x,y,k,'#dbe6f5','opacity=".22" style="filter:blur(5px)"')
     for y,x1,x2 in [(652,600,1200),(672,660,1130),(696,720,1040)]: s+=L(x1,y,x2,y,'#ffd98a',3,'opacity=".3"')
     return s
-V=[('NEWID','ferry',ferry,['Night','Ferry'],'Guided Sleep Meditation','Ocean Waves'),
+def garden():
+    s=sky('#08122e','#223a6b','#7d97c2')+stars(140,61,300)+moon(1130,120,40)
+    r=random.Random(62)
+    for x in range(0,1320,58): s+=pine(x+r.uniform(-15,15),440+r.uniform(-20,15),r.uniform(90,150),'#152a4e')
+    s+=R(0,420,1280,120,'#3d4a66')
+    for y in range(440,540,24):
+        for x in range(-40,1300,74): s+=R(x+(y//24%2)*37,y,70,20,'#4a5876','rx="4"')
+    s+=R(0,406,1280,22,'#eef5ff','rx="11"')
+    s+=P('M0,530 C300,500 600,560 900,525 C1100,505 1200,540 1280,530 L1280,720 L0,720 Z','#dfeaf7')
+    s+=P('M640,720 C700,650 800,610 880,560 L950,560 C900,620 870,660 880,720 Z','#b9cbe4')
+    s+='<defs>'+rad('gw','#ffbd62',.75)+'</defs>'+E(1040,450,300,260,'url(#gw)')
+    s+=R(940,380,220,180,'#4a2c1c')+P('M905,390 Q1050,230 1195,390 Z','#eef5ff')
+    for x in (962,1070): s+=R(x,420,68,80,'#ffcb6b','rx="30"')+L(x+34,420,x+34,500,'#4a2c1c',6)
+    s+=R(1028,505,44,55,'#2a180f','rx="6"')
+    s+=L(760,380,760,610,'#10182c',14)+R(736,322,48,62,'#ffe09a','rx="10"')+P('M726,326 L760,296 L794,326 Z','#10182c')+C(760,353,150,'url(#gw)')+E(760,612,34,10,'#10182c')
+    s+=P('M620,560 q-8,-110 4,-170 m-2,70 l-46,-52 m46,20 l44,-60 m-44,110 l-60,-20','none','stroke="#1a1a2e" stroke-width="12" stroke-linecap="round"')
+    for x,y in [(578,405),(666,378),(562,438),(624,386)]: s+=E(x,y,22,8,'#eef5ff')
+    return s+snow(63,420)
+V=[('NEWID','garden',garden,['Snowy','Garden'],'Guided Sleep Meditation','Soft Snow'),
+('eAcvRgu5kvo','ferry',ferry,['Night','Ferry'],'Guided Sleep Meditation','Ocean Waves'),
 ('AZv8aECYZrY','porch',porch,['Porch','Rain'],'Guided Sleep Meditation','Gentle Rain'),
 ('D6mtZDLhxvo','train',nighttrain,['Last Train','Through Snow'],'Guided Sleep Story','Soft Snow'),
 ('euiEeLb0fbY','tide',tide,['Set It','Down'],'Guided Sleep Meditation','Ocean Waves'),
@@ -201,7 +220,7 @@ def page(v,square):
 <div class="a" style="left:66px;top:{210+int(size*2.1)}px;font:600 38px Lora;text-shadow:0 3px 12px #000">{kind}<br><span style="font:400 31px Lora;opacity:.85">{amb}</span></div>
 <div class="a" style="left:66px;bottom:36px;font:600 24px Lora;letter-spacing:5px;opacity:.9">RELAXATION MEDITATION</div>'''
     size=min(190,int(1500/max(len(l) for l in lines)))
-    return f'''<style>{CSS}</style><div class="a" style="left:0;top:0;width:1400px;height:1400px;overflow:hidden"><svg width="1400" height="1400" viewBox="{ {'quietsea':500,'cabin':520,'greenhouse':540,'lighthouse':520,'library':530,'switchoff':540,'tide':520,'snowfall':540,'train':300,'porch':520,'ferry':520}[key] } 0 720 720">{art}</svg></div>
+    return f'''<style>{CSS}</style><div class="a" style="left:0;top:0;width:1400px;height:1400px;overflow:hidden"><svg width="1400" height="1400" viewBox="{ {'quietsea':500,'cabin':520,'greenhouse':540,'lighthouse':520,'library':530,'switchoff':540,'tide':520,'snowfall':540,'train':300,'porch':520,'ferry':520,'garden':520}[key] } 0 720 720">{art}</svg></div>
 <div class="a" style="left:0;top:0;width:1400px;height:1400px;background:linear-gradient(#030615e6,#03061573 36%,transparent 55%,transparent 82%,#030615cc)"></div>
 <div class="a" style="left:0;width:1400px;top:70px;text-align:center;font:700 {size}px/1.05 Lora;text-shadow:0 6px 30px #000c">{lines[0]}<br><span style="color:#ffe3a6">{lines[1]}</span></div>
 <div class="a" style="left:0;width:1400px;bottom:140px;text-align:center"><span style="background:#ffd479;color:#14182e;font:700 56px Lora;padding:14px 40px;border-radius:60px">1 HOUR SLEEP</span></div>
