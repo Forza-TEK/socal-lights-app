@@ -90,6 +90,33 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Coverage update — 2026-12-17 (Grok sweep)
+
+New rows sent live: 71 (70 published, 1 duplicate, 0 held, 0 rejected). Before the live sends, dry runs caught 7 more duplicates and fixed 4 rows that used the invalid type "market". Updates: 0 confirms, 0 corrections, 0 photos. The one photo that passed the checks was a text flyer, so it was dropped.
+
+Empty cities: 267 at start → 264 after (work-order re-fetch). First events added in Shafter (Lotería Night with Santa & Mrs. Claus, La Imperial), Laguna Woods (Boxing Day Boogie ugly-sweater dance) and Spring Valley (Midnight Hour NYE Worship Night).
+
+Focus categories (start → after):
+- parade 22→24 /60 (THIN): San Gabriel Santa Fire Engine Tour x2 and the Newport Beach Boat Parade cruise.
+- markets 36→42 /60 (LOW): Sunshine Makers, Procrastinator's, Gift & Thrift NoHo, Etsy Guild Montebello and Valencia, Great Misfit Night Market.
+- runs 65→67 /90 (LOW).
+
+NYE / New Year share: 16 newyear rows (hotels, bars, wineries, a church, Moorpark Noon Year). Home displays: 14 (Arcadia Beautiful Commission 2026 Holiday Decoration Award winners). Hospitality: about 18 rows (Temecula wineries, Old World Village, bars, cruises).
+
+Parent sources checked today:
+- Eventbrite search ld+json (1,800 in-window, 643 rows parsed): 35 published.
+- arcadiaca.gov arcadia_beautiful_commission.php: 14 homes.
+- events.oldworldhb.com (WP Tribe): 8 Old World Village HB rows. New parent source.
+- temeculawines.org events (TVWA calendar, 41 seasonal events): 4 published; the rest were already mapped. New parent source.
+- WP Tribe REST list: 1 (The 4th Horseman, DTLB). oldtownsandiego.org returned bad JSON again.
+- CivicPlus RSS: 2 Moorpark rows (48 domains returned 403, 38 returned 000).
+- City pages: Culver City PD Santa's Sleigh (4 stops) and San Gabriel Fire Engine Tour (2).
+- my805tix: nothing new. RunSignup: only rows already sent, or no place listed.
+- Buena Park contest page still shows the 2025 winners. Chula Vista calendar returned 403, outerspatial returned 429, ojaivalleynews returned 429.
+
+### Browser pass
+40 result objects (7 new leads, 6 confirms, 27 photos): 22 found, 9 not-found, 6 past, 3 blocked. 4 new events published (Season of Light at Mt. SAC Randall Planetarium, which filled Walnut; Snowflake Studio at Casa Casillas, Chula Vista; NYE at Four Seasons Los Angeles; Bad Santa Uncorked at Miramonte Winery). First Day Hike to Glider Point came back duplicate of the mapped Chino Hills State Park first hike. 13 photos applied, 0 confirms. Public events list: 2,462. Empty cities after the browser pass: 263. Focus after the browser pass: parade 24/60 (THIN), markets 42/60 (LOW), runs 67/90 (LOW).
+
 ## Coverage update — 2026-12-16 (Grok sweep)
 
 New rows sent: 115 (90 published, 25 duplicate, 0 held, 0 rejected). Updates: 1 correction applied (hbcruise dates), 0 confirms, 0 photos.
