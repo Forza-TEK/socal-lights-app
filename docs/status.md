@@ -1,5 +1,8 @@
 # Status
 
+### Tutorials updated for Dec 7-17 changes: vote and team (Dec 17)
+Checked all 44 tutorial scripts against every user-visible change since the Dec 7 recording. Only two needed new recordings: `vote` (new step: the contest page's Visit the homes card now has All homes / Choose homes, plus Winners only once a contest has winners, PR 962) and `team` (new step: the organizer's Judges tab has a Choose homes button per judge, PR 919). Both remade as computer and phone videos (Kokoro `af_heart`, same pipeline). Not re-recorded: the route-start change (PR 960) because the on-screen copy still says "each route starts where the last one ended", and the video-approval change (PR 945) because no tutorial mentions video approval. Recorded against the Choose homes fix (chosen homes were struck through like visited ones; separate PR). Videos shrunk with `shrink.sh`.
+
 ### Contest routes: choose which homes to route to (Dec 17)
 The Covina organizer could not route to just the winners: the contest page's "Visit the homes" split every home into routes of 9 that could not be changed. Now it has three buttons: All homes (as before), Winners only (announced awards, plus homes the organizer named "WINNER - ..."), and Choose homes (tick any homes; the routes are rebuilt from only those, with "Pick the winners" and "Clear" shortcuts). Routes are still split into 9 or fewer. `public/tour.js`, `contest.html`, `routes.css`; `tour.js?v=20261217b`, `routes.css?v=20261217b`, `app.js?v=20261217b`. The map's "Route these" sheet is unchanged. First-screen budget raised 462000 to 466000 (tour.js is preloaded). Not seen on a phone.
 ### Grok handoff, Dec 17 (market type, blocked hosts)
