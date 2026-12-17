@@ -44,3 +44,4 @@
 .legl input[type=checkbox]{width:28px;height:28px}
 .tfilter{display:flex;flex-wrap:wrap;gap:6px}.tfilter .btn[aria-pressed="true"]{background:var(--btn,#1f6f4a);color:var(--btn-ink,#fff);border-color:var(--btn,#1f6f4a)}
 .tpick .legl label{cursor:pointer}.tpick .legh{flex-wrap:wrap;gap:6px 10px}
+.tpick .legl input:checked~.tn b{text-decoration:none;color:inherit}
