@@ -3,24 +3,23 @@
 import json, subprocess, sys, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 W, H, FPS = 1920, 1080, 30
-OUT = "2026-12-10-this-weekend-dec11-13.mp4"
-DATES = "Fri Dec 11 to Sun Dec 13"
-INTRO = "This weekend in Soh Cal: boat parades, holiday lights, and a village with snow. Here are six real events from Soh Cal Lights."
+OUT = "2026-12-17-this-weekend-dec18-20.mp4"
+DATES = "Fri Dec 18 to Sun Dec 20"
+INTRO = "This weekend in Soh Cal: a mission lit for the holidays, boat parade nights, and Santa. Here are six real events from Soh Cal Lights."
 OUTRO = "Find hours, directions, and many more on Soh Cal Lights. Get it free on the App Store, or use any web browser at soh cal lights dot app."
-# (frame, short name, title lines, city, [info lines], narration)
 EV = [
- ("dp", "Dana Point Boat Parade", ["Dana Point Boat", "Parade of Lights"], "Dana Point", ["Fri to Sun, Dec 11-13", "Evenings  ·  Free to watch"],
-  "First, the Dana Point Boat Parade of Lights. It runs Friday through Sunday evenings, and it is free to watch from the harbor."),
- ("hh", "Heritage Hill Holiday Lights", ["Heritage Hill", "Holiday Lights"], "Lake Forest", ["Fri to Sun, Dec 11-13", "5 to 9 PM  ·  Free"],
-  "In Lake Forest, Heritage Hill Historical Park lights up its historic buildings, Friday through Sunday, five to nine P M, with free entry and parking."),
- ("ln", "Laguna Niguel Holiday Parade", ["Laguna Niguel", "Holiday Parade"], "Laguna Niguel", ["Saturday only, Dec 12", "10 AM  ·  Free"],
-  "Saturday only, the Laguna Niguel Holiday Parade rolls down Crown Valley Parkway at ten in the morning. It is free."),
- ("sw", "Sawdust Winter Fantasy", ["Sawdust", "Winter Fantasy"], "Laguna Beach", ["Fri to Sun, 11 AM to 7 PM", "Closed Mon to Thu  ·  Thru Dec 20", "Adults $12.50"],
-  "In Laguna Beach, Sawdust Winter Fantasy has artist booths, snow, and Santa. It is open Fridays through Sundays, eleven to seven, and adult tickets are twelve fifty."),
- ("hb", "Huntington Harbour Boat Parade", ["Huntington Harbour", "Boat Parade"], "Huntington Beach", ["Sat and Sun, Dec 12-13", "5 to 8 PM  ·  Free"],
-  "In Huntington Beach, the Huntington Harbour Boat Parade goes Saturday and Sunday, five to eight P M. Watch free from the island beaches or Seabridge Park."),
- ("sd", "San Diego Bay Parade of Lights", ["San Diego Bay", "Parade of Lights"], "San Diego", ["Sunday, Dec 13 from 5:30 PM", "Again Sunday, Dec 20  ·  Free"],
-  "And on Sunday, the San Diego Bay Parade of Lights starts at five thirty, with more than eighty lit boats. It is free, and it returns December twentieth."),
+ ("capo", "Capistrano Lights", ["Capistrano", "Lights"], "San Juan Capistrano", ["Opens Friday, Dec 18", "Light show 5:05  ·  Tree 6:15 PM", "Adults $23 online"],
+  "First, Capistrano Lights opens Friday at Mission San Juan Capistrano, with a digital light show and a tree lighting each evening. Adult tickets are twenty three dollars online."),
+ ("mv", "Santa's Workshop", ["Santa's Workshop", "at Santa's Village"], "Mission Viejo", ["Sat and Sun only, Dec 19-20", "6 to 8 PM  ·  Free", "Last weekend"],
+  "In Mission Viejo, Santa's Workshop at the Civic Center has free photos with Santa, Saturday and Sunday from six to eight P M. It is the last weekend."),
+ ("bf", "Brown Family Lights", ["Brown Family", "Lights"], "Rancho Santa Margarita", ["Every night  ·  Free", "5:30 to 9 PM Fri, to 10 PM Sat and Sun", "Music on FM 88.3"],
+  "In Rancho Santa Margarita, Brown Family Lights syncs more than forty thousand lights to music on F M eighty eight point three. It is free every night, until ten on Saturday and Sunday."),
+ ("nb", "Newport Beach Boat Parade", ["Newport Beach", "Boat Parade"], "Newport Beach", ["Fri to Sun, Dec 18-20", "From about 6:30 PM  ·  Free", "Final three nights"],
+  "The Newport Beach Christmas Boat Parade has its final three nights, Friday through Sunday, starting about six thirty. Marina Park is the biggest public viewing area."),
+ ("sw", "Sawdust Winter Fantasy", ["Sawdust", "Winter Fantasy"], "Laguna Beach", ["Fri to Sun, 11 AM to 7 PM", "Final weekend", "Adults $12.50"],
+  "In Laguna Beach, Sawdust Winter Fantasy wraps up this weekend, with artist booths, snow, and Santa. It is open eleven to seven, and adult tickets are twelve fifty."),
+ ("lp", "Las Posadas, Old Town", ["Las Posadas", "in Old Town"], "San Diego", ["Saturday only, Dec 19", "Starts 4 PM  ·  Free"],
+  "And Saturday in Old Town San Diego, Las Posadas is a free candlelit procession with live music, starting at four P M."),
 ]
 SENT = [INTRO] + [e[5] for e in EV] + [OUTRO]
 if sys.argv[1] == "narr":
@@ -29,7 +28,7 @@ if sys.argv[1] == "narr":
     out, times, t, sr = [np.zeros(12000)], [], 0.5, 24000
     for s in SENT:
         ph = k.tokenizer.phonemize(s, "en-us").replace("sˈoʊ kˈæl", "sˈoʊkæl")
-        a, sr = k.create(ph, voice="am_michael", speed=1.0, lang="en-us", is_phonemes=True)
+        a, sr = k.create(ph, voice="am_michael", speed=1.07, lang="en-us", is_phonemes=True)
         times.append([round(t, 2), round(t + len(a) / sr, 2)]); out += [a, np.zeros(int(0.6 * sr))]; t += len(a) / sr + 0.6
     sf.write("narr.wav", np.concatenate(out), sr); json.dump(times, open("timings.json", "w")); print(times); sys.exit()
 T = json.load(open("timings.json"))
@@ -70,7 +69,7 @@ def scene(i, t):
     a = APP[key].resize((zw, zh), Image.BICUBIC).crop((x0, y0, x0 + PW_, y0 + PH_))
     m = Image.new("L", (PW_, PH_), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, PW_, PH_), 40, fill=255)
     px, py = 1230, 30; img.paste(a, (px, py), m); d.rounded_rectangle((px - 3, py - 3, px + PW_ + 3, py + PH_ + 3), 43, outline=(120, 124, 160), width=3)
-    d.text((100, 70), "This Weekend in SoCal  ·  Dec 11-13", font=FM(34), fill=GOLD)
+    d.text((100, 70), "This Weekend in SoCal  ·  Dec 18-20", font=FM(34), fill=GOLD)
     d.rounded_rectangle((100, 190, 250, 262), 36, fill=GOLD); center(d, f"{i} of {len(EV)}", 202, F(34), (30, 20, 0), 175)
     y = 300
     for ln in title: d.text((96, y), ln, font=F(94), fill=WHITE); y += 112
