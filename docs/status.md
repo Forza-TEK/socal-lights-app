@@ -1,5 +1,8 @@
 # Status
 
+### Route 2+ now gets the GO button in Apple Maps (Dec 17)
+Owner's screenshots: route 1 opened with My Location and a GO button; later routes opened from a fixed pin ("52 Sansovino", the end of the previous route) and showed only Steps. Apple Maps shows GO only when the route starts at the phone's location. Cause: `public/tour.js` gave routes 2+ an explicit start at the last stop of the previous route. They now start from where the phone is (you are at the end of the last route by then); the heading says "from where you are (after route N)". `tour.js?v=20261217a`, `app.js?v=20261217a`. Not seen on a phone. Trade-off: planning route 3 while still at home now starts from home, not from the end of route 2.
+
 ### Grok handoff, Dec 15 (season-end categories)
 Categories can carry `until` (MM-DD) in `scripts/coverage-categories.mjs`; menorah and tree-lighting end Dec 13, thanksgiving Nov 30, so they leave `thin_categories` and the coverage report until next summer (check dates yearly). Migration 0322 swaps the Rosemead sleigh-rides link to the 2026 release. Note: docs/handoff/to-grok/2026-12-15-season-end-categories.md.
 
