@@ -71,3 +71,6 @@ Grok's browser could open these; so can the owner's own browser. Our unattended 
 | timesofsandiego.com, bakersfield.com | not blocked from here (301 / 200); Grok saw a paywall on bakersfield.com | search snippets | no |
 
 **The fix that works is the city's cooperation:** the email in this file asks each city to allow `SoCalLightsBot`. The owner sends it; list the nine Akamai cities first (they carry the most events). Until a city says yes, Grok's browser pass reads those pages and Claude publishes what it finds.
+
+## Dec 17, 2026 additions (from Grok's run)
+outerspatial.com (429), chinohillsonline.com (no response), ojaivalleynews.com (429, intermittent), oldtownsandiego.org (tribe feed returns bad JSON), temeculaonice.com, sandiego.gov, yelp.com (fetch errors; read only in Grok's browser pass). chulavistaca.gov is already listed above. Same rule: no spoofing, no retries.
