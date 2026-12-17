@@ -1,5 +1,7 @@
 # Status
 
+### Contest routes: choose which homes to route to (Dec 17)
+The Covina organizer could not route to just the winners: the contest page's "Visit the homes" split every home into routes of 9 that could not be changed. Now it has three buttons: All homes (as before), Winners only (announced awards, plus homes the organizer named "WINNER - ..."), and Choose homes (tick any homes; the routes are rebuilt from only those, with "Pick the winners" and "Clear" shortcuts). Routes are still split into 9 or fewer. `public/tour.js`, `contest.html`, `routes.css`; `tour.js?v=20261217b`, `routes.css?v=20261217b`, `app.js?v=20261217b`. The map's "Route these" sheet is unchanged. First-screen budget raised 462000 to 466000 (tour.js is preloaded). Not seen on a phone.
 ### Grok handoff, Dec 17 (market type, blocked hosts)
 Markets use type `show` (no new type added). Blocked hosts added to `docs/blocked-sites.md`. Parent-source watchlist asks recorded as answered; the San Diego Chinese New Year dates stay `expected` until an official page gives them. Docs only. Rey still needs to rotate the stale GROK_INTAKE_KEY.
 
