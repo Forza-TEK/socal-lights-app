@@ -1,5 +1,8 @@
 # Status
 
+### Grok handoff, Dec 17 (market type, blocked hosts)
+Markets use type `show` (no new type added). Blocked hosts added to `docs/blocked-sites.md`. Parent-source watchlist asks recorded as answered; the San Diego Chinese New Year dates stay `expected` until an official page gives them. Docs only. Rey still needs to rotate the stale GROK_INTAKE_KEY.
+
 ### Route 2+ now gets the GO button in Apple Maps (Dec 17)
 Owner's screenshots: route 1 opened with My Location and a GO button; later routes opened from a fixed pin ("52 Sansovino", the end of the previous route) and showed only Steps. Apple Maps shows GO only when the route starts at the phone's location. Cause: `public/tour.js` gave routes 2+ an explicit start at the last stop of the previous route. They now start from where the phone is (you are at the end of the last route by then); the heading says "from where you are (after route N)". `tour.js?v=20261217a`, `app.js?v=20261217a`. Not seen on a phone. Trade-off: planning route 3 while still at home now starts from home, not from the end of route 2.
 
