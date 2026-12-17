@@ -51,9 +51,9 @@ export function wireTour(root, opts) {
     prog();
     const startOrigin = opts.start ? where(opts.start) : opts.origin || (from && from.label ? from.label : "");
     el.querySelector("[data-tlegs]").innerHTML = (opts.start ? `<div class="leg legstart"><div class="legh"><b>Start</b><span class="muted small">You begin here</span></div><ol class="legl">${row(opts.start, 1)}</ol></div>` : "") + L.map((leg, i) => {
-      const origin = i === 0 ? startOrigin : where(L[i - 1][L[i - 1].length - 1]);
+      const origin = i === 0 ? startOrigin : ""; // route 2 onward starts from the phone's location (you are at the end of the last route by then); a fixed start point makes Apple Maps show Steps instead of GO
       const place = leg.length + " stop" + (leg.length === 1 ? "" : "s");
-      const hdr = i ? ", from the end of route " + i : opts.start ? ", from the start" : opts.origin ? ", from your starting point" : ", from where you are";
+      const hdr = i ? ", from where you are (after route " + i + ")" : opts.start ? ", from the start" : opts.origin ? ", from your starting point" : ", from where you are";
       return `<div class="leg"><div class="legh"><b>Route ${i + 1} of ${L.length}</b><span class="muted small">${place}${hdr}</span><a class="legbtn" href="${esc(routeUrl(app, leg, origin))}" ${navAttr(leg.map(where), origin)} target="_blank" rel="noopener">${app === "waze" ? "Start in Waze" : "Open in " + MAPS[app]}</a></div>${app === "waze" ? `<p class="muted small wznote">Waze takes one stop at a time. Start takes you to stop 1; then tap Directions on the next one.</p>` : ""}
         <ol class="legl">${leg.map((h) => row(h, ++n)).join("")}</ol></div>`;
     }).join("") || '<p class="muted">No places with a location yet.</p>';
