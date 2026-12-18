@@ -1,5 +1,8 @@
 # Status
 
+### Grok handoff, Dec 18 (hike links)
+Migration 0324 relinks the five First Day Hike rows to parks.ca.gov/firstdayhikes. pendleton.usmc-mccs.org added to blocked-sites. Intake still drops `#` fragments on purpose. Stale GROK_INTAKE_KEY still waits for Rey.
+
 ### Tutorials updated for Dec 7-17 changes: vote and team (Dec 17)
 Checked all 44 tutorial scripts against every user-visible change since the Dec 7 recording. Only two needed new recordings: `vote` (new step: the contest page's Visit the homes card now has All homes / Choose homes, plus Winners only once a contest has winners, PR 962) and `team` (new step: the organizer's Judges tab has a Choose homes button per judge, PR 919). Both remade as computer and phone videos (Kokoro `af_heart`, same pipeline). Not re-recorded: the route-start change (PR 960) because the on-screen copy still says "each route starts where the last one ended", and the video-approval change (PR 945) because no tutorial mentions video approval. Recorded against the Choose homes fix (chosen homes were struck through like visited ones; separate PR). Videos shrunk with `shrink.sh`.
 

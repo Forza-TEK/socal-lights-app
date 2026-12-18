@@ -1,0 +1,2 @@
+-- Grok's Dec 18 handoff: five First Day Hike rows were stored with the bare https://events.parks.ca.gov/?dlg=Details link (the intake drops the # part of a link). Point them at the official California State Parks First Day Hikes page (loaded 2026-12-18), which lists every hike.
+UPDATE events SET url='https://www.parks.ca.gov/firstdayhikes', updated_at=datetime('now') WHERE id IN ('grok-first-day-hike-at-crysta-d42d86','grok-first-day-hikes-at-the-t-7d7173','grok-jr-ranger-walk-at-malibu-24fea3','grok-mindfulness-walk-new-yea-1db8ba','grok-new-year-new-trails-firs-ecd1ff');
