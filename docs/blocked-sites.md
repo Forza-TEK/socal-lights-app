@@ -74,3 +74,6 @@ Grok's browser could open these; so can the owner's own browser. Our unattended 
 
 ## Dec 17, 2026 additions (from Grok's run)
 outerspatial.com (429), chinohillsonline.com (no response), ojaivalleynews.com (429, intermittent), oldtownsandiego.org (tribe feed returns bad JSON), temeculaonice.com, sandiego.gov, yelp.com (fetch errors; read only in Grok's browser pass). chulavistaca.gov is already listed above. Same rule: no spoofing, no retries.
+
+## Dec 18, 2026 additions (from Grok's run)
+pendleton.usmc-mccs.org (the Del Mar Beach Polar Bear Plunge page renders an empty body: header and footer only). Read in Grok's browser pass or use the base's public listings. Same rule: no spoofing, no retries.

@@ -847,3 +847,6 @@ Parent sources checked today:
 Not yet tried: Riverside County Library (LibCal), San Diego County Library calendar (Casa de Oro branch had only a "Santa Stories" storytime).
 
 Suggested watchlist additions: visit.lacountylibrary.org feed; Los Rios Rancho (Oak Glen); Lake Arrowhead Resort; Zachari Dunes (Oxnard); Bowers Museum festivals; Pepperdine arts calendar; seecalifornia tree-ceremony index.
+
+## Dec 18, 2026 (Grok's note)
+- **California State Parks First Day Hikes** (`parks.ca.gov/firstdayhikes`; the data behind events.parks.ca.gov, ArcGIS layer `CSP_Events_v1.2_Public`, filter `event_dateName='First Day Hike'`): a yearly New Year's Day source with date, time range, meeting address, price and status. Most 2027 SoCal hikes were on the map before the Dec 18 run.
