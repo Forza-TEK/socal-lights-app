@@ -23,7 +23,7 @@ await page.fill("#f-title", "ab"); await page.fill("#f-desc", "Too short"); awai
 await page.fill("#f-title", "Playwright Lights"); await page.fill("#f-desc", "Ten thousand lights synced to music every night."); await next();
 // address: bad zip -> zip field focus
 await page.selectOption("#f-city", "Pasadena"); await page.fill("#f-street", "123 Maple St"); await page.fill("#f-zip", "9110"); await next(); out.zipErr = await page.textContent("#err"); out.zipFocus = await focusInfo();
-await page.fill("#f-zip", "91101"); await next();
+await page.fill("#f-zip", "91101"); await page.locator("#f-zip").blur(); await page.waitForTimeout(300); await page.check('input[data-k="perm"]'); await next();
 await next(); // where
 out.photosStepHelp = await page.textContent(".help");
 await page.setInputFiles("#f-photos", [{ name: "a.jpg", mimeType: "image/jpeg", buffer: await jpeg(1) }, { name: "b.jpg", mimeType: "image/jpeg", buffer: await jpeg(2) }]);
@@ -45,16 +45,21 @@ out.draftRow = (await page.textContent(".rowi")).replace(/\s+/g, " ");
 await page.click('.rowi a.btn'); await page.waitForSelector("h1"); await page.waitForTimeout(600);
 out.continueStep = await page.textContent("h1"); out.continuePhotos = await page.locator(".sum-photos .thumbs .t").count(); out.continueNote = await page.textContent("#draftnote").catch(() => null);
 // offline submit: friendly message and Try again
+const turnstileToken = () => page.waitForFunction(() => { const t = document.querySelector('input[name="cf-turnstile-response"]'); return t && t.value; }, null, { timeout: 30000 });
+await turnstileToken(); // the test site key hands out a token; sending before that throws in the page
 await ctx.setOffline(true); await page.click("#nextbtn"); await page.waitForTimeout(600);
 out.offlineErr = await page.textContent("#err"); out.retryVisible = await page.isVisible("#retrybtn"); out.btnAfterOffline = await page.textContent("#nextbtn");
 await page.screenshot({ path: OUT + "/offline.png" });
 await ctx.setOffline(false);
+await page.evaluate(() => window.turnstile.reset()); // the widget was reset while offline and could not fetch a challenge
+await turnstileToken();
 // 429 limit: the message says which and when, plus the email address
 await page.route("**/api/submit", (r) => r.fulfill({ status: 429, contentType: "application/json", headers: { "retry-after": "1200" }, body: JSON.stringify({ error: "This network (shared Wi-Fi counts as one connection) has sent 30 submissions in the last hour, which is its limit. It resets in about 20 minutes. Your answers are saved here, so try again then, or email info@socallights.app and we will add it for you.", limit: "connection", retry_after: 1200 }) }));
 await page.click("#retrybtn"); await page.waitForTimeout(600);
 out.limitErr = await page.textContent("#err"); out.limitHelp = (await page.textContent("#errhelp")).trim(); out.limitRetryHidden = !(await page.isVisible("#retrybtn"));
 await page.screenshot({ path: OUT + "/limit.png" });
 await page.unroute("**/api/submit");
+await turnstileToken(); // the 429 reply reset the widget again
 await page.click("#nextbtn"); await page.waitForSelector(".list", { timeout: 20000 }); await page.waitForTimeout(500);
 out.doneH1 = await page.textContent("h1"); out.doneText = (await page.textContent("main")).replace(/\s+/g, " ").slice(0, 700);
 await page.screenshot({ path: OUT + "/done.png", fullPage: true });
