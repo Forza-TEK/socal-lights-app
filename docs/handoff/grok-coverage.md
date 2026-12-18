@@ -90,6 +90,19 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Coverage update — 2026-12-18 (Grok sweep)
+
+Morning run, new events: 19 published, 0 held, 27 duplicate, 1 rejected (Tarzana city key; retried under Los Angeles, already on the map).
+- Home displays: 15 from official 2026 lists, posted with `hours_not_listed`: 7 Monrovia 2026 Holiday Home Decorating Contest winners, 4 Arroyo Grande 2026 Mayor's Holiday Decorating Challenge winners, 4 Burbank 2026 OurBurbank Outdoor Holiday Decorating Contest winners.
+- Hospitality NYE: 3 (Madonna Inn, San Luis Obispo; Ritz-Carlton Bacara, Santa Barbara; San Ysidro Ranch / Stonehouse Restaurant, Montecito).
+- Low-coverage cities lifted: 4S Ranch (+1, SD County Library) and Arroyo Grande (+4). Empty cities after the morning run: 273 (0 filled in the morning).
+- Focus categories after the morning run: parade 21/60 (THIN), markets 41/60 (LOW), runs 60/90 (LOW).
+
+Morning updates: 1 confirmed and corrected (`pacific-symphony-lny` to Feb 13, 2027, 8pm); 37 official event photos linked (applied 37, 0 held, 0 rejected).
+
+### Browser pass
+59 result objects (4 new leads, 6 confirms, 49 photos): 47 found, 8 past, 3 not-found, 1 blocked. 5 new events published, all California State Parks First Day Hikes on Jan 1, 2027: Crystal Cove State Park (Laguna Beach), Torrey Pines Extension (Del Mar, 9am and 10am), Malibu Creek JR Ranger Walk (Calabasas, 10am and 1pm), Malibu Creek Mindfulness Walk & New Year Reflection (Calabasas), and El Capitán State Beach (Goleta). Silverwood Lake and 16 other State Parks hike rows were already on the map; Doheny State Beach is still Pending. 33 photos applied: all 29 Glendora 2026 StoryMap homes plus Monrovia carriage rides, Beads & Bubbly and Bad Santa Uncorked at Miramonte, and Luchador Brewing paint & sip. 6 event photos skipped (5 only 375px wide, 1 text-overlay promo). 0 confirms (sources stale or 2025). Public events list: 2,458. Empty cities after the browser pass: 273 (none filled; Goleta, Del Mar, Calabasas and Laguna Beach already had events). Focus after the browser pass: parade 21/60 (THIN), markets 41/60 (LOW), runs 60/90 (LOW).
+
 ## Coverage update — 2026-12-17 (Grok sweep)
 
 New rows sent live: 71 (70 published, 1 duplicate, 0 held, 0 rejected). Before the live sends, dry runs caught 7 more duplicates and fixed 4 rows that used the invalid type "market". Updates: 0 confirms, 0 corrections, 0 photos. The one photo that passed the checks was a text flyer, so it was dropped.
