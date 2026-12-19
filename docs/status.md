@@ -1,5 +1,8 @@
 # Status
 
+### Contest poster and yard sign: phone preview and printing (Dec 19)
+Owner, on an iPhone, as a contest owner: the poster preview was squashed (heading cut off to "Show off your lig", the two date pills on top of each other, the web address missing) and printing showed the whole admin page instead of the poster. Two causes. (1) The poster text blocks shrink-wrapped to their text while their font sizes were in container units (cqw); iPhone Safari measured those as zero width, so the text overflowed. The blocks now fill the width and centre with text-align, pills and the address are inline (`public/printables.css`, `printables.js`; `?v=20261219a`). (2) The Print button removed the poster sheet on "afterprint", which iPhone Safari fires immediately, before the preview is drawn. The sheet now stays until the next tap or two minutes (`public/organizer.html`). Checked the new layout in desktop Chromium at phone width (looks right); WebKit/iPhone is not available to me, so NOT confirmed on the phone. Paper size: iPhone ignores the page-size rule, so choose Letter (the owner's screenshot had Tabloid).
+
 ### Dashboard claim card opens the installer (Dec 19)
 Owner: "I can't see where to confirm an installers claim." The Home card "1 installer claim on a home, to confirm" only opened the Installers list; the Confirm button is inside the installer's record, so it was a second hidden step. The card now opens that installer's record directly (dashboard returns `claimInstaller`; `data-popen` on the card), where "Confirm: <home> was installed by <installer>" is. `admin.js?v=20261219a`. Not seen on a phone.
 
