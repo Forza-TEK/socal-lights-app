@@ -3,8 +3,11 @@
 .pz *{box-sizing:border-box}
 .pz-sparks{position:absolute;inset:0;display:block}
 .pz-lights{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
-.pz-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:17.5cqw 7cqw 0}
-.pz-kick{font-size:2.8cqw;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--hi);border:.35cqw solid var(--hi);border-radius:99cqw;padding:.9cqw 3.4cqw}
+/* Text blocks fill the width and are centred with text-align, instead of shrink-wrapping to their text: iPhone Safari measured cqw font sizes as 0 while shrink-wrapping, which squashed headings and pills and cut the lines off. */
+.pz-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;padding:17.5cqw 7cqw 0}
+.pz-kickrow,.pz-head,.pz-name,.pz-host,.pz-cap,.pz-when,.pz-vote,.pz-for{width:100%;margin-left:auto;margin-right:auto}
+.pz-qr{align-self:center}
+.pz-kick{display:inline;font-size:2.8cqw;line-height:1;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--hi);border:.35cqw solid var(--hi);border-radius:99cqw;padding:.9cqw 3.4cqw}
 .pz-head{font-size:6.6cqw;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:2cqw 0 1.2cqw;max-width:88cqw;text-wrap:balance}
 .pz-name{font-size:var(--ns,5cqw);font-weight:800;line-height:1.1;color:var(--hi);max-width:84cqw;text-wrap:balance}
 .pz-host{font-size:3.1cqw;font-weight:600;color:var(--dim);margin-top:1.2cqw}
@@ -13,13 +16,13 @@
 .pz-qrin svg{display:block;width:100%;height:auto}
 .pz-cap{font-size:3.6cqw;line-height:1.3;max-width:76cqw}
 .pz-cap b{color:var(--hi);font-weight:800}
-.pz-when{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4cqw;margin-top:2cqw}
-.pz-when span{font-size:2.8cqw;font-weight:800;padding:.9cqw 2.8cqw;border-radius:99cqw;background:rgba(128,128,128,.22);color:var(--ink)}
-.pz-bot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center}
+.pz-when{display:block;margin-top:2cqw;line-height:2}
+.pz-when span{display:inline;margin:0 .7cqw;font-size:2.8cqw;font-weight:800;padding:.9cqw 2.8cqw;border-radius:99cqw;background:rgba(128,128,128,.22);color:var(--ink)}
+.pz-bot{position:absolute;left:0;right:0;bottom:0;display:block;text-align:center}
 .pz-motifs{display:block;width:100%;height:auto}
-.pz-url{display:flex;align-items:center;gap:1.4cqw;font-size:3.1cqw;font-weight:800;letter-spacing:.02em;padding:.4cqw 0 4.6cqw}
-.pz-url span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80cqw}
-.pz-url img{width:5cqw;height:5cqw;border-radius:50%}
+.pz-url{display:block;font-size:3.1cqw;font-weight:800;letter-spacing:.02em;padding:.4cqw 0 4.6cqw}
+.pz-url span{display:inline;white-space:nowrap;vertical-align:middle}
+.pz-url img{display:inline-block;vertical-align:middle;width:5cqw;height:5cqw;border-radius:50%;margin-right:1.4cqw}
 /* yard sign: one huge word and a big code */
 .pz-sign .pz-in{padding-top:13.5cqw}
 .pz-vote{font-size:22cqw;font-weight:800;line-height:.95;letter-spacing:-.03em;color:var(--hi);text-shadow:.9cqw .9cqw 0 var(--hi2),0 0 3cqw rgba(0,0,0,.25);-webkit-text-stroke:.5cqw rgba(0,0,0,.18)}
