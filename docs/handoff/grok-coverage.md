@@ -90,6 +90,20 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Coverage update — 2026-12-19 (Grok sweep)
+
+Morning run, new events: 67 published (39 from Part 1 home displays/empty cities/thin categories + 28 from Part 2 hospitality/NYE/Lunar New Year), 0 held, 0 rejected by live API.
+- Home displays: 26 from official 2026 lists, posted with `hours_not_listed`: 9 Laguna Niguel 2026 Holiday Lights Showdown, 3 Coronado 2026 Holiday Home Front, 8 Newport Beach 2026 Ring of Lights, 3 Pismo Beach 2026 Holiday Lights Contest, 3 Grover Beach 2026 Holiday of Lights.
+- Empty cities filled (3): Calipatria, Highgrove, Seal Beach. Empty cities after the morning run: 279.
+- Focus categories after the morning run: parade 23/60 (THIN), markets 41/60 (LOW), runs 55/90 (LOW).
+
+Morning updates: 12 applied (1 confirmed and corrected: `sd-mlk-parade` to Jan 16, 2027, 10am; 11 verified photos added).
+
+### Browser pass
+50 result objects (8 new leads, 17 confirms, 25 photos): 19 ok, 17 blocked, 11 past-year, 3 not found. 15 new events published: 10 Westminster 2026 Holiday Home Decorating Contest entries from the city's public 2026 map, each with its home photo, and 5 Santa Ynez Valley hospitality rows (Craft House at Corque Christmas Eve and Christmas Day buffets, Solvang; Norman NYE dinner and New Year's Day brunch, Los Alamos; Mad & Vin NYE dinner specials, Solvang). 9 confirms applied: Fontana Santa's Workshop, Bon View (Ontario), Merry-tage Court (Scripps Ranch), Gingerbread Lane (La Quinta), and 5 Corona homes. 4 Corona street-only rows were rejected for `hours_not_listed`. 1 photo applied (Four Seasons Westlake Village NYE). Public events list: 2,464. Empty cities after the browser pass: 279 (none filled). Focus after the browser pass: parade 23/60 (THIN), markets 41/60 (LOW), runs 55/90 (LOW).
+
+Day totals: 82 new events, 22 updates, 36 home displays.
+
 ## Coverage update — 2026-12-18 (Grok sweep)
 
 Morning run, new events: 19 published, 0 held, 27 duplicate, 1 rejected (Tarzana city key; retried under Los Angeles, already on the map).
