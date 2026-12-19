@@ -1,5 +1,8 @@
 # Status
 
+### Dashboard claim card opens the installer (Dec 19)
+Owner: "I can't see where to confirm an installers claim." The Home card "1 installer claim on a home, to confirm" only opened the Installers list; the Confirm button is inside the installer's record, so it was a second hidden step. The card now opens that installer's record directly (dashboard returns `claimInstaller`; `data-popen` on the card), where "Confirm: <home> was installed by <installer>" is. `admin.js?v=20261219a`. Not seen on a phone.
+
 ### Grok handoff, Dec 18 (hike links)
 Migration 0324 relinks the five First Day Hike rows to parks.ca.gov/firstdayhikes. pendleton.usmc-mccs.org added to blocked-sites. Intake still drops `#` fragments on purpose. Stale GROK_INTAKE_KEY still waits for Rey.
 
