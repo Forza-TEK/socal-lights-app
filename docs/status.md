@@ -1,5 +1,8 @@
 # Status
 
+### Stale source links: two relinked, four left (Dec 19, migration 0325)
+From Grok's Dec 18 list. Relinked `sleepy` (Sleepy Hollow Lights, Torrance: old link was the Discover LA homepage and 404s; now Houseberry's 2026 guide) and `lg-merry-tage-court-scripps-ranch` (old page said "Updated 2018"; now theresandiego.com, nightly Dec 1-31, 2026). Links only, no dates or text changed. Left alone because no 2026 source exists: `citadel` (tree lighting was Nov 7, no official 2026 page found), `cg2-glendale-1524-hillcrest` (city pages are the 2025 contest), `soc-sdr-griswolds-poway` (only 2022/2025 sources), `g18-magic-in-the-cove-lucerne-valley` (county listing is Dec 2025). Not changed without a real source; Grok's browser pass can look again. Live DB not re-queried (no D1 access this session).
+
 ### Dashboard claim card opens the installer (Dec 19)
 Owner: "I can't see where to confirm an installers claim." The Home card "1 installer claim on a home, to confirm" only opened the Installers list; the Confirm button is inside the installer's record, so it was a second hidden step. The card now opens that installer's record directly (dashboard returns `claimInstaller`; `data-popen` on the card), where "Confirm: <home> was installed by <installer>" is. `admin.js?v=20261219a`. Not seen on a phone.
 
