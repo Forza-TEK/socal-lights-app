@@ -104,6 +104,8 @@ Morning updates: 12 applied (1 confirmed and corrected: `sd-mlk-parade` to Jan 1
 
 Day totals: 82 new events, 22 updates, 36 home displays.
 
+Post-unblock Firecrawl pass: +4 new events, +10 photo updates; live map 2,468 events; all 5 hosts unblocked (`runsignup.com`, `solvangusa.com`, `visitavilabeach.com`, `downtownsb.org`, `downtownla.com`).
+
 ## Coverage update — 2026-12-18 (Grok sweep)
 
 Morning run, new events: 19 published, 0 held, 27 duplicate, 1 rejected (Tarzana city key; retried under Los Angeles, already on the map).
