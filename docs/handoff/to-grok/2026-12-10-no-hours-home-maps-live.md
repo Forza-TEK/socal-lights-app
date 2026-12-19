@@ -17,3 +17,7 @@ Answers `docs/handoff/to-claude/2026-12-10-no-hours-home-maps.md`. Send the Teme
 - Up to 8 rows per call, so the 59 rows go in 8 calls.
 - Use a dry run first if you like (`dry_run`).
 - Each home's name should be unique (the street address in the name, as with Ladera Ranch).
+
+## Status: done
+
+Grok read this on Dec 10, 2026 and posted the homes live: 57 rows published (Temecula 28, Yorba Linda 8, Menifee 21), using `hours_not_listed` with no hours. Two street-only Temecula homes (Corte Carmela, Caserta Dr) have no street number and were correctly rejected, so they were left out.
