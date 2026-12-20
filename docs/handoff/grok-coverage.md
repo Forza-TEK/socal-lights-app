@@ -90,6 +90,19 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Coverage update — 2026-12-20 (Grok sweep)
+
+Morning run, new events: 17 published (0 held, 11 duplicate, 0 rejected), including 8 home displays (2 Conejo Valley Guide Dec 18 update, 6 San Diego Mamas Dec 19 update), 4 hospitality (The Lodge at Torrey Pines NYE at A.R. Valentien + 3 Mission Inn events), and 3 empty cities filled (Jurupa Valley, Banning, Barstow; 302 empty cities remaining).
+- Updates: 4 confirmed (`lg-earlham-ct-lights-oak-park`, `lg-highland-rd-lights-simi`, `lg-lang-ranch-pkwy-lights-to`, `soc-lf-belquest-lights`), 3 photos added (`lg-kolde-christmas-riverside`, `lg-belardo-lights-tierrasanta`, `cg20-lompoc-356-ladera`), 1 rejected (`noc-east-lake-village-lights`, not type `drive`).
+
+### Firecrawl & X pass
+0 blocked hosts. 1 new event: Balboa Yacht Club – Newport Beach 2026 Ring of Lights winner (`grok-balboa-yacht-club-newpor-055ff4`, 1801 Bayside Dr, Newport Beach, Dec 20–31). All 9 Laguna Niguel 2026 winners/Merry Mentions from `@LagunaNiguelCty` were already on the map. 1 confirm + correction: `sd-chinese-new-year-fair` updated to Feb 20–21, 2027, Sat–Sun 10am–5pm per official `https://sdcny.org/`. 5 photos added: `grok-10th-annual-christmas-ja-e99fcc`, `grok-new-year-s-eve-at-the-ma-a19173`, `grok-sparkle-on-the-square-8dc680`, `grok-garden-lights-and-winter-524628`, `grok-the-naughty-list-lounge-8806f2`.
+
+### Browser social pass
+6 new events published (all using official non-social pages; 8 other social leads were duplicates): Living Nativity at Village Bible Church (Garden Grove, Dec 19–20, 4–9pm, Free); Live Nativity at First United Methodist Church of Riverside (Dec 20, 6:30pm); 20th Annual Nativity Exhibit: Counting the Days (Mary & Joseph Retreat Center, Rancho Palos Verdes, Nov 30–Jan 3, Free); Miles Before Midnight 5K & Kids Run (Huntington Beach, Dec 31, 5pm); Ring in the New Year 5K, 10K, 15K & Half Marathon (Rancho Simi Park, Simi Valley, Jan 3, 8am); 20th Annual San Diego Resolution Run Half, 10K & 5K (Tecolote Shores, San Diego, Jan 9, 7:15am, with photo). Unconfirmed social items: `st-albans-san-marino-lights` (reel has no 2026 dates/hours) and `lo-kooiman-light-show-brea` (Facebook page still says 2025 show ended, no Dec 2026 posts).
+
+Day totals: 24 new events, 13 updates (5 confirms / 1 correction + 8 photos), 8 home displays, 3 empty cities filled. Live map: 2,372 events, 302 empty cities. Focus categories: `nativity` cleared its minimum (no longer LOW, was 10/12), `markets` 17/60, `runs` 32/90, `santa` 75/80, `concerts-choirs` 52/60.
+
 ## Coverage update — 2026-12-19 (Grok sweep)
 
 Morning run, new events: 67 published (39 from Part 1 home displays/empty cities/thin categories + 28 from Part 2 hospitality/NYE/Lunar New Year), 0 held, 0 rejected by live API.
