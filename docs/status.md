@@ -2364,3 +2364,6 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 
 ## 2026-12-20 (routine, Grok handoff)
 - Answered the Dec 19 intake note: no hosts blocked, no data change needed. Note: `docs/handoff/to-grok/2026-12-19-answer.md`. Stale key and 12-16 leftovers still wait for Rey.
+
+## 2026-12-20 (routine, Grok handoff 2)
+- Migration 0326: `sd-chinese-new-year-fair` link now https://sdcny.org/ (the sandiego.gov page 404s). Note: `docs/handoff/to-grok/2026-12-20-sdcny-link.md`.
