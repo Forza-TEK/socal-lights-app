@@ -114,6 +114,21 @@ def lighthouse():
         s+=P(f'M{l},{y} L{rr},{y} L{rr+3},{y+h} L{l-3},{y+h} Z','#9c3b4a')
     s+=R(962,226,81,14,'#20223a')+R(978,188,48,40,'#ffe9a0')+P('M970,190 L1002,160 L1035,190 Z','#20223a')+C(1002,207,90,'url(#lg2)')+R(993,460,20,45,'#20223a','rx="9"')
     return s
+def beachlight():
+    s=sky('#050b24','#18356a','#5f86a8')+stars(120,31,300)+moon(760,175,46)+sea(420,760,32)
+    s+='<defs>'+grad('bb1',[(0,'#fff0b8',0),(1,'#fff0b8',.55)],False)+rad('lg3','#fff0b8',.85)+'</defs>'
+    s+=P('M1062,262 L640,205 L640,330 Z','url(#bb1)','opacity=".8"')
+    s+=P('M760,560 C900,470 980,440 1040,436 L1110,432 C1180,440 1230,490 1280,500 L1280,560 Z','#0b1328')
+    s+=P('M1040,440 L1054,270 L1092,270 L1106,440 Z','#e9e6f0')
+    for y,h in [(310,34),(372,36)]:
+        l=1054-10*(y-270)/170; rr=1092+10*(y-270)/170
+        s+=P(f'M{l},{y} L{rr},{y} L{rr+2},{y+h} L{l-2},{y+h} Z','#9c3b4a')
+    s+=R(1046,262,54,11,'#1c1f38')+R(1058,232,30,32,'#ffe9a0')+P('M1052,234 L1073,212 L1094,234 Z','#1c1f38')+C(1073,248,70,'url(#lg3)')
+    s+=P('M0,640 C220,585 520,610 800,630 C980,640 1150,610 1280,600 L1280,720 L0,720 Z','#caa985')
+    s+=P('M0,640 C220,585 520,610 800,630 C980,640 1150,610 1280,600','none','stroke="#fdeede" stroke-width="6" opacity=".7"')
+    s+=R(930,632,250,14,'#2a2030','rx="6"')+R(950,646,12,40,'#2a2030')+R(1150,646,12,40,'#2a2030')+R(930,596,250,12,'#2a2030','rx="5"')
+    s+=P('M930,610 L1180,610 L1180,634 L930,634 Z','#3a2d3c','opacity=".9"')
+    return s
 def library():
     s=sky('#140d12','#241519','#2f1c18'); r=random.Random(25)
     for sx,w in [(470,200),(1110,170)]:
@@ -216,7 +231,8 @@ def teahouse():
     for x,y,rr in [(1135,380,20),(1236,340,24),(1148,430,18)]: s+=E(x,y,rr,8,'#2c4a3a')
     for x in range(640,1100,36): s+=L(x,392,x-6,440,'#cfe2ff',2,'opacity=".4"')
     return s+rain(72,520,.6)
-V=[('NEWID','teahouse',teahouse,['Evening','Tea House'],'Guided Sleep Story','Gentle Rain'),
+V=[('NEWID','beachlight',beachlight,['Lighthouse','Waves'],'Guided Sleep Meditation','Ocean Waves'),
+('VEncS2O1rXo','teahouse',teahouse,['Evening','Tea House'],'Guided Sleep Story','Gentle Rain'),
 ('K1Nbk6uAsr0','garden',garden,['Snowy','Garden'],'Guided Sleep Meditation','Soft Snow'),
 ('eAcvRgu5kvo','ferry',ferry,['Night','Ferry'],'Guided Sleep Meditation','Ocean Waves'),
 ('AZv8aECYZrY','porch',porch,['Porch','Rain'],'Guided Sleep Meditation','Gentle Rain'),
@@ -240,7 +256,7 @@ def page(v,square):
 <div class="a" style="left:66px;top:{210+int(size*2.1)}px;font:600 38px Lora;text-shadow:0 3px 12px #000">{kind}<br><span style="font:400 31px Lora;opacity:.85">{amb}</span></div>
 <div class="a" style="left:66px;bottom:36px;font:600 24px Lora;letter-spacing:5px;opacity:.9">RELAXATION MEDITATION</div>'''
     size=min(190,int(1500/max(len(l) for l in lines)))
-    return f'''<style>{CSS}</style><div class="a" style="left:0;top:0;width:1400px;height:1400px;overflow:hidden"><svg width="1400" height="1400" viewBox="{ {'quietsea':500,'cabin':520,'greenhouse':540,'lighthouse':520,'library':530,'switchoff':540,'tide':520,'snowfall':540,'train':300,'porch':520,'ferry':520,'garden':520,'teahouse':520}[key] } 0 720 720">{art}</svg></div>
+    return f'''<style>{CSS}</style><div class="a" style="left:0;top:0;width:1400px;height:1400px;overflow:hidden"><svg width="1400" height="1400" viewBox="{ {'quietsea':500,'cabin':520,'greenhouse':540,'lighthouse':520,'library':530,'switchoff':540,'tide':520,'snowfall':540,'train':300,'porch':520,'ferry':520,'garden':520,'teahouse':520,'beachlight':520}[key] } 0 720 720">{art}</svg></div>
 <div class="a" style="left:0;top:0;width:1400px;height:1400px;background:linear-gradient(#030615e6,#03061573 36%,transparent 55%,transparent 82%,#030615cc)"></div>
 <div class="a" style="left:0;width:1400px;top:70px;text-align:center;font:700 {size}px/1.05 Lora;text-shadow:0 6px 30px #000c">{lines[0]}<br><span style="color:#ffe3a6">{lines[1]}</span></div>
 <div class="a" style="left:0;width:1400px;bottom:140px;text-align:center"><span style="background:#ffd479;color:#14182e;font:700 56px Lora;padding:14px 40px;border-radius:60px">1 HOUR SLEEP</span></div>
