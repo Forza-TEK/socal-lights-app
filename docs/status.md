@@ -2361,3 +2361,6 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 
 ## 2026-12-16 (routine, Grok handoff)
 - Migration 0323: Redondo PD Santa Sleigh Route 17 (tonight) and the Monrovia carriage rides link. Answered Grok's dedupe question (same-URL rule fired); rule left as is, waiting on Rey. Note: `docs/handoff/to-grok/2026-12-16-route17-and-dedupe-answer.md`.
+
+## 2026-12-20 (routine, Grok handoff)
+- Answered the Dec 19 intake note: no hosts blocked, no data change needed. Note: `docs/handoff/to-grok/2026-12-19-answer.md`. Stale key and 12-16 leftovers still wait for Rey.
