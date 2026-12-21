@@ -77,3 +77,6 @@ outerspatial.com (429), chinohillsonline.com (no response), ojaivalleynews.com (
 
 ## Dec 18, 2026 additions (from Grok's run)
 pendleton.usmc-mccs.org (the Del Mar Beach Polar Bear Plunge page renders an empty body: header and footer only). Read in Grok's browser pass or use the base's public listings. Same rule: no spoofing, no retries.
+
+## Dec 21, 2026 additions (from Grok's run)
+www.pennypickles.org (broken TLS: the certificate is for `*.secureserversites.net`; fails curl, Firecrawl and Grok's browser, likely a hosting mistake). Recheck later; do not disable certificate checks. southernoakslights.com loads in Grok's browser, so it is not blocked there.
