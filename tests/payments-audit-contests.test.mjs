@@ -40,7 +40,7 @@ test("M1: announcing while voting is still open asks for confirmation even when 
   await at("2026-12-21T20:00:00Z", async () => { const r = await announce(false); assert.equal(r.status, 200, JSON.stringify(r.body)); });
 });
 
-test("M2: an entrant's edit of an approved entry is logged for the organizer; text that trips the word filter sends it back for review", async () => {
+test("M2: an entrant's edit of an approved entry is logged for the organizer; text that trips the word filter sends it back for review", () => at("2026-12-15T20:00:00Z", async () => { // inside the seeded contest's dates, whatever today is
   const { env, raw } = newEnv(); seed(raw); const a = await addUser(raw, "ea", "a@example.com");
   const edit = (name, desc) => J(mineEdit({ params: { slug: "show" }, request: rq("/x", { id: "pa", name, desc }, a.cookie, "PATCH"), env }));
   assert.equal((await edit("Home a", "old text")).status, 200); assert.equal(changes(raw).length, 0, "no change, no log");
@@ -50,16 +50,16 @@ test("M2: an entrant's edit of an approved entry is logged for the organizer; te
   const r = await edit("Best casino lights", "Visit our casino"); assert.equal(r.status, 200); assert.equal(r.body.review, true);
   assert.equal(raw.prepare("SELECT status FROM posts WHERE id = 'pa'").get().status, "pending", "back in the organizer's review list");
   assert.match(changes(raw).at(-1).field, /sent back for review/);
-});
+}));
 
-test("L7: withdrawing or declining an entry that has votes writes the vote count to the change log", async () => {
+test("L7: withdrawing or declining an entry that has votes writes the vote count to the change log", () => at("2026-12-15T20:00:00Z", async () => { // inside the seeded contest's dates, whatever today is
   const { env, raw } = newEnv({ PHOTOS: { put: async () => {}, get: async () => null, delete: async () => {} } }); seed(raw); const a = await addUser(raw, "ea", "a@example.com"), owner = await addUser(raw, "uO", "owner@city.gov");
   for (const u of ["v1", "v2"]) await addUser(raw, u, u + "@example.com"); vote(raw, "x1", "v1", "pa"); vote(raw, "x2", "v2", "pa"); vote(raw, "x3", "v1", "pb", "Other");
   assert.equal((await J(mineDelete({ params: { slug: "show" }, request: rq("/x?id=pa", null, a.cookie, "DELETE"), env }))).status, 200);
   assert.deepEqual(changes(raw).map((c) => [c.field, c.old, c.new]), [["Entry #1 withdrawn by the entrant", "2 votes counted", "2 votes removed with the entry"]]);
   const d = await J(entryAction({ params: { slug: "show", id: "pb" }, request: rq("/x", { action: "decline", reason: "dup" }, owner.cookie), env })); assert.equal(d.status, 200);
   assert.equal(changes(raw).at(-1).field, "Entry #2 declined"); assert.equal(changes(raw).at(-1).by_email, "owner@city.gov");
-});
+}));
 
 test("M7: the allowance is counted again after the insert: a second live contest over a single-contest pass is detected", async () => {
   const { env, raw } = baseEnv(); const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
