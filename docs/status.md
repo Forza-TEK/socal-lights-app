@@ -1,5 +1,8 @@
 # Status
 
+### Grok handoff, Dec 19 (hosts not blocked)
+Five hosts stay off `docs/blocked-sites.md`; Corona house numbers, Merry-tage and Good Life hours left as they are. Docs only. Stale GROK_INTAKE_KEY and the 12-16 leftovers still wait for Rey.
+
 ### Stale source links: two relinked, four left (Dec 19, migration 0325)
 From Grok's Dec 18 list. Relinked `sleepy` (Sleepy Hollow Lights, Torrance: old link was the Discover LA homepage and 404s; now Houseberry's 2026 guide) and `lg-merry-tage-court-scripps-ranch` (old page said "Updated 2018"; now theresandiego.com, nightly Dec 1-31, 2026). Links only, no dates or text changed. Left alone because no 2026 source exists: `citadel` (tree lighting was Nov 7, no official 2026 page found), `cg2-glendale-1524-hillcrest` (city pages are the 2025 contest), `soc-sdr-griswolds-poway` (only 2022/2025 sources), `g18-magic-in-the-cove-lucerne-valley` (county listing is Dec 2025). Not changed without a real source; Grok's browser pass can look again. Live DB not re-queried (no D1 access this session).
 ### Contest poster and yard sign: phone preview and printing (Dec 19)
