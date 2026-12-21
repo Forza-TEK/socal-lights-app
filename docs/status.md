@@ -1,5 +1,8 @@
 # Status
 
+### Grok handoff, Dec 21 intake (migration 0328)
+`dca-lunar-new-year` now ends Feb 21, 2027 and is `confirmed`, from Disney's 2027 press release. pennypickles.org (broken TLS) added to blocked-sites. The stale GROK_INTAKE_KEY in Grok's box still waits for Rey.
+
 ### Handoff check, Dec 21
 `main` tests were failing on expired contest test dates (two tests now freeze the clock). Migration 0327: merged the duplicate Riverside Lunar Festival and Willowbrook Noon Year Party rows, updated Galway Downs to Winterland. Most older `Status: open` notes (Nov 17 to Dec 7) are still not re-worked.
 
