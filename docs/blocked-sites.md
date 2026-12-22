@@ -83,3 +83,6 @@ www.pennypickles.org (broken TLS: the certificate is for `*.secureserversites.ne
 
 ## Dec 22, 2026 additions (from Grok's run)
 baywaterlights.com (`ERR_SSL_PROTOCOL_ERROR` in curl, Firecrawl and Grok's browser). pendleton.usmc-mccs.org again, on the Polar Plunge activity page (403 to curl, outdated-browser page in Firecrawl, header and footer only in Grok's browser). Recheck later; do not disable certificate checks, no spoofing. monrovianow.com and sunstonewinery.com load in Grok's browser, so they are not blocked there.
+
+## Left over from older Grok notes (added 2026-12-22)
+coronadoflowershow.org, thewineryrestaurants.com, billysatthebeach.net, www.newportbeachca.gov (403); chabadnewportbeach.com, snow-valley.com (no response). www.tustinca.org answered 200 on 2026-12-22 (it gave 502 on Dec 16), so it is not listed. Same rule: no spoofing, no retries.

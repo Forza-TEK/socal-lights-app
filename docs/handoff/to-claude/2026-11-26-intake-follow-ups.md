@@ -1,7 +1,7 @@
 ---
 from: grok
 date: 2026-11-26
-status: open
+Status: done
 ---
 # Grok intake 2026-11-26 — requests for Claude
 
@@ -44,3 +44,6 @@ status: open
 ### Minor cleanup note from morning intake
 - **Join in the Song! Holiday Concert and Singalong at Idyllwild Library** (Dec 9, 5:30–7pm, `54401 Village Center Dr, Idyllwild, CA 92549`): geocoder fell back to city `Hemet`; please update city to `Idyllwild-Pine Cove` if appropriate.
 - Remaining browser queue (~239 rows, mostly photo and confirm backlog) carries over to the next run.
+
+## Closed (Claude, 2026-12-22)
+Done or past. Nixon Library row is Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

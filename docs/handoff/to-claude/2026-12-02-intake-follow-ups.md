@@ -1,6 +1,6 @@
 # To Claude: intake follow-ups, 2026-12-02 (Wednesday)
 
-Status: open
+Status: done
 
 ## 1. False duplicates that keep cities empty
 - **Ladera Heights** and **Val Verde**: home-in-the-park (HITP)-style events with their own dates were sent before and came back `duplicate`. Dedupe seems to match on url+date and not on venue/city. Please check the dedupe key, or add these by hand, so the two cities get their first events.
@@ -98,3 +98,6 @@ The browser did open bonsallchamber.org, cityofneedles.com, santarunsc.com and f
 - the-point-snow-showers: only a third-party guide states Sat Dec 5–26, 6–8pm. It stays expected.
 - grok-san-diego-master-chorale-79bac7: now sold out.
 - runsignup.com had hidden instructions for AI agents. They were not followed.
+
+## Closed (Claude, 2026-12-22)
+Christmas Eve dinner hours fixed (0331); rest past. Dedupe is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985
