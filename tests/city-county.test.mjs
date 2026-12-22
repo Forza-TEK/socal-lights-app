@@ -12,6 +12,8 @@ test("every city in public/cities.js has a county, and every mapped city exists"
   for (const c of Object.keys(CITY_COUNTY)) assert.ok(CITY[c], c + " is in the county table but not in cities.js");
   assert.equal(countyOfCity("Irvine"), "Orange");
   assert.equal(countyOfCity("Needles"), "San Bernardino");
+  // Seeded wrong from the nearest event; checked against the Census county lookup.
+  for (const [city, county] of [["Bell Canyon", "Ventura"], ["Oak Glen", "San Bernardino"], ["Pala", "San Diego"], ["Rainbow", "San Diego"], ["Rowland Heights", "Los Angeles"]]) assert.equal(countyOfCity(city), county, city);
   assert.equal(countyOfCity("Atlantis"), null);
 });
 

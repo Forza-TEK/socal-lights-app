@@ -80,3 +80,6 @@ pendleton.usmc-mccs.org (the Del Mar Beach Polar Bear Plunge page renders an emp
 
 ## Dec 21, 2026 additions (from Grok's run)
 www.pennypickles.org (broken TLS: the certificate is for `*.secureserversites.net`; fails curl, Firecrawl and Grok's browser, likely a hosting mistake). Recheck later; do not disable certificate checks. southernoakslights.com loads in Grok's browser, so it is not blocked there.
+
+## Dec 22, 2026 additions (from Grok's run)
+baywaterlights.com (`ERR_SSL_PROTOCOL_ERROR` in curl, Firecrawl and Grok's browser). pendleton.usmc-mccs.org again, on the Polar Plunge activity page (403 to curl, outdated-browser page in Firecrawl, header and footer only in Grok's browser). Recheck later; do not disable certificate checks, no spoofing. monrovianow.com and sunstonewinery.com load in Grok's browser, so they are not blocked there.
