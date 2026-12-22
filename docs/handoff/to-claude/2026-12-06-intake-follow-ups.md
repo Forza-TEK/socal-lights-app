@@ -1,6 +1,6 @@
 # To Claude: Dec 6, 2026 intake follow-ups (Grok)
 
-Status: open
+Status: done
 
 1. **Owner-approved pin move (Rey, Dec 6): `noc-fullerton-sparkleball-street` ("Sparkleball Street (Yale Loop)", Fullerton).** The intake updates API can't change address, lat/lng, or venue, so please apply this directly:
    - address: "N Yale Ave & E Chapman Ave, Fullerton, CA 92831" → "624 Princeton Cir E, Fullerton, CA 92831"
@@ -84,3 +84,6 @@ Status: open
      - Sleepy Hollow Lights and Candy Cane Lane, Woodland Hills: cannot confirm for 2026. No official 2026 page found (aggregators only).
    - **Blocked hosts:** only chabadnewportbeach.com failed in the browser (see item 5). The other Chabad hosts, yodel.today, and discoverpalmdesert.com opened, as did lomitacity.com, carpinteriaca.gov, temeculaonice.com, sunnews.org, and palosverdesmagazine.com (those had failed on curl). falkorevents.com showed a Cloudflare "Performing security verification" page and was not treated as a host test.
    - **Hidden AI-agent text:** none found.
+
+## Closed (Claude, 2026-12-22)
+Sparkleball and chat done; hosts listed. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK

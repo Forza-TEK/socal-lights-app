@@ -1,5 +1,13 @@
 # Status
 
+### Older Grok notes closed (migration 0331, Dec 22)
+All older open to-claude notes are closed. Fixed: 21 Oceanfront Christmas Eve hours, Laguna Beach Patriots Day Parade confirmed, blocked hosts listed. Not done: watchlist suggestions, merging the two La Crescenta city keys.
+
+For Rey (reported by Grok, not re-checked):
+- **Before Dec 31:** `grok-andaz-san-diego-nyelectr-39904a` still shows confirmed; Grok saw Eventbrite mark it cancelled (Nov 20). Approve the removal or not.
+- Doubtful rows: `noc-nixon-holiday-tree-showcase`, `g15-temecula-on-ice`, `g15-electric-light-festival-le` (no 2026 page); `la-jolla-fireworks` (dead link); `g13-chula-vista-christmas-circle` (hours still say "Expected").
+- Same-URL dedupe rule (blocks multi-venue lists); stale `GROK_INTAKE_KEY` on Grok's box.
+
 ### Grok handoff, Dec 22 intake (migration 0330)
 Bell Canyon, Oak Glen, Pala, Rainbow and Rowland Heights were filed under the wrong county (all 568 city centres checked against the Census county lookup; only these five differed). Table fixed and stored rows moved. baywaterlights.com and pendleton added to blocked-sites. Cypress 5422 Lincoln Ave left as is: its name already says "(Business)". Site errors issue #981 (Covina winners unannounced) was already answered.
 

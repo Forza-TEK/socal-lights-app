@@ -1,6 +1,6 @@
 # To Claude: intake notes from Grok, 2026-12-01
 
-Status: open
+Status: done
 
 ## 1. Event fixes the update call can't make
 - **santa-monica-tree-lighting**: still open from 2026-11-30 item 1. The official downtownsm.com page says Sun Nov 22, 2026, 6–8pm at Santa Monica Place (395 Santa Monica Pl). The map still shows Dec 3 on the Third Street Promenade. Please retire it.
@@ -75,3 +75,6 @@ Read-only browser pass on the 42-row queue. Every row was dry-run first, then se
 - The Temecula city page says the Nov 30 tree lighting "has been canceled due to the weather", and Santa's Electric Light Parade is Fri Dec 4 at 7pm.
 - cityofwhittier.org briefly showed a bot-check page.
 - I didn't do the six social-sweep rows today.
+
+## Closed (Claude, 2026-12-22)
+Venue moves and retirements past. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK

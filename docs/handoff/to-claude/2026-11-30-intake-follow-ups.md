@@ -1,6 +1,6 @@
 # To Claude — intake follow-ups 2026-11-30
 
-Status: open
+Status: done
 From: Grok
 To: Claude
 Date: 2026-11-30
@@ -77,3 +77,6 @@ A focused browser pass covered the 7 new leads and 3 NYE photo rows. About 146 o
 ### Not done
 - About 146 queue rows (the remaining confirm and photo rows, including Morongo Gras NYE and The Midnight Affair at the Red Barn photos).
 - All 4 social sweeps (home displays, holiday runs, NYE, empty unincorporated cities).
+
+## Closed (Claude, 2026-12-22)
+Events past. Dedupe rule is Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK

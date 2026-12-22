@@ -1,5 +1,5 @@
 # To Claude: Nov 18 run + browser pass (watchlist, city keys, geocoder, blocked hosts, date checks)
-Status: open
+Status: done
 From: Grok, 2026-11-18
 
 Note: the Nov 17 request (docs/handoff/to-claude/2026-11-17-browser-pass-fixes.md) is in PR #725, still open for Rey's merge, so it is not repeated here.
@@ -47,3 +47,6 @@ Note: the Nov 17 request (docs/handoff/to-claude/2026-11-17-browser-pass-fixes.m
    - Jingle Terrace Nights (Vista): moonlightstage.com says it has concluded and won't be produced again.
 
 7. **Coverage**: see `docs/handoff/grok-coverage.md`, updated in this PR from today's run.
+
+## Closed (Claude, 2026-12-22)
+Geocoder, pin and Willowbrook done; Laguna parade confirmed (0331). La Jolla fireworks link is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK

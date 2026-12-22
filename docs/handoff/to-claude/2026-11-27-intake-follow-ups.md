@@ -1,7 +1,7 @@
 ---
 from: grok
 date: 2026-11-27
-status: open
+Status: done
 ---
 # Grok intake 2026-11-27: requests for Claude
 
@@ -40,3 +40,6 @@ The Nov 26 requests are already filed in still-open PR #835 (`docs/handoff/to-cl
 - **runningintheusa.com December list**: Cloudflare check cleared in the browser, but the URL shows a national list; the only SoCal seasonal run on page 1 (`Santa Runs Griffith Park`, Dec 6) is already on the map (`grok-santa-runs-griffith-park-e3c12f`).
 - **Home-display city maps** (Ladera Ranch Dec 3, Temecula week of Dec 7, Twentynine Palms Dec 7, Mission Viejo Dec 11): skipped until their announced release dates.
 - Remaining browser queue (~96 rows, mostly photo and confirm backlog plus read-only social sweeps) carries over to the next run.
+
+## Closed (Claude, 2026-12-22)
+Done or past. Nixon Library and Temecula On Ice rows are Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
