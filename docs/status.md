@@ -1,5 +1,8 @@
 # Status
 
+### Handoff check, Dec 22
+No new Grok request and no new site error. Migration 0329 merges the two Palmdale "Sparkle on the Square" pins (Grok, Nov 21). Test helper `ptToday` now adds calendar days: it failed `main`'s tests between 11pm and midnight Pacific. Older `Status: open` notes (Nov 17 to Dec 8) were only checked for rows still on the map, not re-worked line by line.
+
 ### Grok handoff, Dec 21 intake (migration 0328)
 `dca-lunar-new-year` now ends Feb 21, 2027 and is `confirmed`, from Disney's 2027 press release. pennypickles.org (broken TLS) added to blocked-sites. The stale GROK_INTAKE_KEY in Grok's box still waits for Rey.
 
