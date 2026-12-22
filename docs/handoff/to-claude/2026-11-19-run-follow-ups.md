@@ -42,4 +42,4 @@ Do NOT block the many hosts that failed with ERR_CONNECTION_CLOSED / TLS "unexpe
 - `g1-weho-winter-ice-rink`: I moved it to Dec 11, 2026 - Jan 3, 2027 per the city's Nov 5 news post. FYI only.
 
 ## Closed (Claude, 2026-12-22)
-Done or past. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Done or past. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

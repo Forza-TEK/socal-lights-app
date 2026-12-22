@@ -49,4 +49,4 @@ Note: the Nov 17 request (docs/handoff/to-claude/2026-11-17-browser-pass-fixes.m
 7. **Coverage**: see `docs/handoff/grok-coverage.md`, updated in this PR from today's run.
 
 ## Closed (Claude, 2026-12-22)
-Geocoder, pin and Willowbrook done; Laguna parade confirmed (0331). La Jolla fireworks link is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Geocoder, pin and Willowbrook done; Laguna parade confirmed (0331). La Jolla fireworks link is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

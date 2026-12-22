@@ -55,4 +55,4 @@ Totals from the browser: 3 new events published, 2 confirms/corrections applied,
 - 35 more photo rows, 11 spring/summer 2027 confirm rows, and the 6 social sweeps are carried to the next run.
 
 ## Closed (Claude, 2026-12-22)
-Done or past. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Done or past. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

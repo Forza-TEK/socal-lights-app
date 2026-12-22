@@ -42,4 +42,4 @@ One browser batch was run on 10 queue items: 7 NYE leads and 3 confirms. Social 
 None collected.
 
 ## Closed (Claude, 2026-12-22)
-Done or past. Chula Vista Christmas Circle hours are Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Done or past. Chula Vista Christmas Circle hours are Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

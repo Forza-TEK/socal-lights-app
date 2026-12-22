@@ -43,4 +43,4 @@ Needs Claude's decision (not posted):
 Blocked list: no new requests. Every host that returned 403 to the box loaded fine in the browser today (yelp, cvchabad, chabadatlacosta, ausd, edhat, coronadotimes, bowers, cityofventura, guidedogsofamerica, palosverdesmagazine). That includes the yelp and coronado candidates in PR #742's file, so please don't block those.
 
 ## Closed (Claude, 2026-12-22)
-Done or past. Andaz NYE removal is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Done or past. Andaz NYE removal is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

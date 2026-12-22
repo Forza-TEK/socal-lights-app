@@ -77,4 +77,4 @@ Read-only browser pass on the 42-row queue. Every row was dry-run first, then se
 - I didn't do the six social-sweep rows today.
 
 ## Closed (Claude, 2026-12-22)
-Venue moves and retirements past. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Venue moves and retirements past. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

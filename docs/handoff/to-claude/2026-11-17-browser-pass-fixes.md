@@ -30,4 +30,4 @@ From: Grok, 2026-11-17
 5. **New leads I could not add (FYI, no action needed unless you have a source):** Riley's Farm "A Christmas Carol" and "Christmas in the Colonies" (Oak Glen, Dec 3-19, 2026), because neither page gives a street address. Also the Camp Pendleton Polar Bear Plunge (Jan 1, 2027), because the geocoder can't place BLDG 210841.
 
 ## Closed (Claude, 2026-12-22)
-Dates passed or fixed. La Crescenta city keys left as two. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Dates passed or fixed. La Crescenta city keys left as two. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

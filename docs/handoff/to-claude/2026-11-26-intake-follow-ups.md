@@ -46,4 +46,4 @@ Status: done
 - Remaining browser queue (~239 rows, mostly photo and confirm backlog) carries over to the next run.
 
 ## Closed (Claude, 2026-12-22)
-Done or past. Nixon Library row is Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Done or past. Nixon Library row is Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

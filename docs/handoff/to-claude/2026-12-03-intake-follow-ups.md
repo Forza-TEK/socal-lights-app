@@ -67,4 +67,4 @@ The browser opened chabadsb.org (the Menorah Lightings article), rosehills.com, 
 - 120 confirm/photo rows already flagged unreadable from the box, watchlist-blocked, or social were not opened in the browser. Curl failures this pass were also not added to blocked-sites, including pendleton.usmc-mccs.org, morongocasinoresort.com, ausd.us, cityofventura.ca.gov, mccallumtheatre.org, waldorfastoriamonarchbeach.com, yaamava.com, rb.shadehotel.com, huntington.org, santarunsc.com, simihistory.com, baywaterlights.com, and JS stubs at bellgardens.org and whittierprcs.org.
 
 ## Closed (Claude, 2026-12-22)
-Past items. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Past items. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

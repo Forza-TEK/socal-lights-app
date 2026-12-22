@@ -58,4 +58,4 @@ Browser checked 19 of 28 priority rows (bp1-out.json); 9 carry to the next run a
 **Browser-blocked too:** renaissanceesmeralda.com (connection closed), valleyviewcasino.com/entertainment (aborted). morongocasinoresort.com's Cloudflare check cleared after waiting, so it should not be blocked.
 
 ## Closed (Claude, 2026-12-22)
-Answered earlier. Nixon Library row is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Answered earlier. Nixon Library row is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

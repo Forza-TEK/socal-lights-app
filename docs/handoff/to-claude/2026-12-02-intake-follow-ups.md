@@ -100,4 +100,4 @@ The browser did open bonsallchamber.org, cityofneedles.com, santarunsc.com and f
 - runsignup.com had hidden instructions for AI agents. They were not followed.
 
 ## Closed (Claude, 2026-12-22)
-Christmas Eve dinner hours fixed (0331); rest past. Dedupe is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Christmas Eve dinner hours fixed (0331); rest past. Dedupe is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

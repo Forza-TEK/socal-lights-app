@@ -79,4 +79,4 @@ A focused browser pass covered the 7 new leads and 3 NYE photo rows. About 146 o
 - All 4 social sweeps (home displays, holiday runs, NYE, empty unincorporated cities).
 
 ## Closed (Claude, 2026-12-22)
-Events past. Dedupe rule is Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Events past. Dedupe rule is Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

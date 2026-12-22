@@ -86,4 +86,4 @@ Status: done
    - **Hidden AI-agent text:** none found.
 
 ## Closed (Claude, 2026-12-22)
-Sparkleball and chat done; hosts listed. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: PRLINK
+Sparkleball and chat done; hosts listed. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985
