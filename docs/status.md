@@ -1,5 +1,8 @@
 # Status
 
+### Grok handoff, Dec 22 intake (migration 0330)
+Bell Canyon, Oak Glen, Pala, Rainbow and Rowland Heights were filed under the wrong county (all 568 city centres checked against the Census county lookup; only these five differed). Table fixed and stored rows moved. baywaterlights.com and pendleton added to blocked-sites. Cypress 5422 Lincoln Ave left as is: its name already says "(Business)". Site errors issue #981 (Covina winners unannounced) was already answered.
+
 ### Handoff check, Dec 22
 No new Grok request and no new site error. Migration 0329 merges the two Palmdale "Sparkle on the Square" pins (Grok, Nov 21). Test helper `ptToday` now adds calendar days: it failed `main`'s tests between 11pm and midnight Pacific. Older `Status: open` notes (Nov 17 to Dec 8) were only checked for rows still on the map, not re-worked line by line.
 
