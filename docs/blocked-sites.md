@@ -86,3 +86,6 @@ baywaterlights.com (`ERR_SSL_PROTOCOL_ERROR` in curl, Firecrawl and Grok's brows
 
 ## Left over from older Grok notes (added 2026-12-22)
 coronadoflowershow.org, thewineryrestaurants.com, billysatthebeach.net, www.newportbeachca.gov (403); chabadnewportbeach.com, snow-valley.com (no response). www.tustinca.org answered 200 on 2026-12-22 (it gave 502 on Dec 16), so it is not listed. Same rule: no spoofing, no retries.
+
+## Dec 23, 2026 additions (from Grok's run)
+visitwestvalley.org (`ERR_SSL_PROTOCOL_ERROR` in Grok's browser, Ice at Canoga Park page). Recheck later; do not disable certificate checks.

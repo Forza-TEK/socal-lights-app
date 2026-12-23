@@ -1,5 +1,8 @@
 # Status
 
+### Grok handoff, Dec 23 intake (migration 0332)
+The 8 events missing from `/api/events` are hidden on purpose by house posts at the same address. The Oxnard gingerbread exhibit was wrongly hidden by a different post (Reindeer Garden) and now shows; Candlelight at Europa Village moved to 41150 Via Europa. Site errors #986 was already answered.
+
 ### Site error #986: syntax old phones cannot read (Dec 23)
 `app.js` and `addflow.js` used `||=`, which iOS before 14 and Chrome before 85 cannot parse, so the map never loaded there. Rewritten; `tests/old-browsers.test.mjs` keeps it out. No open Grok requests.
 
