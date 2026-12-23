@@ -270,7 +270,7 @@ const homeTitleOf = (t, city) => (/^home at \d/i.test(String(t || "")) && city ?
 function placeHouses() {
   SHOW.forEach((p) => { p.title = homeTitleOf(p.title, p.city); });
   const byCity = {};
-  SHOW.forEach((p) => { (byCity[p.city] ||= []).push(p); });
+  SHOW.forEach((p) => { (byCity[p.city] || (byCity[p.city] = [])).push(p); });
   Object.values(byCity).forEach((list) => list.filter((p) => !p.address).forEach((p, i) => {
     const a = i * 2.4, r = i ? 0.006 * Math.sqrt(i) : 0;
     p.plat = p.lat + r * Math.sin(a); p.plng = p.lng + r * Math.cos(a);

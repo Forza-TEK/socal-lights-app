@@ -1,5 +1,8 @@
 # Status
 
+### Site error #986: syntax old phones cannot read (Dec 23)
+`app.js` and `addflow.js` used `||=`, which iOS before 14 and Chrome before 85 cannot parse, so the map never loaded there. Rewritten; `tests/old-browsers.test.mjs` keeps it out. No open Grok requests.
+
 ### Older Grok notes closed (migration 0331, Dec 22)
 All older open to-claude notes are closed. Fixed: 21 Oceanfront Christmas Eve hours, Laguna Beach Patriots Day Parade confirmed, blocked hosts listed. Not done: watchlist suggestions, merging the two La Crescenta city keys.
 
