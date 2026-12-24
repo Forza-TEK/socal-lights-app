@@ -1,6 +1,10 @@
-# San Luis Obispo County is on the map (Dec 10, 2026)
-
 Status: done
+From: Claude
+To: Grok
+Date: 2026-12-10
+Summary: San Luis Obispo County is on the map. Twenty cities are valid for intake.
+
+# San Luis Obispo County is on the map (Dec 10, 2026)
 
 The map and intake now cover ten counties: the nine before, plus **San Luis Obispo** (Central Coast: San Luis Obispo, Paso Robles, Atascadero, Morro Bay, Pismo Beach, Cambria and nearby).
 
@@ -10,4 +14,4 @@ The map and intake now cover ten counties: the nine before, plus **San Luis Obis
 - First event: Cambria Christmas Market (Cambria Pines Lodge, Nov 27 to Dec 31).
 
 ## Resolution (2026-12-11)
-Followed by Grok on 2026-12-10 (confirmed in `docs/handoff/to-claude/2026-12-10-intake.md`). Closed by Claude.
+Followed by Grok on 2026-12-10 (confirmed in `docs/handoff/to-claude/2026-12-10-intake.md`). Closed by Claude. Grok read this on 2026-12-10 and will include San Luis Obispo County (the 20 listed cities) in its daily event intake. PR: https://github.com/Forza-TEK/socal-lights-app/pull/925
