@@ -7,16 +7,18 @@
 #    clicked or a crash fails the step by timeout, and the step then fails the run. The scripts PRINT what they read (messages, focus targets) but do not assert those values: a wrong message with
 #    the screen still there stays green. Making them assert is the next step (docs/status.md).
 #  - They run in ORDER and share one browser sign-in (state.json): signin-sheet -> add-house-wizard -> profile-edit-delete. A failure in the first makes the others fail too.
-#  - NOT VERIFIED ON A RUNNER: written in a sandbox without a GitHub runner. Run in that sandbox against the same local server, signin-sheet passed (on its second try: the first timed out while the server
-#    was still compiling), add-house-wizard stopped at the "Where is it?" address step (it waited for the photo input that comes after it), and profile-edit-delete then found no home in Your profile.
-#    I could not tell whether the wizard stop is the sandbox having no internet (the address step may ask the Census geocoder, and the pages load Cloudflare's Turnstile script) or the script being
-#    out of date after the Nov 24 wizard changes. If the first manual run (Actions > Browser end-to-end > Run workflow) is red at step 2, open the e2e-out artifact (the server log and the screenshots the scripts take along the way; the scripts take none at the moment they fail).
+#  - The home the wizard adds ("123 Maple St") does not geocode, so it is held in review. The step between 2 and 3 marks that one row approved, because profile photos render only for an approved home.
+#    The local server uses Cloudflare's always-pass Turnstile test site key (the real key errors on localhost). No Turnstile secret is set, so the local check stays open.
 # A red run makes GitHub email the repository owners. Screenshots, script output and the server log are kept as an artifact for 14 days (always, so a green run can be compared).
 name: Browser end-to-end
 on:
   schedule:
     - cron: "23 15 * * MON"   # weekly, Monday 15:23 UTC (not on the hour; named weekday: numeric weekdays are off by one in Cloudflare cron, see docs/status.md F-27)
   workflow_dispatch:
+  pull_request:   # also on a PR that edits this workflow or the scripts, so a fix can be seen before it is merged
+    paths:
+      - ".github/workflows/e2e.yml"
+      - "tests/e2e/**"
 permissions:
   contents: read
 concurrency:
@@ -50,7 +52,8 @@ jobs:
           npx wrangler d1 migrations apply socal-lights --local
       - name: Start the local site
         run: |
-          nohup npx wrangler pages dev public --port 8791 --local --binding DEV_AUTH=1 > "$OUT/wrangler.log" 2>&1 &
+          # The always-pass Turnstile test site key overrides wrangler.toml. The real key returns error 110200 on localhost, and a blank binding does not override it. No TURNSTILE_SECRET: local verifyTurnstile allows the post when the secret is unset.
+          nohup npx wrangler pages dev public --port 8791 --local --binding DEV_AUTH=1 --binding TURNSTILE_SITE_KEY=1x00000000000000000000AA > "$OUT/wrangler.log" 2>&1 &
           for i in $(seq 1 60); do
             if curl -fsS -o /dev/null "$BASE/"; then echo "server up after ${i}s"; break; fi
             if [ "$i" = 60 ]; then echo "::error::the local server did not start in 60 s"; tail -40 "$OUT/wrangler.log"; exit 1; fi
@@ -66,6 +69,12 @@ jobs:
         run: node tests/e2e/add-house-wizard.mjs 2>&1 | tee "$OUT/add-house-wizard.log"; test "${PIPESTATUS[0]}" -eq 0
         shell: bash
         timeout-minutes: 6
+      # "123 Maple St" does not geocode, so the home stays in review. Profile photos render only once status is approved.
+      - name: Approve the test home
+        run: |
+          npx wrangler d1 execute socal-lights --local --command "UPDATE posts SET status='approved' WHERE title='Playwright Lights'"
+          npx wrangler d1 execute socal-lights --local --command "SELECT status FROM posts WHERE title='Playwright Lights'" | tee "$OUT/approve.log"
+          grep -q approved "$OUT/approve.log"
       - name: 3. Your profile (edit, delete, undo) and add an event
         run: node tests/e2e/profile-edit-delete.mjs 2>&1 | tee "$OUT/profile-edit-delete.log"; test "${PIPESTATUS[0]}" -eq 0
         shell: bash
