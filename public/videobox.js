@@ -7,7 +7,7 @@ export const MAX_VIDEO_MB = 40, MAX_VIDEO_SECONDS = 75;
 export function videoBoxHtml(h, { noun = "home" } = {}) {
   const id = esc(h.id || "x"), file = h.video_file || "", link = h.video || "", ok = !!h.video_ok, has = !!(file || link);
   const preview = file ? `<video controls playsinline preload="metadata" src="/api/photo/${esc(file)}"></video>` : link ? `<p class="small">Video link: <a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a></p>` : "";
-  const msg = file ? (ok ? `Your video is live: people can watch it on your ${noun}'s page.` : "Uploaded. It shows on the map once it is approved, usually within a day. You can watch it here meanwhile.") : link ? `This link shows as a Watch the video button on your ${noun}'s page.` : `No video yet. Upload a short clip (up to about a minute, ${MAX_VIDEO_MB} MB) or paste a YouTube or Vimeo link.`;
+  const msg = file ? (ok ? `Your video is live: people can watch it on your ${noun}'s page.` : "Uploaded. Your video is live.") : link ? `This link shows as a Watch the video button on your ${noun}'s page.` : `No video yet. Upload a short clip (up to about a minute, ${MAX_VIDEO_MB} MB) or paste a YouTube or Vimeo link.`;
   return `<div class="vbox" data-vbox>${preview}<p class="small muted" data-vmsg role="status">${msg}</p>
     <div class="padd"><label class="btn out sm" for="vf-${id}">${has ? "Replace with a clip" : "Upload a video"}</label><input id="vf-${id}" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" hidden data-evideo>
       <button type="button" class="btn out sm" data-vlink-open>Paste a link</button>${has ? '<button type="button" class="btn out sm" data-vrm>Remove video</button>' : ""}</div>
@@ -43,7 +43,7 @@ export function wireVideoBox(root, { item, url, noun = "home", friendly = (e) =>
     const info = await inspectVideo(file); if (info.error) return say(info.error);
     if (info.seconds > MAX_VIDEO_SECONDS) return say(`That video is ${Math.round(info.seconds)} seconds. Keep it to about a minute so it loads quickly on phones.`);
     say(`Uploading ${Math.max(1, Math.round(file.size / 1048576))} MB… this can take a minute on a phone connection.`);
-    try { set(await upload(file)); say("Uploaded. It shows on the map once it is approved, usually within a day."); } catch (x) { say(friendly(x)); }
+    try { set(await upload(file)); say("Uploaded. Your video is live."); } catch (x) { say(friendly(x)); }
   });
   root.addEventListener("click", async (e) => {
     const open = e.target.closest("[data-vlink-open]"), save = e.target.closest("[data-vlink-save]"), rm = e.target.closest("[data-vrm]");

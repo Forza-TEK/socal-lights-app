@@ -1,0 +1,2 @@
+-- Wakefield Winter Wonderland: use the official @wakefieldwinterwonderland Instagram photo (post C0Xs17Nv8gE, Dec 2023: penguin igloo with the Wakefield banner), chosen by the owner 2026-12-11, cropped and hosted at public/img/events/. Replaces the 2018 press photo from 0316.
+UPDATE events SET image='/img/events/lg-wakefield-winter-wonderland.jpg', updated_at=datetime('now') WHERE id='lg-wakefield-winter-wonderland';

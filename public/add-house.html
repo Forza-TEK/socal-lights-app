@@ -18,14 +18,14 @@
 <body>
 <div id="app"></div>
 <script type="module">
-import { themeBtn, acctHtml, mountAcct, run, ts, esc, input, area, select, tile, check, photoField, videoField, videoRow, photoRow, sumRow, validSite, isEmail, PRIV, OPT, today, pvCard, nlCheck, nlSave, bad, apiError } from "/addflow.js?v=20261210a";
-import { mountVideoSlot, sendPostedVideo } from "/videobox.js?v=20261121a";
+import { themeBtn, acctHtml, mountAcct, run, ts, esc, input, area, select, tile, check, photoField, videoField, videoRow, photoRow, sumRow, validSite, isEmail, PRIV, OPT, today, pvCard, nlCheck, nlSave, bad, apiError } from "/addflow.js?v=20261223a";
+import { mountVideoSlot, sendPostedVideo } from "/videobox.js?v=20261213e";
 import { draftKey } from "/drafts-local.js?v=20261111z";
 import { capture, take } from "/chatprefill.js?v=20261111b";
 import { SEASONS, defaultSeason } from "/seasons.js?v=20261115a";
 import { normPhone, PHONE_HELP } from "/norm.js?v=20261102b";
 import { me, signIn } from "/auth.js?v=20261116a";
-import { CITY } from "/cities.js?v=20261210a";
+import { CITY } from "/cities.js?v=20261213d";
 const qs = new URLSearchParams(location.search), cities = Object.keys(CITY).sort();
 capture(SEASONS, cities, "home"); // arrived from the AI assistant: remember the values (they survive sign-in) and tidy the address bar
 const cfg = await ts.init(); // the "I am human" check on the last step (the server verifies it; sign-in alone does not prove a person is posting)
@@ -109,7 +109,7 @@ const steps = [
       if (!r.ok) throw apiError(r, j, "Couldn't send that. Try again in a moment.");
       await nlSave(x, pro(x) ? "installer" : "family", "add-house");
       const mail = j.receipt === "queued" || j.receipt === "sent" ? `<p class="small muted" role="status">A confirmation email is on its way to <b>${esc(j.email || x.email)}</b>. If it does not arrive in a few minutes, check your spam folder.</p>` : "", row = (b, t) => `<div><b style="font-weight:500">${b}</b><br><span class="muted">${t}</span></div>`;
-      const vres = await sendPostedVideo(j.id, { file: x._video, link: x.videoLink }), vslot = vres.sent ? `<p class="help" role="status" style="margin:18px 0">${vres.sent === "clip" ? "Your video is uploaded. It shows on the map once it is approved, usually within a day." : "Your video link is on your display."}</p>` : `${vres.error ? `<p class="err" role="alert" style="margin:18px 0 0">${esc(vres.error)} Your display is saved: add the video below or from Your profile.</p>` : ""}<div id="vslot" style="margin:18px 0"></div>`;
+      const vres = await sendPostedVideo(j.id, { file: x._video, link: x.videoLink }), vslot = vres.sent ? `<p class="help" role="status" style="margin:18px 0">${vres.sent === "clip" ? "Your video is uploaded and live." : "Your video link is on your display."}</p>` : `${vres.error ? `<p class="err" role="alert" style="margin:18px 0 0">${esc(vres.error)} Your display is saved: add the video below or from Your profile.</p>` : ""}<div id="vslot" style="margin:18px 0"></div>`;
       api.finish(j.status === "published"
         ? `<h1>You're on the map!</h1><p class="help">Your display is live now. The site owner may look it over and email you if anything needs fixing.</p>${mail}${vslot}<div><h2 style="margin-bottom:6px">What happens next</h2><div class="list">${row("Families can find it now.", "Open it on the map to see how it looks.")}${row("Add photos or fix details any time.", "Open Your profile, find the home and choose Edit. You can change the photos, the address, the season and the text.")}${row("We may look it over.", "If anything needs fixing we email you.")}</div></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/#h-${esc(j.id)}">See it on the map</a><a class="btn out" href="/profile#displays">Edit it or add photos</a><a class="btn out" href="/add-house">Add another</a></div>`
         : `<h1>Thanks! You're in review.</h1><p class="help">${j.held === "address" ? "We could not find that street address on the map, so a person will check it first. They may email you with questions. You can fix the address from Your profile while you wait." : "The site owner will look it over and publish it to the map. They may email you with questions."}</p>${mail}${vslot}<div><h2 style="margin-bottom:6px">What happens next</h2><div class="list">${row("A person looks it over.", "Nothing is public until it is approved.")}${row("We email you.", "You hear from us when it is on the map, or if we need something from you.")}${row("You can still change it.", "Open Your profile, find the home and choose Edit to add photos or fix details while you wait.")}</div></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/profile#displays">See it in Your profile</a><a class="btn out" href="/">Back to the map</a><a class="btn out" href="/add-house">Add another</a></div>`);

@@ -17,7 +17,7 @@ export async function onRequestGet({ env }) {
   const dst = /PDT/.test(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", timeZoneName: "short" }));
   const day = new Date(`${ptDate}T00:00:00${dst ? "-07:00" : "-08:00"}`).toISOString().slice(0, 19).replace("T", " ");
   const week = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 19).replace("T", " ");
-  const [waitHomes, waitEvents, waitContests, reports, claims, eventClaims, grokHeld, homesLive, evStats, contestsLive, installers, users, newUsers, subsToday, homesToday, entriesToday, votesWeek, litToday, hits, recentHomes, recentEvents, contests, activity] = await Promise.all([
+  const [waitHomes, waitEvents, waitContests, reports, claims, eventClaims, grokHeld, homesLive, evStats, contestsLive, installers, installersPending, users, newUsers, subsToday, homesToday, entriesToday, votesWeek, litToday, hits, recentHomes, recentEvents, contests, activity] = await Promise.all([
     n("SELECT COUNT(*) AS n FROM posts WHERE status = 'pending' AND contest_id IS NULL"),
     n("SELECT COUNT(*) AS n FROM event_submissions WHERE status = 'pending'"),
     n("SELECT COUNT(*) AS n FROM contests WHERE status = 'pending' OR (status = 'live' AND note != '')"),
@@ -29,6 +29,7 @@ export async function onRequestGet({ env }) {
     loadEventStats(env, ptDate), // what the public map shows (not every row ever stored), and the data health counts
     n("SELECT COUNT(*) AS n FROM contests WHERE status = 'live' AND announced = 0"),
     n("SELECT COUNT(*) AS n FROM installers WHERE status = 'active'"),
+    n("SELECT COUNT(*) AS n FROM installers WHERE status = 'pending'"), // registered but hidden until switched on in Installers
     n("SELECT COUNT(*) AS n FROM users"),
     n("SELECT COUNT(*) AS n FROM users WHERE created_at > ?", week),
     n("SELECT COUNT(*) AS n FROM event_submissions WHERE created_at >= ?", day),
@@ -67,9 +68,9 @@ export async function onRequestGet({ env }) {
     revenue: rev, errors, runs,
     funnel: { steps: STEPS, counts: await funnelCounts(env), refs: refRows.map((r) => ({ code: r.page.slice(4), today: r.today || 0, week: r.week || 0 })) },
     trends: { days, houses: tHouses, votes: tVotes, accounts: tAccounts, views: tViews, topPages, clicks },
-    attention: { waitHomes, waitEvents, waitContests, reports, claims, eventClaims, grokHeld, waitVideos: await n("SELECT COUNT(*) AS n FROM posts WHERE status = 'approved' AND video_file != '' AND video_ok = 0"), orphanHomes: await n("SELECT COUNT(*) AS n FROM posts WHERE (user_id IS NULL OR user_id = '') AND contest_id IS NULL AND status != 'declined'"), /* F-12: homes with no owner account: GET /api/admin/orphan-homes lists them, the home's Transfer box links one */ waitEventVideos: await n("SELECT COUNT(*) AS n FROM events WHERE video_file != '' AND video_ok = 0") }, // uploaded video clips waiting for Admin's approval
+    attention: { claimInstaller: claims ? await env.DB.prepare("SELECT installer_id AS id FROM posts WHERE installer_id IS NOT NULL AND installer_confirmed = 0 AND poster_type != 'installer' AND status = 'approved' ORDER BY created_at LIMIT 1").first().then((r) => (r && r.id) || "").catch(() => "") : "", waitHomes, waitEvents, waitContests, reports, claims, eventClaims, grokHeld, waitVideos: await n("SELECT COUNT(*) AS n FROM posts WHERE status = 'approved' AND video_file != '' AND video_ok = 0"), orphanHomes: await n("SELECT COUNT(*) AS n FROM posts WHERE (user_id IS NULL OR user_id = '') AND contest_id IS NULL AND status != 'declined'"), /* F-12: homes with no owner account: GET /api/admin/orphan-homes lists them, the home's Transfer box links one */ waitEventVideos: await n("SELECT COUNT(*) AS n FROM events WHERE video_file != '' AND video_ok = 0") }, // uploaded video clips waiting for Admin's approval
     today: { homes: homesToday, events: subsToday, entries: entriesToday },
-    live: { homes: homesLive, events: evStats.map.total, eventsConfirmed: evStats.map.confirmed, eventsExpected: evStats.map.expected, contests: contestsLive, installers },
+    live: { homes: homesLive, events: evStats.map.total, eventsConfirmed: evStats.map.confirmed, eventsExpected: evStats.map.expected, contests: contestsLive, installers, installersPending },
     people: { users, newUsers, votesWeek, hits, litToday },
     recent, contests, activity,
   }, { headers: { "cache-control": "no-store" } });

@@ -1,5 +1,96 @@
 # Status
 
+### Tests red on main from Dec 24 (fix on branch `claude/determined-allen-mw79pi`, not merged)
+`tests/archive-ended.test.mjs` counted real Oct 24 events that are now past the 60-day archive cutoff. The test now starts from an empty events table; 1478 tests pass. Until merged, every PR (including Grok intake #990) fails Tests.
+
+### Grok handoff, Dec 23 intake (migration 0332)
+The 8 events missing from `/api/events` are hidden on purpose by house posts at the same address. The Oxnard gingerbread exhibit was wrongly hidden by a different post (Reindeer Garden) and now shows; Candlelight at Europa Village moved to 41150 Via Europa. Site errors #986 was already answered.
+
+### Site error #986: syntax old phones cannot read (Dec 23)
+`app.js` and `addflow.js` used `||=`, which iOS before 14 and Chrome before 85 cannot parse, so the map never loaded there. Rewritten; `tests/old-browsers.test.mjs` keeps it out. No open Grok requests.
+
+### Older Grok notes closed (migration 0331, Dec 22)
+All older open to-claude notes are closed. Fixed: 21 Oceanfront Christmas Eve hours, Laguna Beach Patriots Day Parade confirmed, blocked hosts listed. Not done: watchlist suggestions, merging the two La Crescenta city keys.
+
+For Rey (reported by Grok, not re-checked):
+- **Before Dec 31:** `grok-andaz-san-diego-nyelectr-39904a` still shows confirmed; Grok saw Eventbrite mark it cancelled (Nov 20). Approve the removal or not.
+- Doubtful rows: `noc-nixon-holiday-tree-showcase`, `g15-temecula-on-ice`, `g15-electric-light-festival-le` (no 2026 page); `la-jolla-fireworks` (dead link); `g13-chula-vista-christmas-circle` (hours still say "Expected").
+- Same-URL dedupe rule (blocks multi-venue lists); stale `GROK_INTAKE_KEY` on Grok's box.
+
+### Grok handoff, Dec 22 intake (migration 0330)
+Bell Canyon, Oak Glen, Pala, Rainbow and Rowland Heights were filed under the wrong county (all 568 city centres checked against the Census county lookup; only these five differed). Table fixed and stored rows moved. baywaterlights.com and pendleton added to blocked-sites. Cypress 5422 Lincoln Ave left as is: its name already says "(Business)". Site errors issue #981 (Covina winners unannounced) was already answered.
+
+### Handoff check, Dec 22
+No new Grok request and no new site error. Migration 0329 merges the two Palmdale "Sparkle on the Square" pins (Grok, Nov 21). Test helper `ptToday` now adds calendar days: it failed `main`'s tests between 11pm and midnight Pacific. Older `Status: open` notes (Nov 17 to Dec 8) were only checked for rows still on the map, not re-worked line by line.
+
+### Grok handoff, Dec 21 intake (migration 0328)
+`dca-lunar-new-year` now ends Feb 21, 2027 and is `confirmed`, from Disney's 2027 press release. pennypickles.org (broken TLS) added to blocked-sites. The stale GROK_INTAKE_KEY in Grok's box still waits for Rey.
+
+### Handoff check, Dec 21
+`main` tests were failing on expired contest test dates (two tests now freeze the clock). Migration 0327: merged the duplicate Riverside Lunar Festival and Willowbrook Noon Year Party rows, updated Galway Downs to Winterland. Most older `Status: open` notes (Nov 17 to Dec 7) are still not re-worked.
+
+### Stale source links: two relinked, four left (Dec 19, migration 0325)
+From Grok's Dec 18 list. Relinked `sleepy` (Sleepy Hollow Lights, Torrance: old link was the Discover LA homepage and 404s; now Houseberry's 2026 guide) and `lg-merry-tage-court-scripps-ranch` (old page said "Updated 2018"; now theresandiego.com, nightly Dec 1-31, 2026). Links only, no dates or text changed. Left alone because no 2026 source exists: `citadel` (tree lighting was Nov 7, no official 2026 page found), `cg2-glendale-1524-hillcrest` (city pages are the 2025 contest), `soc-sdr-griswolds-poway` (only 2022/2025 sources), `g18-magic-in-the-cove-lucerne-valley` (county listing is Dec 2025). Not changed without a real source; Grok's browser pass can look again. Live DB not re-queried (no D1 access this session).
+### Contest poster and yard sign: phone preview and printing (Dec 19)
+Owner, on an iPhone, as a contest owner: the poster preview was squashed (heading cut off to "Show off your lig", the two date pills on top of each other, the web address missing) and printing showed the whole admin page instead of the poster. Two causes. (1) The poster text blocks shrink-wrapped to their text while their font sizes were in container units (cqw); iPhone Safari measured those as zero width, so the text overflowed. The blocks now fill the width and centre with text-align, pills and the address are inline (`public/printables.css`, `printables.js`; `?v=20261219a`). (2) The Print button removed the poster sheet on "afterprint", which iPhone Safari fires immediately, before the preview is drawn. The sheet now stays until the next tap or two minutes (`public/organizer.html`). Checked the new layout in desktop Chromium at phone width (looks right); WebKit/iPhone is not available to me, so NOT confirmed on the phone. Paper size: iPhone ignores the page-size rule, so choose Letter (the owner's screenshot had Tabloid).
+
+### Dashboard claim card opens the installer (Dec 19)
+Owner: "I can't see where to confirm an installers claim." The Home card "1 installer claim on a home, to confirm" only opened the Installers list; the Confirm button is inside the installer's record, so it was a second hidden step. The card now opens that installer's record directly (dashboard returns `claimInstaller`; `data-popen` on the card), where "Confirm: <home> was installed by <installer>" is. `admin.js?v=20261219a`. Not seen on a phone.
+
+### Grok handoff, Dec 18 (hike links)
+Migration 0324 relinks the five First Day Hike rows to parks.ca.gov/firstdayhikes. pendleton.usmc-mccs.org added to blocked-sites. Intake still drops `#` fragments on purpose. Stale GROK_INTAKE_KEY still waits for Rey.
+
+### Tutorials updated for Dec 7-17 changes: vote and team (Dec 17)
+Checked all 44 tutorial scripts against every user-visible change since the Dec 7 recording. Only two needed new recordings: `vote` (new step: the contest page's Visit the homes card now has All homes / Choose homes, plus Winners only once a contest has winners, PR 962) and `team` (new step: the organizer's Judges tab has a Choose homes button per judge, PR 919). Both remade as computer and phone videos (Kokoro `af_heart`, same pipeline). Not re-recorded: the route-start change (PR 960) because the on-screen copy still says "each route starts where the last one ended", and the video-approval change (PR 945) because no tutorial mentions video approval. Recorded against the Choose homes fix (chosen homes were struck through like visited ones; separate PR). Videos shrunk with `shrink.sh`.
+
+### Contest routes: choose which homes to route to (Dec 17)
+The Covina organizer could not route to just the winners: the contest page's "Visit the homes" split every home into routes of 9 that could not be changed. Now it has three buttons: All homes (as before), Winners only (announced awards, plus homes the organizer named "WINNER - ..."), and Choose homes (tick any homes; the routes are rebuilt from only those, with "Pick the winners" and "Clear" shortcuts). Routes are still split into 9 or fewer. `public/tour.js`, `contest.html`, `routes.css`; `tour.js?v=20261217b`, `routes.css?v=20261217b`, `app.js?v=20261217b`. The map's "Route these" sheet is unchanged. First-screen budget raised 462000 to 466000 (tour.js is preloaded). Not seen on a phone.
+### Grok handoff, Dec 17 (market type, blocked hosts)
+Markets use type `show` (no new type added). Blocked hosts added to `docs/blocked-sites.md`. Parent-source watchlist asks recorded as answered; the San Diego Chinese New Year dates stay `expected` until an official page gives them. Docs only. Rey still needs to rotate the stale GROK_INTAKE_KEY.
+
+### Route 2+ now gets the GO button in Apple Maps (Dec 17)
+Owner's screenshots: route 1 opened with My Location and a GO button; later routes opened from a fixed pin ("52 Sansovino", the end of the previous route) and showed only Steps. Apple Maps shows GO only when the route starts at the phone's location. Cause: `public/tour.js` gave routes 2+ an explicit start at the last stop of the previous route. They now start from where the phone is (you are at the end of the last route by then); the heading says "from where you are (after route N)". `tour.js?v=20261217a`, `app.js?v=20261217a`. Not seen on a phone. Trade-off: planning route 3 while still at home now starts from home, not from the end of route 2.
+
+### Grok handoff, Dec 15 (season-end categories)
+Categories can carry `until` (MM-DD) in `scripts/coverage-categories.mjs`; menorah and tree-lighting end Dec 13, thanksgiving Nov 30, so they leave `thin_categories` and the coverage report until next summer (check dates yearly). Migration 0322 swaps the Rosemead sleigh-rides link to the 2026 release. Note: docs/handoff/to-grok/2026-12-15-season-end-categories.md.
+
+### Grok handoff asks, Dec 12-13 (Dec 13)
+`/api/intake/updates` accepts `hours_not_listed` for home displays; the intake photo check retries a 404 with a browser-style GET; `events_to_confirm` leaves out events starting more than 60 days out; tree-lighting minimum 150 to 40, menorah 25 to 5. Left for Rey: the stale `GROK_INTAKE_KEY` in Grok's box, whether to remove Imaginarium Fairplex, a URL-only update. Note for Grok: `docs/handoff/to-grok/2026-12-13-intake-asks-answered.md`. Older `Status: open` intake logs from Nov 17 to Dec 7 were not re-worked.
+
+### Site errors: in-app browser noise filtered (Dec 13)
+Issue "Site errors" listed `Object Not Found Matching Id:1, MethodName:update, ParamCount:4` (3 in 24 h). It is thrown by a script an in-app browser injects, no file of ours. Added to `NOISE` in `functions/api/client-error.js` and `NOISE_LOG_SQL` in `functions/_lib/oplog.js`, with a test.
+
+### Approve buttons inside the Edit windows (Dec 13)
+Owner: "I click on what's editing and there is no way to approve it." The house Edit window and the event Edit window had only Save and Cancel; approving lived only on the detail page / list. Now a house still waiting shows "Save and approve" (plus "Approve video" if it has a clip waiting) in its Edit window, and an event waiting for review shows "Save and publish" (publishes as expected, not confirmed). `public/admin/admin.js` `?v=20261213f`. Not seen in a browser; the admin is behind Access.
+
+### Uploaded videos publish without approval (Dec 13, migration 0321)
+Owner asked to auto-approve everything submitted. What was actually waiting: houses and events already publish on their own unless a safety hold applies (address not found, text trips the review words, busy day), so the only routine manual step was uploaded video clips. Clips on houses, events and contest entries now go live at once (`setVideoFile`, `setEventClip`, event clip route, messages in videobox/add-house/contest-enter; `?v=20261213e` on videobox.js). Migration 0321 approves the two clips already waiting (Kaucher Family, Bollman House). Admin can still Remove a clip. Deliberately NOT opened up: event claims (approving makes someone the event's manager), the review-word and unfound-address holds, other-city contest entries, installer profiles with review-word text. Owner can say if they want any of those opened too. Not seen on a phone.
+
+### St. Albans (San Marino) added (Dec 13, migration 0320)
+Owner shared a reel (@jackielee_re, six San Gabriel Valley displays). Checked against the live DB: Upper Hastings Ranch, Harbeck Lights, Christmas Tree Lane (Altadena), Enchant and Descanso were already on the map. Only St. Albans Road, San Marino was missing; added `st-albans-san-marino-lights` (drive, free, expected, Dec 13-26 season window, street pin from OpenStreetMap, source link is the reel). No dates or hours are published anywhere I found, so it is `expected`. Not seen on a phone.
+
+### Admin can confirm an installer's claim on a home (Dec 13)
+Owner asked why the dashboard still said "installer claim on a home, to confirm" after they confirmed. DB: the claim (Heritage Square Reindeer Garden, Oxnard, naming In the Mix Events) is still unconfirmed. What the owner switched on was the installer profile, a different action. Confirming a claim existed only on the installer's own page, and this installer has no owner account, so nobody could clear it. Now the installer's record in Admin lists a "Confirm: <home> was installed by <installer>" button for each unconfirmed claim (new `confirm_home` action in `functions/api/admin/installers/[id].js`, same effect and homeowner email as the installer's own confirm). Test added; `?v=20261213d`. Not seen on a phone; the claim stays open until the owner taps Confirm.
+### Admin Home cards refresh themselves (Dec 13)
+Owner: "the dashboard isn't updating correctly". Every number on the Home screenshot matched the live DB (26 houses, 4 installers, 1 installer claim, 0 Grok held, 3 contest entries today, 2,747 map events). The real gap: the earlier fix refreshed only the menu badges, while the Home cards loaded once per visit. Now Home re-reads every 60 seconds and when the tab is shown again, only while Home is showing and no modal is open, and keeps the scroll position (`public/admin/admin.js`, `?v=20261213c`). Not seen on a phone.
+
+### Admin: a pending installer can now be switched on (Dec 13)
+Owner asked where to switch on the installer waiting for approval. Bug found: the Installers tab showed a `pending` installer as "Active" with a "Hide" button, so there was no way to switch it on (the API's `show` action already sets it active). Now a pending installer shows "Waiting for you" with a "Switch on" button (also in the installer's detail view). `public/admin/admin.js`, `?v=20261213b`. Claude did not switch anyone on; In the Mix Events is still waiting. Not seen on a phone.
+
+### Rodeo Drive holiday lights added (Dec 13, migration 0319)
+Owner shared a reel (@lianturnbo, 15 SoCal Christmas spots). Checked each against the live DB: everything was already on the map (Ladera Ranch and Mission Viejo homes, Enchant L.A., The Grove, Americana, Coronado / Hotel del, Mission Inn, Newport boat parade, Irvine Spectrum, Terrace Theater Plaza, Holidayz at the Park, Dana Point lights, Irvine Park train, Hikari, Capistrano Lights) except Rodeo Drive. Added `rodeo-drive-holiday-lights` (walk, free, 2026-11-19 to 2027-01-03, "Evenings; check site", Rodeo Dr pin from OpenStreetMap, Rodeo Drive official site link (rodeodrive-bh.com; the Beverly Press press-release page, which backs the Nov 19 lighting, failed the CI link check)). The Nov 19 lighting is in the city's press release; the Jan 3 end date is from the reel only (no official end date found). Not seen on a phone.
+### Dashboard shows installers waiting for approval (Dec 13)
+Owner saw a fourth installer register while the dashboard said 3. Live DB: "In the Mix Events" (inthemixevents.com, no email, registered Dec 13) is `pending`; the dashboard counts only `active` installers, the Installers tab counts all four. The dashboard line now reads "3 installers" with "1 waiting for you to switch on" under it (`functions/api/admin/dashboard.js`, `public/admin/admin.js`, `?v=20261213a`). The installer is still hidden until switched on in Installers; not activated by Claude. Not seen on a phone.
+
+### Ten Corona decorated Christmas houses added (Dec 12, migration 0318)
+Owner shared the Around Corona "Decorated Christmas Houses" post (a list of ten addresses and streets, no dates or hours). None were on the map. Added as `drive`, `expected`, Dec 12-26, free, "Evenings; check site", venue "Home display (view from the street)". Five have street numbers (Census geocoder); five are streets only (Evergreen Loop 92883, Gingerbread Lane / Candy Cane Lane on Pueblo Rd, W Mission Ct, Grovewood Dr, Wild Dunes Cir), pinned on the street (OpenStreetMap, Census; Grovewood pin comes from a house on that street). Source link is the post itself (instagram.com/p/Dg1a-GOOhzP/, @around_corona, Dec 12; caption list matches the ten rows). Validator: 0 errors, shared-url warnings expected for a roundup. Not seen on a phone; live DB check after merge.
+
+### Held Grok rows release themselves; admin numbers stay fresh (Dec 11)
+Owner: post everything Grok provides, and the admin numbers are not updating. Live check: 144 Grok rows were held only for "the daily publishing limit was reached" (cap was 600). Now: `PUBLISH_PER_DAY` is 3000, and at the start of each intake call rows held for that reason are published (oldest first, within the cap, skipping removed homes and near-duplicates). Admin: the menu counts re-read every 60 seconds and when the tab is shown again, the request is `no-store`, and a count that fails on the server arrives as `null` and keeps its last number instead of showing 0 (`functions/api/admin/counts.js`, `public/admin/admin.js`, `?v=20261211b`). Tests: held-row release added; `landing-pages.test.mjs` still fails on main too. Not checked in the owner's live admin (Cloudflare Access login); live DB held count to be re-checked after merge and the next Grok call.
+
+### Grok follow-ups: Mentone blurb, city keys, blocked-sites log, library sources (Dec 11, migration 0315)
+Owner approved the list from `docs/handoff/to-claude/2026-12-10-intake.md`. Done: Mentone Library Winter Luau blurb changed (0315, guarded UPDATE); new city keys San Pedro, Wiseburn (Los Angeles) and 4S Ranch (San Diego) with approximate centre points (568 keys; `?v=20261211a`); library names stay venues; library calendars and other lead sources recorded in `docs/sweep-methods.md` section 10; blocked hosts logged with evidence in `docs/blocked-sites.md` (Akamai or Cloudflare challenge against cloud traffic, not against the owner's browser; we do not bypass it, the fix is the allowlist email or Grok's browser pass); Dec 9 and Dec 10 to-grok notes set to done; new note `docs/handoff/to-grok/2026-12-11-city-keys-and-sources.md`. Checked, no change: Bakersfield Christmas Town row already has no photo; the menorah and tree-lighting counts follow name matching (`scripts/coverage-categories.mjs`), so no `menorah` type was added. Not seen on a phone; live DB and deploy to be confirmed after merge.
+
 ### Intake accepts home displays with no hours, and homes on one map URL (Dec 10)
 Grok's request `docs/handoff/to-claude/2026-12-10-no-hours-home-maps.md` (owner approved): (1) a home display from an official public map that lists no hours can be sent with `shows: ["date", "place", "hours_not_listed"]` and no hours; it is stored as "Hours not listed; best viewed after dusk". Only for type `drive` (Christmas) or `family` (Halloween) with a numbered street address; sending hours or "time" with it is rejected. Real hours are still required for everything else, and the rejection message names the new option. (2) Homes (the same two types, numbered address) that share one map URL and start date are no longer blocked by the same-URL check, and the near-duplicate check never treats two homes at different street addresses as one event. Same address twice is still a duplicate; other event types keep the same-URL rule. `functions/_lib/intake.js`, `functions/_lib/dupes.js`, `docs/monetization/grok-browser-pass.md`, note to Grok `docs/handoff/to-grok/2026-12-10-no-hours-home-maps-live.md`, six tests in `tests/intake.test.mjs`. No migration. Risk to watch: rows with no hours now go live with "best viewed after dusk"; the owner chose this. Grok posts the 59 rows (Temecula 30, Yorba Linda 8, Menifee 21) after merge.
 
@@ -2293,3 +2384,15 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 
 ## Handoff packs rebuilt for Claude Design and Motion (Dec 9)
 - Six zips (Run a contest in two parts) rebuilt from fresh captures of all 44 videos, computer and phone, all clean: sponsor phone fixed (recorder taps the first line of a wrapped link), demo "Past results" has a finished contest, demo dates moved to Dec 19 to 21 (add-event, feature, event-partner had gone stale). Narration approved by the owner. Live videos were replaced Dec 7 (PR 894) by the recorder's own versions; the designed versions replace them only after the owner approves.
+
+## 2026-12-14 (routine)
+- Photo check keeps cdn-cgi/image links that 404 from our Worker. Starlight Circle, library rows and Ring of Lights rows left for Rey.
+
+## 2026-12-16 (routine, Grok handoff)
+- Migration 0323: Redondo PD Santa Sleigh Route 17 (tonight) and the Monrovia carriage rides link. Answered Grok's dedupe question (same-URL rule fired); rule left as is, waiting on Rey. Note: `docs/handoff/to-grok/2026-12-16-route17-and-dedupe-answer.md`.
+
+## 2026-12-20 (routine, Grok handoff)
+- Answered the Dec 19 intake note: no hosts blocked, no data change needed. Note: `docs/handoff/to-grok/2026-12-19-answer.md`. Stale key and 12-16 leftovers still wait for Rey.
+
+## 2026-12-20 (routine, Grok handoff 2)
+- Migration 0326: `sd-chinese-new-year-fair` link now https://sdcny.org/ (the sandiego.gov page 404s). Note: `docs/handoff/to-grok/2026-12-20-sdcny-link.md`.

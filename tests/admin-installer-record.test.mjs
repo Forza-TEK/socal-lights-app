@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { makeDB } from "./_d1.mjs";
-import { onRequestGet } from "../functions/api/admin/installers/[id].js";
+import { onRequestGet, onRequestPost } from "../functions/api/admin/installers/[id].js";
 
 test("the record's banner figures include the top-card counts, as numbers, with and without any stats", async () => {
   const { DB, raw } = makeDB(), env = { DB };
@@ -68,4 +68,15 @@ test("migration 0302 gives Ace Window and Solar Cleaning its owner, only while n
   const sql = readFileSync("migrations/0302_ace_window_owner.sql", "utf8");
   assert.match(sql, /UPDATE installers SET owner_email = 'acewindowandsolar@gmail\.com' WHERE id = 'b4cbfbb427be445b' AND slug = 'ace-window-and-solar-cleaning' AND owner_email = '';/);
   assert.equal((sql.match(/UPDATE /g) || []).length, 1, "one guarded update and nothing else");
+});
+
+test("admin can confirm a homeowner's claim for an installer nobody owns; a home that names another installer is refused", async () => {
+  const { DB, raw } = makeDB(), env = { DB };
+  raw.prepare("INSERT INTO installers (id,slug,name,status) VALUES ('i1','bright','Bright Nights','active'), ('i2','other','Other Co','active')").run();
+  raw.prepare("INSERT INTO posts (id,biz,title,city,status,installer_id,installer_confirmed,poster_type,contact_email,lat,lng,descr) VALUES ('p1','Home','Reindeer Garden','Oxnard','approved','i1',0,'homeowner','',34,-118,'x')").run();
+  const post = (id, body) => onRequestPost({ params: { id }, env, request: new Request("https://x.test/api/admin/installers/" + id, { method: "POST", body: JSON.stringify(body) }), waitUntil() {} });
+  assert.equal((await post("i2", { action: "confirm_home", post: "p1" })).status, 404);
+  assert.equal(raw.prepare("SELECT installer_confirmed c FROM posts WHERE id='p1'").get().c, 0);
+  assert.equal((await post("i1", { action: "confirm_home", post: "p1" })).status, 200);
+  assert.equal(raw.prepare("SELECT installer_confirmed c FROM posts WHERE id='p1'").get().c, 1);
 });

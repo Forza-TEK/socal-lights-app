@@ -159,3 +159,25 @@ test("update call records last_attempt; work order shows it and skip_attempted_d
     const w7 = await wo("?skip_attempted_days=7"); assert.equal(w7.paging.events_to_confirm_total, 3); assert.equal(w7.paging.skip_attempted_days, 7);
   });
 });
+
+test("hours_not_listed confirms a home display whose official page lists no hours; refused for other events and with hours", async () => {
+  await run(async () => {
+    const { env, raw, add } = mk(); add("home", { hours: "check site" }); add("show");
+    raw.prepare("UPDATE events SET type = 'drive' WHERE id = 'home'").run();
+    const noHrs = (id, o = {}) => row(id, { shows: ["date", "place", "hours_not_listed"], ...o });
+    const r = await call(env, { rows: [noHrs("home"), noHrs("show")] });
+    assert.equal(r.body.results[0].verdict, "applied");
+    assert.equal(state(raw, "home").status, "confirmed"); assert.equal(state(raw, "home").hours, "Hours not listed; best viewed after dusk");
+    assert.equal(r.body.results[1].verdict, "rejected");
+    assert.ok(checkUpdate(noHrs("home", { hours: "6pm–9pm" }), TODAY).problems);
+    assert.ok(checkUpdate(noHrs("home", { shows: ["date", "time", "place", "hours_not_listed"] }), TODAY).problems);
+  });
+});
+
+test("work order: an expected event starting more than 60 days out is not on events_to_confirm yet", async () => {
+  const day = (n) => new Date(Date.now() + n * 86400_000).toISOString().slice(0, 10);
+  const { env, add } = mk(); add("soon-x", { start: day(5), end: day(6) }); add("far-x", { start: day(120), end: day(121) });
+  const r = await call(env, null, "work-order?limit=500", workOrder, "GET");
+  const ids = r.body.events_to_confirm.map((e) => e.id);
+  assert.ok(ids.includes("soon-x")); assert.ok(!ids.includes("far-x"));
+});

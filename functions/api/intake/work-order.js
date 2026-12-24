@@ -6,6 +6,7 @@ import { SEASONS } from "../../../public/seasons.js";
 import { ptToday } from "../../_lib/time.js";
 import { CITY } from "../../../public/cities.js";
 
+export const CONFIRM_AHEAD_DAYS = 60;
 export const DEFAULT_LIST = 200, MAX_LIST = 500, MAX_SKIP_DAYS = 365;
 /** Reads an optional whole-number query parameter; returns { v } or { err }. */
 function intParam(sp, name, def, min, max) {
@@ -40,7 +41,8 @@ export async function onRequest({ request, env }) {
     };
     try { return await run(true); } catch { return await run(false); } // no attempts table yet: same lists, no history
   };
-  const confirm = await list("events.id, name, city, start_date, end_date, url", `status = 'expected' AND end_date >= ? AND ${mine}`);
+  // an event that starts more than CONFIRM_AHEAD_DAYS from now has no current-season page yet, so it joins this list only when it is that close
+  const confirm = await list("events.id, name, city, start_date, end_date, url", `status = 'expected' AND end_date >= ? AND start_date <= date('now', '${CONFIRM_AHEAD_DAYS} days') AND ${mine}`);
   const photo = await list("events.id, name, city, start_date, url", `(image IS NULL OR image = '') AND (owner_photos IS NULL OR owner_photos = '' OR owner_photos = '[]') AND end_date >= ? AND url != '' AND ${mine}`);
   const seasons = seasonReport(results, today).map((s) => ({ ...s, categories: s.categories.filter((c) => c.status !== "OK") })).filter((s) => s.categories.length);
   return reply(200, {

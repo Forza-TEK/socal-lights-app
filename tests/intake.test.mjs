@@ -7,7 +7,7 @@ import { onRequest as intake } from "../functions/api/intake/events.js";
 import { onRequest as workOrder } from "../functions/api/intake/work-order.js";
 import { onRequestGet as adminGet, onRequestPost as adminPost } from "../functions/api/admin/grok.js";
 import { onRequestPost as removalsPost } from "../functions/api/admin/removals.js";
-import { checkFields, checkImage, normalizeKinds, MAX_ROWS } from "../functions/_lib/intake.js";
+import { checkFields, checkImage, normalizeKinds, MAX_ROWS, PUBLISH_PER_DAY } from "../functions/_lib/intake.js";
 
 const KEY = "test-intake-key-0123456789abcdef";
 const NOW = "2026-11-15T20:00:00Z", TODAY = "2026-11-15";
@@ -109,7 +109,10 @@ test("photo link: kept as a link (never copied) on the event, dropped with a rea
     ];
     for (const [i, [u, re]] of bad.entries()) { const r = await send(env, [good({ name: DIFFERENT[i] + " bad photo", address: `${100 + i} Main St, Riverside, CA 92501`, url: `https://example.org/p${i}`, image_url: u })]); assert.equal(r.body.results[0].verdict, "published", u); assert.match(r.body.results[0].image, re, u); assert.equal(raw.prepare("SELECT image FROM events WHERE id = ?").get(r.body.results[0].id).image, null, u); }
     globalThis.fetch = head(200, "text/html"); const html = await send(env, [good({ name: "Html page fest", address: "201 Main St, Riverside, CA 92501", url: "https://example.org/q201", image_url: "https://example.org/a.jpg" })]); assert.match(html.body.results[0].image, /not a picture/);
-    globalThis.fetch = head(404, "text/html"); const gone = await send(env, [good({ name: "Gone photo fest", address: "202 Main St, Riverside, CA 92501", url: "https://example.org/q202", image_url: "https://example.org/a.jpg" })]); assert.match(gone.body.results[0].image, /no longer exists/);
+    const real404 = (getStatus) => async (u, o) => (o && (o.method === "HEAD" || o.method === "GET") && /example\.org\/a\.jpg/.test(u) ? (o.method === "HEAD" ? new Response(null, { status: 404 }) : new Response(null, { status: getStatus, headers: { "content-type": "image/jpeg" } })) : new Response(JSON.stringify({ result: { addressMatches: [{ matchedAddress: "X", coordinates: { x: -117.3717, y: 33.9806 } }] } })));
+    globalThis.fetch = real404(206); assert.equal((await checkImage("https://example.org/a.jpg", {}, globalThis.fetch)).image, "https://example.org/a.jpg", "HEAD 404 but a browser-style GET loads it: kept");
+    globalThis.fetch = real404(404); const gone = await send(env, [good({ name: "Gone photo fest", address: "202 Main St, Riverside, CA 92501", url: "https://example.org/q202", image_url: "https://example.org/a.jpg" })]); assert.match(gone.body.results[0].image, /no longer exists/);
+    globalThis.fetch = async () => new Response(null, { status: 404 }); assert.equal((await checkImage("https://assets.example.net/cdn-cgi/image/f=auto/x/a.jpg", {}, globalThis.fetch)).image, "https://assets.example.net/cdn-cgi/image/f=auto/x/a.jpg", "cdn-cgi/image 404 from our Worker: kept");
     globalThis.fetch = head(403, "text/html"); const blocked = await send(env, [good({ name: "Blocked site fest", address: "203 Main St, Riverside, CA 92501", url: "https://example.org/q203", image_url: "https://example.org/a.jpg" })]); assert.equal(blocked.body.results[0].image, "linked", "a site that refuses our check keeps the link");
     assert.equal((await checkImage("", {}, async () => { throw new Error("no fetch for an empty link"); })).image, "");
     assert.equal((await checkImage("https://example.org/a.jpg", {}, async () => { throw new Error("down"); })).image, "https://example.org/a.jpg", "cannot tell: keep");
@@ -291,8 +294,21 @@ test("the daily publishing cap holds rows instead of publishing them", async () 
   await run(async () => {
     const { env, raw } = mk();
     const ins = raw.prepare("INSERT INTO intake_events (id,status,name) VALUES (?, 'published', 'n')");
-    for (let i = 0; i < 600; i++) ins.run("grok-fill-" + i);
+    for (let i = 0; i < PUBLISH_PER_DAY; i++) ins.run("grok-fill-" + i);
     const r = await send(env, [good()]); assert.equal(r.body.results[0].verdict, "held"); assert.match(r.body.results[0].reasons[0], /daily/);
+  });
+});
+
+test("rows held by the daily cap go up on the next call once there is room", async () => {
+  await run(async () => {
+    const { env, raw } = mk();
+    const ins = raw.prepare("INSERT INTO intake_events (id,status,name) VALUES (?, 'published', 'n')");
+    for (let i = 0; i < PUBLISH_PER_DAY; i++) ins.run("grok-fill-" + i);
+    const r = await send(env, [good()]); assert.equal(r.body.results[0].verdict, "held");
+    raw.prepare("UPDATE intake_events SET received_at = datetime('now','-2 days') WHERE id LIKE 'grok-fill-%'").run();
+    await send(env, [good({ name: "A Different Night of Lights", address: "1 Other St, Pasadena, CA 91101" })]);
+    assert.equal(raw.prepare("SELECT status FROM intake_events WHERE id = ?").get(r.body.results[0].id).status, "published");
+    assert.ok(raw.prepare("SELECT id FROM events WHERE id = ?").get(r.body.results[0].id));
   });
 });
 

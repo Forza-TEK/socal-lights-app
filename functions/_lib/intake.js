@@ -15,7 +15,7 @@ import { SEASONS } from "../../public/seasons.js";
 import { normalizeHours, freeFlagProblem, imageProblem } from "../../scripts/event-rules.mjs";
 
 export const MAX_ROWS = 8;            // each row costs up to 2 geocoder calls and 2 database calls; a Pages Function may make 50 outgoing calls per request
-export const RATE_PER_MIN = 30, PUBLISH_PER_DAY = 600, KEEP_REJECTED_DAYS = 30;
+export const RATE_PER_MIN = 30, PUBLISH_PER_DAY = 3000, KEEP_REJECTED_DAYS = 30;
 export const FIELDS = ["name", "city", "season", "type", "start", "end", "hours", "free", "price", "blurb", "url", "image_url", "venue", "address", "shows", "evidence", "seen", "lat", "lng"];
 export const SHOWS = ["date", "time", "place"];
 // A home display on an official public city map often lists a street address but no hours. Grok sends shows: ["date", "place", "hours_not_listed"] (and no hours) and the row is stored with this honest text instead of a made-up time.
@@ -166,9 +166,12 @@ export async function checkImage(raw, row, doFetch = fetch) {
   const p = imageProblem({ ...row, image: u });
   if (p && p.level === "error") return { image: "", note: "image dropped: " + p.why.split(";")[0] };
   try { // one quick look: drop it only when the address clearly is not a picture (a page, or gone). A site that refuses our check (403, 429, timeouts) is kept: visitors' browsers can still load it, and the card falls back to a stock photo if not.
-    const r = await doFetch(u, { method: "HEAD", redirect: "manual", headers: { "user-agent": "SoCalLights.app link check" }, signal: AbortSignal.timeout(3000) });
+    let r = await doFetch(u, { method: "HEAD", redirect: "manual", headers: { "user-agent": "SoCalLights.app link check" }, signal: AbortSignal.timeout(3000) });
+    // some image CDNs (Terranea, Marriott) answer a HEAD or an unknown agent with 404 though the picture loads in a browser: look once more the way a browser does before calling it gone
+    if (r.status === 404 || r.status === 410) { const g = await doFetch(u, { method: "GET", redirect: "manual", headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36", accept: "image/*,*/*;q=0.8", range: "bytes=0-0" }, signal: AbortSignal.timeout(3000) }); if (g.ok || g.status === 206) r = g; try { g.body && g.body.cancel && g.body.cancel(); } catch {} }
     if (r.status >= 300 && r.status < 400) { const to = r.headers.get("location") || ""; if (!/^https:\/\//i.test(new URL(to, u).href)) return { image: "", note: "image dropped: it redirects to a non-https address" }; }
-    else if (r.status === 404 || r.status === 410) return { image: "", note: "image dropped: the link no longer exists" };
+    // a cdn-cgi/image link on another Cloudflare zone cannot be fetched from our Worker (the zone refuses it) though browsers load it: cannot tell, keep it
+    else if ((r.status === 404 || r.status === 410) && !/^\/cdn-cgi\/image\//.test(x.pathname)) return { image: "", note: "image dropped: the link no longer exists" };
     else if (r.ok) { const t = (r.headers.get("content-type") || "").toLowerCase(); if (t && !/^image\//.test(t)) return { image: "", note: "image dropped: the link is not a picture" }; const n = Number(r.headers.get("content-length") || 0); if (n > 15 * 1024 * 1024) return { image: "", note: "image dropped: file is over 15 MB" }; }
   } catch { /* cannot tell: keep it */ }
   return { image: x.href };
@@ -211,6 +214,15 @@ export async function processRows(env, rows, { dryRun = false, doFetch = fetch, 
   const { results: evs } = await env.DB.prepare("SELECT lat, lng, county FROM events").all();
   const { c: todays } = await env.DB.prepare("SELECT COUNT(*) AS c FROM intake_events WHERE status = 'published' AND received_at > datetime('now','-1 day')").first();
   let budget = Math.max(0, PUBLISH_PER_DAY - todays);
+  if (live && !dryRun && budget > 0) { // rows held only because an earlier call hit the daily limit go up as soon as there is room again (they passed every other check)
+    const { results: waiting } = await env.DB.prepare("SELECT * FROM intake_events WHERE status = 'held' AND reason = 'the daily publishing limit was reached' ORDER BY received_at LIMIT ?").bind(budget).all();
+    const removals0 = await loadRemovals(env);
+    for (const row of waiting) {
+      if (removedHome(removals0, row) || (await findNearDuplicate(env, row, row.id))) continue;
+      await env.DB.batch([eventStatement(env, row), env.DB.prepare("UPDATE intake_events SET status = 'published', acted_at = datetime('now') WHERE id = ?").bind(row.id)]);
+      budget--;
+    }
+  }
   const out = [], writes = [], seen = new Set(), sent = [], removals = await loadRemovals(env);
   for (let i = 0; i < rows.length; i++) {
     const res = { index: i, name: String(rows[i] && rows[i].name || "").slice(0, 120) };

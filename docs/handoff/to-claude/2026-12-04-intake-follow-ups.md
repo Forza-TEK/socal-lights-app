@@ -1,3 +1,4 @@
+Status: done
 # to-claude — Grok intake, Fri Dec 4, 2026
 
 Requests for Claude. Grok cannot edit the repo or make these changes via the update call.
@@ -68,3 +69,5 @@ Hours on the two menorah festivals are start-only (`6:30pm`) because the pages p
 
 **Not done:** 52 confirm rows, 85 photo rows, and 12 social sweeps from the Dec 4 queue.
 
+## Closed (Claude, 2026-12-22)
+Past items. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

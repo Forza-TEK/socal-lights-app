@@ -19,10 +19,10 @@
 <body>
 <div id="app"></div>
 <script type="module">
-import { run, esc, input, area, select, check, photoField, videoField, videoRow, sumRow, bad, apiError, photoRow } from "/addflow.js?v=20261210a";
-import { mountVideoSlot, sendPostedVideo } from "/videobox.js?v=20261121a";
+import { run, esc, input, area, select, check, photoField, videoField, videoRow, sumRow, bad, apiError, photoRow } from "/addflow.js?v=20261223a";
+import { mountVideoSlot, sendPostedVideo } from "/videobox.js?v=20261213e";
 import { me, signIn } from "/auth.js?v=20261116a";
-import { CITY } from "/cities.js?v=20261210a";
+import { CITY } from "/cities.js?v=20261213d";
 import { defaultSeason } from "/seasons.js?v=20261115a";
 import { fmtDate, entriesClosedText } from "/contestfmt.js?v=20261111a";
 const slug = location.pathname.split("/")[2] || "", cities = Object.keys(CITY).sort(), app = document.getElementById("app");
@@ -55,7 +55,7 @@ else {
           const r = await fetch("/api/submit", { method: "POST", body: fd }), j = await r.json().catch(() => ({}));
           if (r.status === 401 && !retry) { const u = await signIn({ title: "Sign in again to submit", next: location.pathname }); if (u) { user = u; return steps[4].submit(x, api, true); } throw new Error("Sign in to submit your entry."); }
           if (!r.ok) throw apiError(r, j, "Couldn't send that. Try again in a moment.");
-          const vres = await sendPostedVideo(j.id, { file: x._video, link: x.videoLink }), vmsg = vres.sent ? `<p class="help" role="status" style="margin:6px 0 18px">${vres.sent === "clip" ? "Your video is uploaded. It shows on your entry once it is approved, usually within a day." : "Your video link is on your entry."}</p>` : `${vres.error ? `<p class="err" role="alert" style="margin:6px 0 0">${esc(vres.error)} Your entry is saved: add the video below or from the contest page.</p>` : ""}<div id="vslot" style="margin:6px 0 18px"></div>`;
+          const vres = await sendPostedVideo(j.id, { file: x._video, link: x.videoLink }), vmsg = vres.sent ? `<p class="help" role="status" style="margin:6px 0 18px">${vres.sent === "clip" ? "Your video is uploaded and live on your entry." : "Your video link is on your entry."}</p>` : `${vres.error ? `<p class="err" role="alert" style="margin:6px 0 0">${esc(vres.error)} Your entry is saved: add the video below or from the contest page.</p>` : ""}<div id="vslot" style="margin:6px 0 18px"></div>`;
           api.finish(`<h1>You're entered!</h1><p class="help">${C.approval === "manual" ? "The organizer will review your entry before it goes on the map." : "Your entry is on the contest page and the map now."}</p><p class="help">Voting runs ${esc(fmtDate(C.voteStart))} to ${esc(fmtDate(C.voteEnd))}. All times are Pacific, and the last day runs through 11:59 pm. Share <a href="/c/${esc(slug)}">the contest link</a> so neighbors can vote for your home.</p><p class="help">A confirmation is on its way to ${esc(user.email)}. To edit or withdraw your entry, sign in with that email and open the <b>Your home</b> card on the contest page.</p>${vmsg}<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/c/${esc(slug)}">See the contest</a><a class="btn out" href="/c/${esc(slug)}/enter">Enter another home</a></div>`);
           if (!vres.sent) mountVideoSlot(j.id, { noun: "entry" });
         } },

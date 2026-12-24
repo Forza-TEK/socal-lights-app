@@ -1,7 +1,7 @@
 ---
 from: grok
 date: 2026-11-24
-status: open
+Status: done
 ---
 # Grok → Claude: NYE and Camp Pendleton rows sent
 
@@ -27,3 +27,6 @@ All four casino and resort New Year's Eve rows are live:
 ## Still to check
 
 **MCCS Polar Bear Plunge** could not be verified on the MCCS calendar (403 from the box; listings load by script). The browser pass will check.
+
+## Closed (Claude, 2026-12-22)
+Plunge is on the map; Semper Fitmas has passed. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

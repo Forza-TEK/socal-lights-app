@@ -1,7 +1,7 @@
 // SoCal Lights admin: review houses, manage published posts, edit events.
-import { CITY } from "/cities.js?v=20261210a";
+import { CITY } from "/cities.js?v=20261213d";
 import { SEASONS, defaultSeason } from "/seasons.js?v=20261115a";
-import { attachAddress } from "/addflow.js?v=20261210a";
+import { attachAddress } from "/addflow.js?v=20261223a";
 import { areaHtml, wireAreas } from "/areapick.js?v=20261102a";
 import { renderEmails } from "/admin/emails.js?v=20261116b";
 import { renderHelp } from "/admin/help.js?v=20261116b";
@@ -97,7 +97,7 @@ function setTab(t, push = true) {
   if (push && location.hash.split("/")[0] !== "#" + t) history.replaceState(null, "", "#" + t);
   render();
 }
-document.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (!b) return; if (b.dataset.pview) NEXTVIEW = b.dataset.pview; setTab(b.dataset.tab); }); // a card can open a tab on a given view (videos waiting)
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (!b) return; if (b.dataset.pview) NEXTVIEW = b.dataset.pview; if (b.dataset.popen) INSTOPEN = b.dataset.popen; /* a card can open one record */ setTab(b.dataset.tab); }); // a card can open a tab on a given view (videos waiting)
 { const pb = $("#pmb"), pmenu = $("#pmenu"), shut = () => { pmenu.hidden = true; pb.setAttribute("aria-expanded", "false"); };
   pb.onclick = (e) => { e.stopPropagation(); pmenu.hidden = !pmenu.hidden; pb.setAttribute("aria-expanded", String(!pmenu.hidden)); };
   document.addEventListener("click", (e) => { if (!e.target.closest(".pm")) shut(); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); }); }
@@ -126,7 +126,12 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1).split("/")[0]; if (TABS.includes(h) && h !== tab) { try { DEEP = location.hash.split("/")[1] ? decodeURIComponent(location.hash.split("/")[1]) : ""; } catch { DEEP = ""; } setTab(h, false); } else if (h === "ads" && tab === "ads") renderAds(); else if (h === tab && RECORD_SET[h]) { let id = ""; try { id = location.hash.split("/")[1] ? decodeURIComponent(location.hash.split("/")[1]) : ""; } catch {} if (RECORD_OPEN[h] && id !== RECORD_OPEN[h]()) { RECORD_SET[h](id); render(); } } });
 
 // The numbers on the menu, from one request, so they are right on arrival and after every change
-async function refreshCounts() { try { const c = await api("/api/admin/counts"); for (const k of Object.keys(c)) setCount(k, c[k]); } catch {} }
+async function refreshCounts() { try { const c = await api("/api/admin/counts", { cache: "no-store" }); for (const k of Object.keys(c)) if (c[k] != null) setCount(k, c[k]); } catch {} } // a count that failed on the server arrives as null and keeps its last good number
+// Grok and visitors add rows while this page is open: re-read the numbers every minute and when the tab is shown again
+// The Home cards (today, on the site now, needs you) re-read too, but only while Home is showing and nothing is open, so a form or a modal is never wiped
+const refreshHome = () => { const m = $("#modal"); if (tab === "dashboard" && !document.hidden && (!m || m.hidden)) { const y = window.scrollY; render().then(() => window.scrollTo(0, y)).catch(() => {}); } else if (!document.hidden) refreshCounts(); };
+setInterval(refreshHome, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshHome(); });
 async function render() {
   const main = $("#main");
   refreshCounts();
@@ -261,6 +266,7 @@ async function shrink(f) {
   try { const bmp = await createImageBitmap(f), k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height); const b = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85)); return b ? new File([b], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f; } catch { return f; }
 }
 function editPost(p, startTab = "details") {
+  const isWaiting = !p.contest && !!(WAITH && WAITH.some((x) => x.id === p.id)); // a house still waiting gets an approve button right here
   const m = $("#modal"), close = () => { m.hidden = true; m.innerHTML = ""; };
   m.innerHTML = `<div class="card wide" role="dialog" aria-modal="true"><div class="mh"><h2>Edit house</h2><button class="xbtn" type="button" id="mClose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="seg" id="pTabs" role="group" aria-label="Show" style="margin-bottom:14px"><button type="button" data-ptab="details" aria-pressed="true">Details</button><button type="button" data-ptab="photos" aria-pressed="false">Photos <span id="pPhotosN"></span></button></div>
@@ -274,7 +280,7 @@ function editPost(p, startTab = "details") {
       + ff("pArea", "Areas served", areaHtml({ id: "pArea", value: p.area }), { hint: AREAS_HINT }), { id: "pProSec", hide: p.kind !== "installer" })}
     ${fsec("About", "", ff("pSeason", "Season", `<select id="pSeason">${Object.entries(SEASONS).map(([k, v]) => `<option value="${k}" ${k === (p.season || "christmas") ? "selected" : ""}>${esc(v.label)}</option>`).join("")}</select>`, { c: "c3" })
       + ff("pDesc", "Description", `<textarea id="pDesc" maxlength="1200" rows="4">${esc(p.desc)}</textarea>`, { hint: "Shown on the listing." }))}
-    <div class="mfoot sticky"><button class="btn ice" type="submit">Save</button><button class="btn ghost" type="button" data-mcancel>Cancel</button><span class="msg" id="pMsg" role="status"></span></div>
+    <div class="mfoot sticky"><button class="btn ice" type="submit">Save</button>${isWaiting ? '<button class="btn main" type="button" id="pApprove">Save and approve</button>' : ""}${p.video_file && !p.video_ok ? '<button class="btn main" type="button" id="pVidOk">Approve video</button>' : ""}<button class="btn ghost" type="button" data-mcancel>Cancel</button><span class="msg" id="pMsg" role="status"></span></div>
   </form>${transferBox("home", p.id)}</div>`;
   m.hidden = false; m.querySelector("#mClose").onclick = () => { close(); if (photosChanged) render(); };
   let photosChanged = false;
@@ -314,12 +320,16 @@ function editPost(p, startTab = "details") {
   };
   wireAreas(m);
   paint(); showTab(startTab);
+  const act = async (action, label, doneMsg) => { const msg = $("#pMsg"); msg.className = "msg"; msg.textContent = label; try { await api("/api/admin/posts/" + p.id, { method: "POST", body: JSON.stringify({ action }) }); toast(doneMsg); close(); HOPEN = ""; setDetail(""); render(); refreshCounts(); } catch (er) { msg.className = "msg err"; msg.textContent = er.message; } };
+  if ($("#pVidOk")) $("#pVidOk").onclick = () => act("video_approve", "Approving the video…", "Video approved: visitors can watch it");
+  if ($("#pApprove")) $("#pApprove").onclick = async () => { const f = $("#pForm"); f.requestSubmit ? f.dataset.then = "approve" : 0; f.requestSubmit(); };
   $("#pForm").onsubmit = async (x) => {
     x.preventDefault(); const msg = $("#pMsg"); msg.className = "msg"; msg.textContent = "Saving…";
     const body = { action: "edit", biz: $("#pBiz").value, title: $("#pTitle").value, city: $("#pCity").value, season: $("#pSeason").value, kind: $("#pKind").value, street: $("#pStreet").value, zip: $("#pZip").value, desc: $("#pDesc").value };
     // Phone, website and areas served belong to installers only; a homeowner listing leaves them as they are
     if ($("#pKind").value === "installer") Object.assign(body, { area: $("#pArea").value, web: $("#pWeb").value, phone: $("#pPhone").value });
-    try { await api("/api/admin/posts/" + p.id, { method: "POST", body: JSON.stringify(body) }); close(); render(); }
+    const thenApprove = $("#pForm").dataset.then === "approve"; delete $("#pForm").dataset.then;
+    try { await api("/api/admin/posts/" + p.id, { method: "POST", body: JSON.stringify(body) }); if (thenApprove) { msg.textContent = "Publishing…"; await api("/api/admin/posts/" + p.id, { method: "POST", body: JSON.stringify({ action: "approve" }) }); toast("Published"); close(); HOPEN = ""; setDetail(""); render(); refreshCounts(); return; } close(); render(); }
     catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
   };
 }
@@ -398,13 +408,14 @@ function wireSubsBulk(main) {
 let photoKey = null;
 document.addEventListener("keydown", (e) => photoKey && photoKey(e));
 // A small edit window for records with a few plain fields (submitted events, waiting contests)
-function editSimple({ title, fields, values, save }) {
+function editSimple({ title, fields, values, save, then }) {
   const m = $("#modal"), close = () => { m.hidden = true; m.innerHTML = ""; };
   m.hidden = false;
   const fld = (f) => ff("es-" + f.k, f.label, f.area ? `<textarea id="es-${f.k}" rows="3" maxlength="${f.max || 600}">${esc(values[f.k] || "")}</textarea>` : `<input id="es-${f.k}" type="${f.type || "text"}" maxlength="${f.max || 120}" value="${esc(values[f.k] || "")}" ${f.ph ? `placeholder="${esc(f.ph)}"` : ""}>`, { c: f.wide ? "c6" : "c3" });
-  m.innerHTML = modalFrame(title, `<form class="f" id="esForm" novalidate>${fsec("Details", "", fields.map(fld).join(""))}<div class="mfoot sticky"><button class="btn ice" type="submit">Save</button><button class="btn ghost" type="button" data-mcancel>Cancel</button><span class="msg" id="esMsg" role="status"></span></div></form>`, true);
+  m.innerHTML = modalFrame(title, `<form class="f" id="esForm" novalidate>${fsec("Details", "", fields.map(fld).join(""))}<div class="mfoot sticky"><button class="btn ice" type="submit">Save</button>${then ? `<button class="btn main" type="button" id="esThen">${esc(then.label)}</button>` : ""}<button class="btn ghost" type="button" data-mcancel>Cancel</button><span class="msg" id="esMsg" role="status"></span></div></form>`, true);
   m.querySelector("#mClose").onclick = close;
-  $("#esForm").onsubmit = async (e) => { e.preventDefault(); const body = {}; fields.forEach((f) => (body[f.k] = $("#es-" + f.k).value)); try { await save(body); close(); toast("Saved"); } catch (er) { const x = $("#esMsg"); x.className = "msg err"; x.textContent = er.message; } };
+  let andThen = false; if (then) $("#esThen").onclick = () => { andThen = true; $("#esForm").requestSubmit(); };
+  $("#esForm").onsubmit = async (e) => { e.preventDefault(); const body = {}; fields.forEach((f) => (body[f.k] = $("#es-" + f.k).value)); const go = andThen; andThen = false; try { await save(body); if (go) { await then.run(); close(); toast(then.done); } else { close(); toast("Saved"); } } catch (er) { const x = $("#esMsg"); x.className = "msg err"; x.textContent = er.message; } };
 }
 const SUBF = [{ k: "name", label: "Event name", wide: true }, { k: "venue", label: "Venue" }, { k: "address", label: "Address" }, { k: "city", label: "City" }, { k: "start_date", label: "Starts (YYYY-MM-DD)", max: 10 }, { k: "end_date", label: "Ends (YYYY-MM-DD)", max: 10 }, { k: "hours", label: "Hours" }, { k: "price", label: "Price" }, { k: "url", label: "Event page", type: "url", max: 300, wide: true }, { k: "contact_email", label: "Contact email", type: "email" }, { k: "blurb", label: "About", area: true, wide: true }];
 const CONF = [{ k: "name", label: "Contest name", wide: true }, { k: "org", label: "Run by" }, { k: "city", label: "City" }, { k: "contact_email", label: "Organizer email", type: "email" }, { k: "site", label: "Website", type: "url", max: 200 }, { k: "entries_close", label: "Entries close (YYYY-MM-DD)", max: 10 }, { k: "vote_start", label: "Voting starts", max: 10 }, { k: "vote_end", label: "Voting ends", max: 10 }, { k: "descr", label: "Welcome message", area: true, wide: true, max: 1000 }];
@@ -414,7 +425,7 @@ $("#main").addEventListener("click", (e) => {
     const catF = cats.map((k, i) => ({ k: "cd" + i, label: "About “" + k + "” (one line, shown under the category)", wide: true, max: 140 })), vals = { ...x, contact_email: x.contact_email || x.owner_email }; cats.forEach((k, i) => (vals["cd" + i] = cd[k] || ""));
     return editSimple({ title: "Edit contest", fields: [...CONF, ...catF], values: vals, save: async (b) => { const catDescs = {}; cats.forEach((k, i) => { delete b["cd" + i]; }); cats.forEach((k, i) => { const v = (vals["cd" + i] = $("#es-cd" + i).value.trim()); if (v) catDescs[k] = v; }); await api("/api/admin/contests/" + x.id, { method: "POST", body: JSON.stringify({ action: "edit", ...b, catDescs }) }); renderContests(); } }); }
 });
-const editSubmission = (x) => editSimple({ title: "Edit event", fields: SUBF, values: x, save: async (b) => { await api("/api/admin/submissions/" + x.id, { method: "POST", body: JSON.stringify({ action: "edit", ...b }) }); if (tab === "subs") renderSubs(); else if (tab === "dashboard") renderDashboard(); } });
+const editSubmission = (x) => editSimple({ title: "Edit event", fields: SUBF, values: x, then: x.status === "pending" ? { label: "Save and publish", done: "Published", run: async () => { await api("/api/admin/submissions/" + x.id, { method: "POST", body: JSON.stringify({ action: "approve", status: "expected" }) }); refreshCounts(); } } : null, save: async (b) => { await api("/api/admin/submissions/" + x.id, { method: "POST", body: JSON.stringify({ action: "edit", ...b }) }); if (tab === "subs") renderSubs(); else if (tab === "dashboard") renderDashboard(); } });
 // A row on the dashboard goes to that record: the right tab, already narrowed to it, so its card (with every action) is the first thing you see
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-recent]"); if (!b) return;
@@ -1187,7 +1198,7 @@ async function renderInstallers() {
   setCount("installers", INST.length);
   const head = `<div class="pghead"><div><h2>Installers</h2><p>Installer profiles. One appears when an installer posts a display or a homeowner names the company that installed their lights. Open one for its homes, quote requests and edit form.</p></div><div class="pgacts">${dl("installers")}</div></div>`;
   if (!INST.length) { main.innerHTML = head + `<div class="empty">No installer profiles yet. One appears when an installer posts a display or a homeowner names the company that installed their lights.</div>`; return; }
-  main.innerHTML = head + toolbar({ search: { placeholder: "Search installers" }, count: String(INST.length) }) + `<div class="card dtc"><div class="dtw"><table class="dtab"><thead><tr><th>Installer</th><th>Homes</th><th>Contact</th><th>Owner</th><th>Status</th><th class="ac">Actions</th></tr></thead><tbody>${INST.map((i) => `<tr data-iid="${esc(i.id)}"><td><a class="rl" href="#installers" data-iedit="${esc(i.id)}">${esc(i.name)}</a><span class="sub">${areasShort(i.area)}</span></td><td>${i.homes}${i.unconfirmed ? `<span class="sub">${i.unconfirmed} not confirmed</span>` : ""}</td><td>${esc(i.phone || "")}<span class="sub">${esc(i.web || "")}</span></td><td>${esc(i.owner_email || "")}</td><td><span class="tag ${i.status === "hidden" ? "bad" : "ok"}">${i.status === "hidden" ? "Hidden" : "Active"}</span></td><td class="ac"><div class="racts"><a class="rl" href="#installers" data-iedit="${esc(i.id)}">Open</a><a class="rl" href="/installer/${esc(i.slug)}" target="_blank" rel="noopener">View public page ↗</a>${i.owner_email ? `<a class="rl" href="${asUrl("/installer/" + i.slug + "/manage")}" target="_blank" rel="noopener">Edit as owner ↗</a>` : ""}${btn("ghost", i.status === "hidden" ? "Show" : "Hide", `data-iact="${i.status === "hidden" ? "show" : "hide"}"`).replace('class="btn ghost"', 'class="btn ghost sm"')}</div></td></tr>`).join("")}</tbody></table></div><div class="pager"><span class="meta">${INST.length} installer${INST.length === 1 ? "" : "s"}</span></div></div>`;
+  main.innerHTML = head + toolbar({ search: { placeholder: "Search installers" }, count: String(INST.length) }) + `<div class="card dtc"><div class="dtw"><table class="dtab"><thead><tr><th>Installer</th><th>Homes</th><th>Contact</th><th>Owner</th><th>Status</th><th class="ac">Actions</th></tr></thead><tbody>${INST.map((i) => `<tr data-iid="${esc(i.id)}"><td><a class="rl" href="#installers" data-iedit="${esc(i.id)}">${esc(i.name)}</a><span class="sub">${areasShort(i.area)}</span></td><td>${i.homes}${i.unconfirmed ? `<span class="sub">${i.unconfirmed} not confirmed</span>` : ""}</td><td>${esc(i.phone || "")}<span class="sub">${esc(i.web || "")}</span></td><td>${esc(i.owner_email || "")}</td><td><span class="tag ${i.status === "active" ? "ok" : i.status === "pending" ? "warn" : "bad"}">${i.status === "active" ? "Active" : i.status === "pending" ? "Waiting for you" : "Hidden"}</span></td><td class="ac"><div class="racts"><a class="rl" href="#installers" data-iedit="${esc(i.id)}">Open</a><a class="rl" href="/installer/${esc(i.slug)}" target="_blank" rel="noopener">View public page ↗</a>${i.owner_email ? `<a class="rl" href="${asUrl("/installer/" + i.slug + "/manage")}" target="_blank" rel="noopener">Edit as owner ↗</a>` : ""}${btn("ghost", i.status === "active" ? "Hide" : i.status === "pending" ? "Switch on" : "Show", `data-iact="${i.status === "active" ? "hide" : "show"}"`).replace('class="btn ghost"', 'class="btn ghost sm"')}</div></td></tr>`).join("")}</tbody></table></div><div class="pager"><span class="meta">${INST.length} installer${INST.length === 1 ? "" : "s"}</span></div></div>`;
   wireToolbar(main, { onSearch: (q) => filterCards(main, q) }); applyPreset(main);
 }
 const instAct = async (id, body) => api("/api/admin/installers/" + id, { method: "POST", body: JSON.stringify(body) });
@@ -1218,10 +1229,11 @@ async function openInstaller(id) {
   const conf = d.homes.filter((h) => h.installer_confirmed || h.poster_type === "installer").length;
   const live = d.homes.filter((h) => h.status === "approved");
   m.innerHTML = modalFrame(i.name, `
-    <div class="rt" style="margin:-4px 0 10px"><span class="tag ${i.status === "hidden" ? "bad" : "ok"}">${i.status === "hidden" ? "Hidden" : "Active"}</span><a class="meta" href="/installer/${esc(i.slug)}" target="_blank" rel="noopener">View public page ↗</a></div>
+    <div class="rt" style="margin:-4px 0 10px"><span class="tag ${i.status === "active" ? "ok" : i.status === "pending" ? "warn" : "bad"}">${i.status === "active" ? "Active" : i.status === "pending" ? "Waiting for you" : "Hidden"}</span><a class="meta" href="/installer/${esc(i.slug)}" target="_blank" rel="noopener">View public page ↗</a></div>
     <div class="stats pstats"><div class="stat"><b>${d.homes.length}</b><span>homes linked</span></div><div class="stat"><b>${conf}</b><span>confirmed</span></div><div class="stat"><b>${d.views7}</b><span>page views, 7 days</span></div><div class="stat"><b>${d.leads.length}</b><span>quote requests</span></div></div>
     ${d.owner ? psec("Owner account", 1, prow(`data-pf-user="${esc(d.owner.id)}"`, "☺", d.owner.name || d.owner.email, d.owner.email)) : `<h3 class="psec">Owner account</h3><p class="meta" style="margin:0">${i.owner_email ? esc(i.owner_email) + " has no account yet." : "Nobody has claimed this profile."}</p>`}
     ${psec("Homes linked to this installer", d.homes.length, d.homes.map((h) => prow(`data-pf-post="${esc(h.id)}"`, "⌂", h.title, `${h.city || ""} · ${h.poster_type === "installer" ? "posted by the installer" : h.installer_confirmed ? "confirmed" : "claimed by the homeowner, not confirmed"} · ${ago(h.created_at)}`, [h.status === "approved" ? "Live" : h.status === "pending" ? "Waiting" : h.status, h.status === "approved" ? "ok" : h.status === "pending" ? "warn" : ""])).join(""))}
+    ${d.homes.filter((h) => h.status === "approved" && !h.installer_confirmed && h.poster_type !== "installer").map((h) => `<div class="mfoot" style="margin:-4px 0 12px"><button class="btn ice sm" type="button" data-iconf="${esc(h.id)}">Confirm: ${esc(h.title)} was installed by ${esc(i.name)}</button><span class="msg" role="status"></span></div>`).join("")}
     ${live.length > 1 ? `<div class="mfoot" style="margin:-4px 0 12px"><button class="btn danger sm" type="button" id="iDownAll">Take all ${live.length} live homes off the map</button><span class="meta">They go back to Houses waiting, nothing is deleted. Each one can be published again.</span><span class="msg" id="iDownMsg" role="status"></span></div>` : ""}
     ${psec("Recent quote requests", d.leads.length, d.leads.map((l) => `<li><div class="dli" style="cursor:default">${dico("mail")}<span class="dt"><b>${esc(l.name)}</b><small>${esc(l.email)}${l.phone ? " · " + esc(l.phone) : ""} · ${ago(l.created_at)}</small></span></div></li>`).join(""))}
     ${d.history.length ? `<h3 class="psec">Admin history</h3><ul class="meta" style="margin:0;padding-left:18px">${d.history.map((h) => `<li>${when(h.at)} · ${esc(h.admin || "admin")} ${esc(VERB[h.action] || h.action)}</li>`).join("")}</ul>` : ""}
@@ -1240,6 +1252,7 @@ async function openInstaller(id) {
   wireAreas(m); m.querySelector("#mClose").onclick = close;
   const msg = (t, bad) => { const e = $("#iMsg"); e.className = bad ? "msg err" : "msg"; e.textContent = t; };
   $("#iForm").onsubmit = async (e) => { e.preventDefault(); const body = { action: "edit" }; m.querySelectorAll("[data-f]").forEach((el) => (body[el.dataset.f] = el.value)); try { await instAct(i.id, body); toast("Saved"); await openInstaller(i.id); refreshCounts(); } catch (er) { msg(er.message, true); } };
+  m.querySelectorAll("[data-iconf]").forEach((b) => (b.onclick = async () => { b.disabled = true; try { await instAct(i.id, { action: "confirm_home", post: b.dataset.iconf }); toast("Confirmed"); close(); renderInstallers(); refreshCounts(); } catch (x) { b.disabled = false; toast(x.message, true); } }));
   const down = $("#iDownAll"); if (down) down.onclick = async () => {
     if (!tap(down, "take down " + live.length)) return;
     const mm = $("#iDownMsg"); down.disabled = true; let n = 0, fail = "";
@@ -1343,7 +1356,7 @@ async function renderDashboard() {
   const main = $("#main"), d = await api("/api/admin/dashboard"); setDetail("");
   const a = d.attention, todo = [
     ["pending", a.waitHomes, "house", "waiting for your review"], ["subs", a.waitEvents, "event", "submitted, waiting for review"], ["contests", a.waitContests, "contest", "waiting for approval"],
-    ["reports", a.reports, "report", "from visitors this week"], ["installers", a.claims, "installer claim", "on a home, to confirm"],
+    ["reports", a.reports, "report", "from visitors this week"], ["installers", a.claims, "installer claim", "on a home, to confirm", "", a.claimInstaller],
     ["claims", a.eventClaims, "event claim", "waiting for a decision"], ["grok", a.grokHeld, "Grok item", "held for your review"], ["approved", a.waitVideos, "home video", "waiting for approval", "videos"], ["events", a.waitEventVideos, "event video", "waiting for approval", "video"],
   ].filter((t) => t[1] > 0);
   const gl = (n, l, more = "") => `<li><b>${fmt(n)}</b><span>${l}${more ? ` <small class="meta">${more}</small>` : ""}</span></li>`;
@@ -1352,11 +1365,11 @@ async function renderDashboard() {
   main.innerHTML = `
     <div class="pghead"><div><h2>${hour < 5 ? "Hello" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"}</h2><p>${todo.length ? "Here is what needs you." : "Nothing is waiting on you."}</p></div></div>
     ${d.limits && d.limits.length ? `<button type="button" class="limitbanner" data-tab="usage"><b>A Cloudflare or email limit was hit at ${esc(localTime(d.limits[0].at))}.</b><span>${esc(String(d.limits[0].detail).slice(0, 140))} Open Cloudflare usage to see which one and what to do.</span></button>` : ""}
-    <section aria-label="Needs your attention">${todo.length ? `<div class="todo">${todo.map(([k, n, w, l, pv]) => `<button type="button" class="tcard" data-tab="${k}"${pv ? ` data-pview="${pv}"` : ""}><b>${fmt(n)}</b><span>${w}${n === 1 ? "" : "s"} ${l}</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${DI.chev}</svg></i></button>`).join("")}</div>` : `<div class="calm">${dico("check", "okic")}<div><b>All caught up</b><p class="meta" style="margin:2px 0 0">No houses, events, contests, reports, event claims or Grok rows are waiting.</p></div></div>`}</section>
+    <section aria-label="Needs your attention">${todo.length ? `<div class="todo">${todo.map(([k, n, w, l, pv, open]) => `<button type="button" class="tcard" data-tab="${k}"${pv ? ` data-pview="${pv}"` : ""}${open ? ` data-popen="${esc(open)}"` : ""}><b>${fmt(n)}</b><span>${w}${n === 1 ? "" : "s"} ${l}</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${DI.chev}</svg></i></button>`).join("")}</div>` : `<div class="calm">${dico("check", "okic")}<div><b>All caught up</b><p class="meta" style="margin:2px 0 0">No houses, events, contests, reports, event claims or Grok rows are waiting.</p></div></div>`}</section>
     ${d.staleJobs && d.staleJobs.length ? `<div class="sysnote" role="status"><details><summary><span><b>Heads up:</b> ${d.staleJobs.length === 1 ? "a scheduled job has" : d.staleJobs.length + " scheduled jobs have"} not checked in. Reminders, backups and event updates may be late.</span><span class="stmore">See which</span></summary>${d.staleJobs.slice(0, 5).map((j) => `<span>${esc(j.line)}</span>`).join("")}${d.staleJobs.length > 5 ? `<span>and ${d.staleJobs.length - 5} more (see Last run of each job).</span>` : ""}<span>To run one now: GitHub &gt; Actions &gt; pick the job &gt; Run workflow.</span></details></div>` : ""}
     <section class="glance" aria-label="At a glance">
       <div><h2 class="dh">Today</h2><ul>${gl(d.today.homes, "new houses")}${gl(d.today.events, "events submitted")}${gl(d.today.entries, "contest entries")}${gl(d.people.litToday, "lights switched on")}</ul></div>
-      <div><h2 class="dh">On the site now</h2><ul>${gl(d.live.homes, "published houses")}${gl(d.live.events, "map events", `${fmt(d.live.eventsConfirmed)} confirmed · ${fmt(d.live.eventsExpected)} expected`)}${gl(d.live.contests, "contests running")}${gl(d.live.installers, "installers")}</ul></div>
+      <div><h2 class="dh">On the site now</h2><ul>${gl(d.live.homes, "published houses")}${gl(d.live.events, "map events", `${fmt(d.live.eventsConfirmed)} confirmed · ${fmt(d.live.eventsExpected)} expected`)}${gl(d.live.contests, "contests running")}${gl(d.live.installers, "installers", d.live.installersPending ? `${fmt(d.live.installersPending)} waiting for you to switch on` : "")}</ul></div>
     </section>
     ${healthCard(d.health)}
     ${revenueStrip(d.revenue, true)}
