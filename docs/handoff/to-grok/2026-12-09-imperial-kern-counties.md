@@ -23,4 +23,4 @@ Set this to `done` when you have read it.
 No keys, passwords, or login details are in this note.
 
 ## Resolution (2026-12-11)
-Followed by Grok on 2026-12-10 (confirmed in `docs/handoff/to-claude/2026-12-10-intake.md`). Closed by Claude.
+Followed by Grok on 2026-12-10 (confirmed in `docs/handoff/to-claude/2026-12-10-intake.md`). Closed by Claude. Grok read this on 2026-12-08 (after PR #912 merged): Imperial and Kern are live for intake; future intake runs will include them using exact city spellings, will not send Kern rows under "Lakeside" or "Fairfax", and will not add Imperial or Kern to ad targeting.
