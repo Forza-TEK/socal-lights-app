@@ -2,9 +2,10 @@
 import { createHmac } from "node:crypto";
 import { makeDB } from "./_d1.mjs";
 import { sha256 } from "../functions/_lib/auth.js";
+import { ptToday as today, shiftDay } from "../functions/_lib/time.js";
 
 export const SECRET = "whsec_test_secret_value";
-export const ptToday = (offsetDays = 0) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(Date.now() + offsetDays * 86400_000));
+export const ptToday = (offsetDays = 0) => shiftDay(today(), offsetDays); // by the calendar, like the app: adding 24h blocks breaks near midnight across a daylight saving change
 
 export function newEnv(extra = {}) {
   const { DB, raw } = makeDB();

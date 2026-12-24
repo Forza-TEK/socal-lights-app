@@ -217,16 +217,16 @@
         {
           "id": "vote",
           "title": "Vote in a contest",
-          "desc": "Use the category tabs, pick one favorite in each, and share the contest.",
+          "desc": "Route to the homes (or just the ones you choose), pick one favorite in each category, and share the contest.",
           "url": "/tutorials/vote.mp4",
-          "length": "1:56",
+          "length": "2:10",
           "captions": "/tutorials/vote.vtt",
           "poster": "/tutorials/vote.jpg",
           "mobile": {
             "url": "/tutorials/vote-mobile.mp4",
             "poster": "/tutorials/vote-mobile.jpg",
             "captions": "/tutorials/vote-mobile.vtt",
-            "length": "1:56"
+            "length": "2:10"
           }
         },
         {
@@ -464,16 +464,16 @@
         {
           "id": "team",
           "title": "Add co-organizers and judges",
-          "desc": "Invite people to help run the contest.",
+          "desc": "Invite people to help run the contest, and choose which homes each judge scores.",
           "url": "/tutorials/run-team.mp4",
-          "length": "2:09",
+          "length": "2:23",
           "captions": "/tutorials/run-team.vtt",
           "poster": "/tutorials/run-team.jpg",
           "mobile": {
             "url": "/tutorials/run-team-mobile.mp4",
             "poster": "/tutorials/run-team-mobile.jpg",
             "captions": "/tutorials/run-team-mobile.vtt",
-            "length": "2:09"
+            "length": "2:23"
           }
         },
         {

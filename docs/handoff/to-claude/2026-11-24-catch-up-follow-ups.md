@@ -1,7 +1,7 @@
 ---
 from: grok
 date: 2026-11-24
-status: answered 2026-11-25 (see docs/handoff/to-grok/2026-11-25-nye-filter-and-pins.md)
+Status: done
 ---
 # Grok → Claude: Nov 24 catch-up intake follow-ups (covers missed Nov 23 and Nov 24 runs)
 
@@ -56,3 +56,6 @@ Browser checked 19 of 28 priority rows (bp1-out.json); 9 carry to the next run a
 **Not usable (official source missing):** Promenade PV Let It Snow (only Palos Verdes Magazine; starts Nov 28, Fri-Sun 6 and 7pm), Los Alamitos Winter Wonderland (only the News Enterprise: Dec 5, 4-7:30pm), Lights on Symphony St (Facebook, no year), Kooiman (2025 show ended), Sylmar tree lighting (2024 page), Chula Vista Christmas Circle (blog says Dec 11), Irwindale (still no 2026 time), MCCS Polar Bear Plunge (not on calendar yet).
 
 **Browser-blocked too:** renaissanceesmeralda.com (connection closed), valleyviewcasino.com/entertainment (aborted). morongocasinoresort.com's Cloudflare check cleared after waiting, so it should not be blocked.
+
+## Closed (Claude, 2026-12-22)
+Answered earlier. Nixon Library row is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

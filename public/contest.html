@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/tokens.css?v=20261124a">
 <link rel="stylesheet" href="/addflow.css?v=20261128a">
 <link rel="stylesheet" href="/contest.css?v=20261128b">
-<link rel="stylesheet" href="/routes.css?v=20261111x560">
+<link rel="stylesheet" href="/routes.css?v=20261217c">
 <script src="/hit.js?v=20261107a" defer></script>
 <script src="/report.js?v=20261124a" defer></script>
 </head>
@@ -25,9 +25,9 @@
 </main>
 <script type="module">
 import { signIn, noteSigninResult, esc, toast } from "/auth.js?v=20261116a";
-import { themeBtn, mountAcct, refreshAcct } from "/addflow.js?v=20261213e";
+import { themeBtn, mountAcct, refreshAcct } from "/addflow.js?v=20261223a";
 import { nativeShare } from "/native.js?v=20261125a";
-import { tourHtml, wireTour } from "/tour.js?v=20261125a";
+import { tourHtml, wireTour } from "/tour.js?v=20261217b";
 import { getMaps, routeUrl, navAttr } from "/maps.js?v=20261121a";
 import { fmtDate, statusChips, entriesClosedText, tieText, PT_NOTE } from "/contestfmt.js?v=20261111a";
 import { contestImage } from "/contesticon.js?v=20261111a";
@@ -72,6 +72,8 @@ function render() {
   // What the awards are worth, and (after announcing) who won them
   const prizeBox = () => { if (c.announced) return ""; const ps = D.prizes || []; if (!ps.length && !c.sponsor) return ""; return `<section class="card"><h2>Prizes</h2>${c.prizeMode === "one" && c.prize ? `<p>${esc(String(c.prize).replace(/[.\s]+$/, ""))} for each winner.</p>` : `<div class="list">${ps.map((p) => `<div><b style="font-weight:500">${esc(p.category)}${both ? " · " + esc(p.label) : ""}</b><br><span class="muted">${esc(p.prize)}</span></div>`).join("")}</div>`}${c.sponsor ? `<p class="small muted">Provided by ${esc(c.sponsor)}</p>` : ""}</section>`; };
   const catsBox = () => { const cd = c.catDescs || {}; if (!c.categories.some((g) => cd[g])) return ""; return `<section class="card"><h2>Categories</h2><div style="display:grid;gap:10px">${c.categories.map((g) => `<div><b>${esc(g)}</b>${cd[g] ? `<div class="small muted">${esc(cd[g])}</div>` : ""}</div>`).join("")}</div></section>`; }; // what each category is, in the organizer's words
+  // Winners: the announced awards, plus homes the organizer named "WINNER - ..." themselves
+  const winnerIds = () => { const ids = new Set(); (D.awards || []).forEach((a) => (c.announced ? a.ids : []).forEach((id) => ids.add(id))); D.entries.forEach((e) => { if (/^\s*winner\b/i.test(e.name || "")) ids.add(e.id); }); return [...ids]; };
   const winnersBox = () => { const aw = (D.awards || []).filter((a) => a.ids.length); if (!c.announced || !aw.length) return ""; const byId = Object.fromEntries(D.entries.map((e) => [e.id, e])); return `<section class="card"><h2>${CROWN} Winners</h2><p class="small muted">Final results${c.frozenAt ? ", locked " + fmt(c.frozenAt) : ""}. Winners keep their crown.</p><div class="list">${aw.map((a) => { const tie = tieText(a, byId, c.judgeMethod); return `<div><span class="small muted">${esc(a.category)}${c.mode === "both" ? " · " + esc(a.label) : ""}</span>${tie ? `<br><span class="pill p-idle">${esc(tie)}</span>` : ""}${a.ids.map((id) => `<br><b style="font-weight:500">${CROWN} ${esc((byId[id] || {}).name || "")}</b>`).join("")}${a.prize ? `<br><span class="small muted">Prize${tie ? " (shared)" : ""}: ${esc(a.prize)}</span>` : ""}</div>`; }).join("")}</div>${c.sponsor ? `<p class="small muted">Prizes provided by ${esc(c.sponsor)}</p>` : ""}</section>`; };
   // One ballot per category: every home is listed in every category, and a voter picks one favorite in each
   const cur = c.categories.includes(ACT) ? ACT : c.categories[0];
@@ -102,7 +104,7 @@ function render() {
   <div class="actions">${c.status === "live" && !c.announced ? `${c.entriesOpen ? `<a class="btn org" href="/c/${esc(c.slug)}/enter">Enter my home</a>` : `<p class="small muted" style="margin:0">${esc(entriesClosedText(c))}</p>`}` : ""}${me.isOwner ? `<a class="btn ghost" href="/c/${esc(c.slug)}/manage">Manage this contest</a>` : ""}</div>${c.rules ? `<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Official rules</summary><div class="small muted" style="white-space:pre-wrap;margin-top:10px">${esc(c.rules)}</div></details>` : ""}</div>
   ${VOTEMSG ? `<div class="status ok" role="status" aria-live="polite">${esc(VOTEMSG)}</div>` : ""}
   ${winnersBox()}${prizeBox()}${catsBox()}${sponsorsBox()}${mineBox()}
-  ${D.entries.length ? tourHtml({ slug: c.slug, title: "Visit the homes", intro: (pub ? "Drive past the homes in a few routes before you vote. " : "Drive past these homes in a few routes. ") + "Your maps app takes up to 9 stops at a time, so a long list is split into routes of 9 or fewer, and each route starts where the last one ended." }) : ""}
+  ${D.entries.length ? tourHtml({ slug: c.slug, filter: true, winners: !!winnerIds().length, title: "Visit the homes", intro: (pub ? "Drive past the homes in a few routes before you vote. " : "Drive past these homes in a few routes. ") + "Your maps app takes up to 9 stops at a time, so a long list is split into routes of 9 or fewer, and each route starts where the last one ended." }) : ""}
   ${!pub ? gallery() : D.entries.length ? ballot + sections + thanks : `<div class="card"><h2>No homes yet</h2><p class="muted">Be the first to enter. Approved homes appear here, in every category, and on the map.</p></div>`}${quoteBox()}<p class="reportline small muted"><a data-report="c-${esc(c.slug)}|${esc(c.name)}" href="mailto:info@socallights.app?subject=${encodeURIComponent("Report: " + c.name)}">Report this contest</a></p>`;
   const qb = $("#quotebtn"); if (qb) qb.onclick = async () => { try { if (!navigator.webdriver) navigator.sendBeacon("/api/visit", new Blob([JSON.stringify({ k: "click:installer" })], { type: "application/json" })); } catch {} if (!D.me.signedIn) { const u = await signIn({ title: "Sign in to ask for a quote", next: location.pathname }); if (!u) return; await load(); refreshAcct($("#acct")); return; } const f = $("#quoteform"); f.hidden = false; f.style.display = "grid"; qb.hidden = true; $("#q-name").focus(); };
   const qf = $("#quoteform"); if (qf) qf.onsubmit = async (ev) => { ev.preventDefault(); const er = $("#q-err"); er.hidden = true; const r = await fetch(`/api/contests/${encodeURIComponent(slug)}/quote`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: $("#q-name").value, phone: $("#q-phone").value, note: $("#q-note").value, consent: $("#q-ok").checked }) }), j = await r.json().catch(() => ({})); if (!r.ok) { er.textContent = j.error || "That didn't send."; er.hidden = false; return; } qf.outerHTML = `<p class="status ok">Sent. ${esc(D.installer.name)} will be in touch.</p>`; };
@@ -114,7 +116,7 @@ function render() {
   document.querySelectorAll("[data-zoom]").forEach((b) => (b.onclick = () => zoom(b.dataset.zoom, b.dataset.cap)));
   const sh = $("#sharec"); if (sh) sh.onclick = async () => { const u = location.origin + "/c/" + c.slug, t = c.name + ": enter your home or vote"; try { if (await nativeShare({ title: c.name, text: t, url: u })) return; if (navigator.share) await navigator.share({ title: c.name, text: t, url: u }); else { await navigator.clipboard.writeText(u); toast("Link copied."); } } catch {} };
   document.querySelectorAll("[data-vote]").forEach((b) => (b.onclick = () => (b.classList.contains("ghost") ? unvote(b.dataset.cat) : vote(b.dataset.vote, b.dataset.cat))));
-  wireTour(document, { slug: c.slug, entries: D.entries });
+  wireTour(document, { slug: c.slug, entries: D.entries, winnerIds: winnerIds() });
   if (location.hash === "#tour") { const t = document.querySelector("[data-tour]"); if (t) t.scrollIntoView(); }
 }
 

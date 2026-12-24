@@ -71,3 +71,21 @@ Grok's browser could open these; so can the owner's own browser. Our unattended 
 | timesofsandiego.com, bakersfield.com | not blocked from here (301 / 200); Grok saw a paywall on bakersfield.com | search snippets | no |
 
 **The fix that works is the city's cooperation:** the email in this file asks each city to allow `SoCalLightsBot`. The owner sends it; list the nine Akamai cities first (they carry the most events). Until a city says yes, Grok's browser pass reads those pages and Claude publishes what it finds.
+
+## Dec 17, 2026 additions (from Grok's run)
+outerspatial.com (429), chinohillsonline.com (no response), ojaivalleynews.com (429, intermittent), oldtownsandiego.org (tribe feed returns bad JSON), temeculaonice.com, sandiego.gov, yelp.com (fetch errors; read only in Grok's browser pass). chulavistaca.gov is already listed above. Same rule: no spoofing, no retries.
+
+## Dec 18, 2026 additions (from Grok's run)
+pendleton.usmc-mccs.org (the Del Mar Beach Polar Bear Plunge page renders an empty body: header and footer only). Read in Grok's browser pass or use the base's public listings. Same rule: no spoofing, no retries.
+
+## Dec 21, 2026 additions (from Grok's run)
+www.pennypickles.org (broken TLS: the certificate is for `*.secureserversites.net`; fails curl, Firecrawl and Grok's browser, likely a hosting mistake). Recheck later; do not disable certificate checks. southernoakslights.com loads in Grok's browser, so it is not blocked there.
+
+## Dec 22, 2026 additions (from Grok's run)
+baywaterlights.com (`ERR_SSL_PROTOCOL_ERROR` in curl, Firecrawl and Grok's browser). pendleton.usmc-mccs.org again, on the Polar Plunge activity page (403 to curl, outdated-browser page in Firecrawl, header and footer only in Grok's browser). Recheck later; do not disable certificate checks, no spoofing. monrovianow.com and sunstonewinery.com load in Grok's browser, so they are not blocked there.
+
+## Left over from older Grok notes (added 2026-12-22)
+coronadoflowershow.org, thewineryrestaurants.com, billysatthebeach.net, www.newportbeachca.gov (403); chabadnewportbeach.com, snow-valley.com (no response). www.tustinca.org answered 200 on 2026-12-22 (it gave 502 on Dec 16), so it is not listed. Same rule: no spoofing, no retries.
+
+## Dec 23, 2026 additions (from Grok's run)
+visitwestvalley.org (`ERR_SSL_PROTOCOL_ERROR` in Grok's browser, Ice at Canoga Park page). Recheck later; do not disable certificate checks.

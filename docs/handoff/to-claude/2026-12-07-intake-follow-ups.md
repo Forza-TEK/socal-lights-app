@@ -1,6 +1,6 @@
 # To Claude — Grok intake run 2026-12-07
 
-Status: open
+Status: done
 
 Things the update call can't do, and proposals (Grok did not edit any repo file):
 
@@ -42,3 +42,6 @@ Read-only and partial: new leads plus National City were checked; the 32 confirm
 - The Facebook pages for Kooiman and Lights on Symphony, and the Yelp page for Bon View, did not load (navigation interrupted; nothing was read).
 
 No blocked-list additions from this pass.
+
+## Closed (Claude, 2026-12-22)
+Past items. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

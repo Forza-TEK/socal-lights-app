@@ -90,6 +90,148 @@ Follow `docs/city-sweep.md`, `docs/sweep-methods.md` and `docs/blocked-sites.md`
 
 New watchlist venues and blocked sites go to Claude as a request in `docs/handoff/to-claude/`. Grok does not edit `docs/watchlist.json` or `docs/blocked-sites.md`.
 
+## Coverage update — 2026-12-23 (Grok sweep)
+
+Combined daily run, new events: 93 published (72 morning run + 8 Firecrawl/non-social pass + 13 browser pass; 0 API-held, 0 unrecovered rejections), including 27 new home displays (23 morning: 17 `californiachristmaslights.com` + 6 Buena Park 2026 contest winners; plus 4 non-social: Mabry Lights `grok-mabry-lights-31193-linde-0010e0` Winchester, Ramirez Family Festival of Lights `grok-the-ramirez-family-festi-c46cb8` Upland, Cherrywood Circle Light Show `grok-cherrywood-circle-light-59c88a` Corona, Kraklow Family Christmas Lights `grok-kraklow-family-christmas-342569` Temecula), 25 morning hospitality events, 29 morning New Year's events (25 hospitality, 3 family/Noon Year's Eve, 1 Salute to Vienna), 8 morning Lunar New Year 2027 events, notable Firecrawl/non-social publishes (Christmas at the Shafter Depot Museum `grok-christmas-at-the-shafter-9f3021`; Salute to Vienna New Year's Concert Costa Mesa `grok-salute-to-vienna-new-yea-e2bf92`; SeaWorld San Diego Lunar New Year 2027 `grok-seaworld-san-diego-lunar-08fbc4`; A Drag Christmas "Carol" Palm Springs `grok-a-drag-christmas-carol-l-e895b2`), notable browser-pass publishes (Candlelight at Mission Inn Riverside `grok-candlelight-christmas-cl-d654cb`; Candlelight at Europa Village Temecula `grok-candlelight-christmas-ca-59698c`; World Ballet Company Nutcracker at Balboa Theatre San Diego `grok-world-ballet-company-the-4410f5`; World Ballet Company Nutcracker with Live Orchestra Escondido `grok-world-ballet-company-the-87c2da`; Night at the Museum at Mission San Luis Rey Oceanside `grok-night-at-the-museum-at-m-3229e8`; New Year's Eve at Six Flags Magic Mountain `grok-new-year-s-eve-at-six-fl-cbfe15`; Happy Noon Year at Kidspace Pasadena `grok-happy-noon-year-at-kidsp-2520f1`; F3 Anaheim's 2027 Polar Plunge Huntington Beach `grok-f3-anaheim-s-2027-polar-12f44b`; Polar Plunge + 6 Mile Beach Ruck San Diego `grok-polar-plunge-6-mile-beac-1e1711`; 5th Annual Polar Plunge at Santa Monica Pier `grok-5th-annual-polar-plunge-8ca92f`; Flower Street 2027: Imperial Tet Garden Grove `grok-flower-street-2027-imper-61c173`; 2027 Lunar New Year Celebration El Monte `grok-2027-lunar-new-year-cele-b7b1e7`; 2027 Tet Party at Diamond Seafood Palace 3 Westminster `grok-2027-tet-party-at-diamon-b163dd`), and 56 new-event photos linked (44 morning + 6 non-social + 6 browser pass).
+- Empty cities filled: 4 (294 -> 290 remaining): Winchester, San Jacinto, Harmony Grove, La Mesa.
+- Focus categories (morning before -> after): `christmas:tours-rides` 39/40 -> cleared; `ice-snow` 21/40 -> 24/40; `trains` 12/15 -> 14/15; `markets` 13/60 -> 15/60; `santa` 35/80 -> 38/80; unchanged: `concerts-choirs` 25/60, `nativity` 6/12, `ballet-theater` 20/40, `gardens-zoos` 19/20, `valentines:dances` 18/20.
+- Work-order updates (morning): 4 confirmed (all 4 with hours corrected: Forward House, SPARKLE DTLA, Candy Cane Lane Woodland Hills, Kingdom Day Parade), 27 photos added (25 official + 2 recovered via Firecrawl from `visitsyv.com`), 0 held, 0 rejected.
+- Non-social follow-up updates: `sb-presidio-lny` confirmed for Feb 6, 2027 4pm–8pm with new photo; 5 photos added (`grok-old-town-christmas-marke-a9b38c`, `grok-old-town-christmas-marke-803427`, `camarillo-chinese-new-year`, `grok-valentines-dinner-at-rob-c783c4`, `sd-stpat-parade`).
+- Browser-pass follow-up updates (2): `grok-aacclb-kwanzaa-celebrati-460ef6` price set to `$15 admission (includes a Taste of Kwanzaa meal)`; `grok-san-gabriel-lantern-fest-cbceb0` hours set to `Sat 10am–9pm; Sun 10am–7pm`.
+
+### Browser & Firecrawl pass
+8 Firecrawl/non-social events: Mabry Lights (`grok-mabry-lights-31193-linde-0010e0`), Ramirez Family Festival of Lights (`grok-the-ramirez-family-festi-c46cb8`), Christmas at the Shafter Depot Museum (`grok-christmas-at-the-shafter-9f3021`), Cherrywood Circle Light Show (`grok-cherrywood-circle-light-59c88a`), Kraklow Family Christmas Lights (`grok-kraklow-family-christmas-342569`), Salute to Vienna New Year's Concert Costa Mesa (`grok-salute-to-vienna-new-yea-e2bf92`), SeaWorld San Diego Lunar New Year 2027 (`grok-seaworld-san-diego-lunar-08fbc4`), A Drag Christmas "Carol" Palm Springs (`grok-a-drag-christmas-carol-l-e895b2`). 13 browser-pass events: Candlelight at Mission Inn Riverside, Candlelight at Europa Village Temecula, World Ballet Company Nutcracker at Balboa Theatre San Diego, World Ballet Company Nutcracker with Live Orchestra Escondido, Night at the Museum at Mission San Luis Rey Oceanside, New Year's Eve at Six Flags Magic Mountain, Happy Noon Year at Kidspace Pasadena, F3 Anaheim's 2027 Polar Plunge Huntington Beach, Polar Plunge + 6 Mile Beach Ruck San Diego, 5th Annual Polar Plunge at Santa Monica Pier, Flower Street 2027: Imperial Tet Garden Grove, 2027 Lunar New Year Celebration El Monte, 2027 Tet Party at Diamond Seafood Palace 3 Westminster. Hosts that failed in the box browser: `visitwestvalley.org` (`https://visitwestvalley.org/ice/`, Ice at Canoga Park: `net::ERR_SSL_PROTOCOL_ERROR` on both browser tries), `pennypickles.org` (`https://www.pennypickles.org/holiday-events.html`: still `ERR_CERT_COMMON_NAME_INVALID`; already noted in `docs/blocked-sites.md`), and `pendleton.usmc-mccs.org` (`https://pendleton.usmc-mccs.org/activity/34820701-3569-4d92-8a18-6cf730c32bb1`: SPA shell only, header/footer; already noted in `docs/blocked-sites.md`).
+
+Day totals: 93 new events (72 morning + 8 Firecrawl/non-social + 13 browser pass; 0 API-held, 0 unrecovered rejections), morning work-order updates (4 confirmed with hours corrected + 27 photos; 0 held, 0 rejected), non-social follow-up (`sb-presidio-lny` confirmed + 5 photos), 2 browser-pass follow-up updates, 56 new-event photos linked, 27 home displays, 4 empty cities filled. Live `/api/events` list: 2,090 events (8 additional records exist in `/api/events/<id>` and `sitemap.xml` while absent from the list), 290 empty cities. Focus categories: `christmas:tours-rides` cleared, `ice-snow` 24/40, `trains` 14/15, `markets` 15/60, `santa` 38/80; unchanged: `concerts-choirs` 25/60, `nativity` 6/12, `ballet-theater` 20/40, `gardens-zoos` 19/20, `valentines:dances` 18/20.
+
+## Coverage update — 2026-12-22 (Grok sweep)
+
+Combined daily run, new events: 94 published (82 morning run + 3 browser pass + 9 Firecrawl/held-leads pass; 0 held), including 27 new home displays (25 City of Cypress 2026 Holiday Decorating Contest via `hours_not_listed` + 2 Ventura home light shows: Foss Family Light Show at 1242 Cimarron Ave `grok-foss-family-light-show-1-c690ae` and Langley Family Light Show at 9338 Santa Margarita Rd `grok-langley-family-light-sho-bd6663`), 17 new hospitality events (14 morning incl. 2 NYE + 3 browser-pass NYE: Redneck Rodeo at Perqs Huntington Beach `grok-redneck-rodeo-at-perqs-h-988ab4`, Bunker NYE 21+ at Oscar's Palm Springs `grok-bunker-new-year-s-eve-21-a873f6`, New Year's Eve with the Old Dawgs at West Covina Elks Lodge `grok-new-year-s-eve-with-the-17b11a`), other notable held-lead publishes (Dog Hike to Boucher Hill `grok-dog-hike-to-boucher-hill-b47d29`, First Day Hikes Jan 1, 2027; Old Town Christmas Market San Diego Dec 26 `grok-old-town-christmas-marke-a9b38c` & Dec 27 `grok-old-town-christmas-marke-803427`; 5K Cupid Shuffle Run 2027 Long Beach `grok-5k-cupid-shuffle-run-202-45470a`, Feb 6, 2027; For the Love of Chocolate Festival Escondido `grok-for-the-love-of-chocolat-4fb35e`, Feb 20, 2027), and 10 new-event photos linked (8 morning + Oscar's Palm Springs exterior + State Parks Boucher Hill photo).
+- Empty cities filled: 12 (300 -> 288 remaining): Compton, Florence-Graham, Hacienda Heights, Hawthorne, Littlerock, Paramount, Quartz Hill, Seal Beach, South Pasadena, Villa Park, Wiseburn, plus Graham Library follow-ups (`grok-let-s-make-snow-slime-at-46e404`, `grok-popsicle-stick-arctic-an-fcbee9`).
+- Focus categories: Valentine's Day 2027 `romance` (35/40) and `sweets-runs` (13/15) cleared off the thin list; `dances` 12/20 -> 18/20 (LOW). Christmas: `santa` 31/80 -> 42/80; `concerts-choirs` 29/60 -> 33/60; `ballet-theater` 17/40 -> 24/40; `markets` 10/60 -> 11/60; `history-dickens` 4/8 -> 5/8; `runs` 19/90 -> 20/90; `nativity` 7/12; `ice-snow` 21/40.
+- Work-order updates: 34 total (6 confirmed — all 6 corrected: Harbeck Lights, Kolde Christmas, Kopatz Family Lights, X Fam Christmas Lights, Kooiman Light Show, Eagle Hills; confirm queue 103 -> 97 — plus 28 photos added; 21 Menifee Canva links skipped because `media.canva.com` signed URLs expire same day).
+
+### Browser & Firecrawl pass
+3 browser-pass NYE events: Redneck Rodeo at Perqs Huntington Beach, Bunker NYE 21+ at Oscar's Palm Springs, New Year's Eve with the Old Dawgs at West Covina Elks Lodge. 9 Firecrawl/held-leads events, including Dog Hike to Boucher Hill (First Day Hikes Jan 1, 2027), Old Town Christmas Market San Diego Dec 26 & Dec 27, 5K Cupid Shuffle Run 2027 Long Beach (Feb 6, 2027), and For the Love of Chocolate Festival Escondido (Feb 20, 2027). Hosts that failed curl, Firecrawl, AND the box browser: `pendleton.usmc-mccs.org` (Camp Pendleton Polar Plunge: 403 on curl, outdated-browser page on Firecrawl, SPA shell in box browser) and `baywaterlights.com` (`ERR_SSL_PROTOCOL_ERROR`). `monrovianow.com` and `sunstonewinery.com` loaded fine in the box browser and are not blocked.
+
+Day totals: 94 new events, 34 updates (6 confirms + 28 photos), 27 home displays, 17 hospitality, 12 empty cities filled. Live map: 2,330 events, 288 empty cities. Focus categories: Valentine's Day 2027 `romance` 35/40 and `sweets-runs` 13/15 cleared, `dances` 18/20 (LOW); Christmas `santa` 42/80, `concerts-choirs` 33/60, `ballet-theater` 24/40, `markets` 11/60, `history-dickens` 5/8, `runs` 20/90, `nativity` 7/12, `ice-snow` 21/40.
+
+## Coverage update — 2026-12-21 (Grok sweep)
+
+Combined daily run, new events: 125 published (119 morning routine + 1 Firecrawl pass + 5 browser pass; 0 held, 0 rejected live), including 50 new 2026 home displays (Ladera Ranch 17, Dana Point 15, San Diego Mamas Dec 20 update 10, Tacky Light Tour Dec 2026 confirmed 4, Yorba Linda 3, Mission Viejo 1), 45 new Valentine's Day 2027 events (40 morning + 1 Firecrawl: Galentine's Wine Glass Art Class at Akash Winery in Temecula + 4 browser pass: Love After Dark in South Gate, IE Find Your Valentine Speed Dating in Montclair, Not Just A Valentine 2027 in Van Nuys/LA, Books & Blooms in Dana Point), 30 new empty-city / thin-Christmas / hospitality / NYE events (including New Year's Eve Party at VFW Post 3783 Ramona, 5 Kwanzaa, 2 Las Posadas, 2 Rosca de Reyes / Three Kings, 4 NYE hospitality), and 11 new-event photos linked.
+- Empty cities filled: 22 (317 -> 295 remaining): Adelanto, Artesia, Big Bear City, Blue Jay, Canyon Lake, Carpinteria, Grand Terrace, Loma Linda, Mentone, Muscoy, Needles, Norco, Oak View, Phelan, Pico Rivera, Ramona, Running Springs, San Miguel, South El Monte, Tehachapi, Woodcrest, Wrightwood.
+- Focus categories: Valentine's Day 2027 opened empty today and moved to romance 35+/40, dances 10/20, sweets-runs 13/15. Christmas: `posada-kwanzaa` cleared off the thin list (11/12 -> 12+); `nativity` 7/12 -> 9/12; `trains` 13/15 -> 14/15; `santa` 38/80 -> 39/80.
+- Monday work-order updates (`skip_attempted_days=0`; 131 confirm + 507 photo rows): 29 confirmed (27 corrected + 2 status-only), including `g5-promenade-pv-let-it-snow` confirmed via `@thepromenadepv` Nov 24, 2026 post (Nov 28–Dec 31, 2026, Fri–Sun snowfall at 6pm & 7pm). 42 photos added (0 held, 0 rejected live). Confirm queue dropped 131 -> 102.
+
+### Browser & Firecrawl pass
+1 Firecrawl event: Galentine's Wine Glass Art Class at Akash Winery in Temecula. 5 browser-pass events, including Love After Dark in South Gate, IE Find Your Valentine Speed Dating in Montclair, Not Just A Valentine 2027 in Van Nuys/LA, and Books & Blooms in Dana Point. City holiday home decorating contests checked and held (all Dec 2025, not 2026): Murrieta CSD (Dec 19, 2025), Eastvale (Dec 22, 2025), Chino Hills (Dec 19, 2025), La Mirada Public Safety (Dec 23, 2025), Santa Maria (Dec 15, 2025 winners release; 2026 StoryMap shows nominations only), Buena Park (still lists 2025 winners). None were republished as 2026. Other skips: Wrightwood "Elms" NYE (UK pub online livestream, rejected), Laguna Hills Father-Daughter Dance (posted Feb 6, 2026 — 2026 event), Anaheim Father-Daughter Dance (Instagram post removed), Atascadero Father & Daughter Sweetheart Dance 2027 (2027 page still omits dance hours), Sunstone Chocolate & Wine Pairing (2026 listing; no 2027 event on Sunstone's calendar).
+
+Day totals: 125 new events, 71 updates (29 confirms + 42 photos), 50 home displays, 22 empty cities filled. Live map: 2,385 events, 295 empty cities. Focus categories: Valentine's Day 2027 romance 35+/40, dances 10/20, sweets-runs 13/15; Christmas `posada-kwanzaa` cleared (12+), `nativity` 9/12, `trains` 14/15, `santa` 39/80.
+
+## Coverage update — 2026-12-20 (Grok sweep)
+
+Morning run, new events: 17 published (0 held, 11 duplicate, 0 rejected), including 8 home displays (2 Conejo Valley Guide Dec 18 update, 6 San Diego Mamas Dec 19 update), 4 hospitality (The Lodge at Torrey Pines NYE at A.R. Valentien + 3 Mission Inn events), and 3 empty cities filled (Jurupa Valley, Banning, Barstow; 302 empty cities remaining).
+- Updates: 4 confirmed (`lg-earlham-ct-lights-oak-park`, `lg-highland-rd-lights-simi`, `lg-lang-ranch-pkwy-lights-to`, `soc-lf-belquest-lights`), 3 photos added (`lg-kolde-christmas-riverside`, `lg-belardo-lights-tierrasanta`, `cg20-lompoc-356-ladera`), 1 rejected (`noc-east-lake-village-lights`, not type `drive`).
+
+### Firecrawl & X pass
+0 blocked hosts. 1 new event: Balboa Yacht Club – Newport Beach 2026 Ring of Lights winner (`grok-balboa-yacht-club-newpor-055ff4`, 1801 Bayside Dr, Newport Beach, Dec 20–31). All 9 Laguna Niguel 2026 winners/Merry Mentions from `@LagunaNiguelCty` were already on the map. 1 confirm + correction: `sd-chinese-new-year-fair` updated to Feb 20–21, 2027, Sat–Sun 10am–5pm per official `https://sdcny.org/`. 5 photos added: `grok-10th-annual-christmas-ja-e99fcc`, `grok-new-year-s-eve-at-the-ma-a19173`, `grok-sparkle-on-the-square-8dc680`, `grok-garden-lights-and-winter-524628`, `grok-the-naughty-list-lounge-8806f2`.
+
+### Browser social pass
+6 new events published (all using official non-social pages; 8 other social leads were duplicates): Living Nativity at Village Bible Church (Garden Grove, Dec 19–20, 4–9pm, Free); Live Nativity at First United Methodist Church of Riverside (Dec 20, 6:30pm); 20th Annual Nativity Exhibit: Counting the Days (Mary & Joseph Retreat Center, Rancho Palos Verdes, Nov 30–Jan 3, Free); Miles Before Midnight 5K & Kids Run (Huntington Beach, Dec 31, 5pm); Ring in the New Year 5K, 10K, 15K & Half Marathon (Rancho Simi Park, Simi Valley, Jan 3, 8am); 20th Annual San Diego Resolution Run Half, 10K & 5K (Tecolote Shores, San Diego, Jan 9, 7:15am, with photo). Unconfirmed social items: `st-albans-san-marino-lights` (reel has no 2026 dates/hours) and `lo-kooiman-light-show-brea` (Facebook page still says 2025 show ended, no Dec 2026 posts).
+
+Day totals: 24 new events, 13 updates (5 confirms / 1 correction + 8 photos), 8 home displays, 3 empty cities filled. Live map: 2,372 events, 302 empty cities. Focus categories: `nativity` cleared its minimum (no longer LOW, was 10/12), `markets` 17/60, `runs` 32/90, `santa` 75/80, `concerts-choirs` 52/60.
+
+## Coverage update — 2026-12-19 (Grok sweep)
+
+Morning run, new events: 67 published (39 from Part 1 home displays/empty cities/thin categories + 28 from Part 2 hospitality/NYE/Lunar New Year), 0 held, 0 rejected by live API.
+- Home displays: 26 from official 2026 lists, posted with `hours_not_listed`: 9 Laguna Niguel 2026 Holiday Lights Showdown, 3 Coronado 2026 Holiday Home Front, 8 Newport Beach 2026 Ring of Lights, 3 Pismo Beach 2026 Holiday Lights Contest, 3 Grover Beach 2026 Holiday of Lights.
+- Empty cities filled (3): Calipatria, Highgrove, Seal Beach. Empty cities after the morning run: 279.
+- Focus categories after the morning run: parade 23/60 (THIN), markets 41/60 (LOW), runs 55/90 (LOW).
+
+Morning updates: 12 applied (1 confirmed and corrected: `sd-mlk-parade` to Jan 16, 2027, 10am; 11 verified photos added).
+
+### Browser pass
+50 result objects (8 new leads, 17 confirms, 25 photos): 19 ok, 17 blocked, 11 past-year, 3 not found. 15 new events published: 10 Westminster 2026 Holiday Home Decorating Contest entries from the city's public 2026 map, each with its home photo, and 5 Santa Ynez Valley hospitality rows (Craft House at Corque Christmas Eve and Christmas Day buffets, Solvang; Norman NYE dinner and New Year's Day brunch, Los Alamos; Mad & Vin NYE dinner specials, Solvang). 9 confirms applied: Fontana Santa's Workshop, Bon View (Ontario), Merry-tage Court (Scripps Ranch), Gingerbread Lane (La Quinta), and 5 Corona homes. 4 Corona street-only rows were rejected for `hours_not_listed`. 1 photo applied (Four Seasons Westlake Village NYE). Public events list: 2,464. Empty cities after the browser pass: 279 (none filled). Focus after the browser pass: parade 23/60 (THIN), markets 41/60 (LOW), runs 55/90 (LOW).
+
+Day totals: 82 new events, 22 updates, 36 home displays.
+
+Post-unblock Firecrawl pass: +4 new events, +10 photo updates; live map 2,468 events; all 5 hosts unblocked (`runsignup.com`, `solvangusa.com`, `visitavilabeach.com`, `downtownsb.org`, `downtownla.com`).
+
+## Coverage update — 2026-12-18 (Grok sweep)
+
+Morning run, new events: 19 published, 0 held, 27 duplicate, 1 rejected (Tarzana city key; retried under Los Angeles, already on the map).
+- Home displays: 15 from official 2026 lists, posted with `hours_not_listed`: 7 Monrovia 2026 Holiday Home Decorating Contest winners, 4 Arroyo Grande 2026 Mayor's Holiday Decorating Challenge winners, 4 Burbank 2026 OurBurbank Outdoor Holiday Decorating Contest winners.
+- Hospitality NYE: 3 (Madonna Inn, San Luis Obispo; Ritz-Carlton Bacara, Santa Barbara; San Ysidro Ranch / Stonehouse Restaurant, Montecito).
+- Low-coverage cities lifted: 4S Ranch (+1, SD County Library) and Arroyo Grande (+4). Empty cities after the morning run: 273 (0 filled in the morning).
+- Focus categories after the morning run: parade 21/60 (THIN), markets 41/60 (LOW), runs 60/90 (LOW).
+
+Morning updates: 1 confirmed and corrected (`pacific-symphony-lny` to Feb 13, 2027, 8pm); 37 official event photos linked (applied 37, 0 held, 0 rejected).
+
+### Browser pass
+59 result objects (4 new leads, 6 confirms, 49 photos): 47 found, 8 past, 3 not-found, 1 blocked. 5 new events published, all California State Parks First Day Hikes on Jan 1, 2027: Crystal Cove State Park (Laguna Beach), Torrey Pines Extension (Del Mar, 9am and 10am), Malibu Creek JR Ranger Walk (Calabasas, 10am and 1pm), Malibu Creek Mindfulness Walk & New Year Reflection (Calabasas), and El Capitán State Beach (Goleta). Silverwood Lake and 16 other State Parks hike rows were already on the map; Doheny State Beach is still Pending. 33 photos applied: all 29 Glendora 2026 StoryMap homes plus Monrovia carriage rides, Beads & Bubbly and Bad Santa Uncorked at Miramonte, and Luchador Brewing paint & sip. 6 event photos skipped (5 only 375px wide, 1 text-overlay promo). 0 confirms (sources stale or 2025). Public events list: 2,458. Empty cities after the browser pass: 273 (none filled; Goleta, Del Mar, Calabasas and Laguna Beach already had events). Focus after the browser pass: parade 21/60 (THIN), markets 41/60 (LOW), runs 60/90 (LOW).
+
+## Coverage update — 2026-12-17 (Grok sweep)
+
+New rows sent live: 71 (70 published, 1 duplicate, 0 held, 0 rejected). Before the live sends, dry runs caught 7 more duplicates and fixed 4 rows that used the invalid type "market". Updates: 0 confirms, 0 corrections, 0 photos. The one photo that passed the checks was a text flyer, so it was dropped.
+
+Empty cities: 267 at start → 264 after (work-order re-fetch). First events added in Shafter (Lotería Night with Santa & Mrs. Claus, La Imperial), Laguna Woods (Boxing Day Boogie ugly-sweater dance) and Spring Valley (Midnight Hour NYE Worship Night).
+
+Focus categories (start → after):
+- parade 22→24 /60 (THIN): San Gabriel Santa Fire Engine Tour x2 and the Newport Beach Boat Parade cruise.
+- markets 36→42 /60 (LOW): Sunshine Makers, Procrastinator's, Gift & Thrift NoHo, Etsy Guild Montebello and Valencia, Great Misfit Night Market.
+- runs 65→67 /90 (LOW).
+
+NYE / New Year share: 16 newyear rows (hotels, bars, wineries, a church, Moorpark Noon Year). Home displays: 14 (Arcadia Beautiful Commission 2026 Holiday Decoration Award winners). Hospitality: about 18 rows (Temecula wineries, Old World Village, bars, cruises).
+
+Parent sources checked today:
+- Eventbrite search ld+json (1,800 in-window, 643 rows parsed): 35 published.
+- arcadiaca.gov arcadia_beautiful_commission.php: 14 homes.
+- events.oldworldhb.com (WP Tribe): 8 Old World Village HB rows. New parent source.
+- temeculawines.org events (TVWA calendar, 41 seasonal events): 4 published; the rest were already mapped. New parent source.
+- WP Tribe REST list: 1 (The 4th Horseman, DTLB). oldtownsandiego.org returned bad JSON again.
+- CivicPlus RSS: 2 Moorpark rows (48 domains returned 403, 38 returned 000).
+- City pages: Culver City PD Santa's Sleigh (4 stops) and San Gabriel Fire Engine Tour (2).
+- my805tix: nothing new. RunSignup: only rows already sent, or no place listed.
+- Buena Park contest page still shows the 2025 winners. Chula Vista calendar returned 403, outerspatial returned 429, ojaivalleynews returned 429.
+
+### Browser pass
+40 result objects (7 new leads, 6 confirms, 27 photos): 22 found, 9 not-found, 6 past, 3 blocked. 4 new events published (Season of Light at Mt. SAC Randall Planetarium, which filled Walnut; Snowflake Studio at Casa Casillas, Chula Vista; NYE at Four Seasons Los Angeles; Bad Santa Uncorked at Miramonte Winery). First Day Hike to Glider Point came back duplicate of the mapped Chino Hills State Park first hike. 13 photos applied, 0 confirms. Public events list: 2,462. Empty cities after the browser pass: 263. Focus after the browser pass: parade 24/60 (THIN), markets 42/60 (LOW), runs 67/90 (LOW).
+
+## Coverage update — 2026-12-16 (Grok sweep)
+
+New rows sent: 115 (90 published, 25 duplicate, 0 held, 0 rejected). Updates: 1 correction applied (hbcruise dates), 0 confirms, 0 photos.
+
+Empty cities: 261 at start → 258 after (work-order re-fetch). First events added in Orcutt (Christmas at The Stockyard), Santa Ynez (NYE at The Maverick Saloon) and Coto de Caza (Winter Solstice Meditation Hike, Thomas F. Riley Wilderness Park).
+
+Focus categories (start → after):
+
+- parade 21→23 /60 (THIN; still the thinnest by far)
+- ice-snow 38→40+ /40 (reached its minimum and dropped off thin_categories)
+- markets 38→39 /60
+- runs 67→68 /90
+
+Share for NYE and New Year's Day: 21 nye rows plus 1 New Year's Day brunch cruise. Home displays: 29 (Glendora 2026 contest winners, with no hours, per Rey's Dec 10 rule). Hospitality pass: about 37 published rows at bars, hotels, wineries, breweries and cruises.
+
+Parent sources checked today:
+
+- Eventbrite search ld+json, using empty-city and category keywords (parade, ice/snow, NYE, first-day hike, market): 54 sent.
+- my805tix.com (SLO and north Santa Barbara County ticketing): 127 events scanned, 12 published. New parent source.
+- WP Tribe REST on the chamber/visitor-bureau list (from 12-15): 5 Long Beach rows. oldtownsandiego.org returned bad JSON.
+- City of Glendora "2026 Holiday Home Decorating Contest Winners" (News article Dec 14, plus its ArcGIS StoryMap 70004944a74a4e408e88534e9133f20c): 29 homes published.
+- christmasboatparade.com/viewing-restaurants (13 Dine & Watch restaurants): all came back duplicate (already sent 12-15).
+- philharmonicsociety.org Huntington Harbour Cruise of Lights: date correction applied.
+- LA County Parks "Holiday in the Park" (Dec 16–19): all already mapped. Sorensen Park came back duplicate.
+- Buena Park Holiday Home Decorating Contest page: still the 2025 winners. Skipped.
+- Upland "Home for the Holidays" contest: no winners yet (judging TBA).
+- Temecula Valley holiday lights guide (PDF): Temecula, Murrieta and Menifee homes already mapped.
+- Naples Island boat parade: canceled for 2026. Mission Bay boat parade (Dec 12): past.
+- snow-valley.com fetch returned 000. tustinca.org got HTTP 502 (Santa Sleigh calendar).
+
+Suggested watchlist additions: my805tix.com (SLO/SB County ticketing; its event pages list date, time and venue), the City of Glendora contest StoryMap pattern (other cities' ArcGIS StoryMaps parse the same way), bigbearsnowplay.com (season dates pending).
+
+### Browser pass
+22 result objects, 10 found / 3 not-found / 9 blocked. 2 new events published (Jingle Belle Family Cruise with Santa on Mission Bay; Redondo Beach PD Santa Sleigh Route 18, Dec 17). Redondo Route 17 (Dec 16) was rejected in dry run because the intake geocoder couldn't find Avenue G & Palos Verdes Blvd. 2 updates applied (Snoopy House confirmed; Monrovia carriage rides confirmed with hours and price corrected). Torrance and Tustin Santa routes skipped (no start point), Big Bear Snow Play skipped (no season dates). Public events list: 2,619.
+
 ## Grok coverage update — 2026-12-15 (intake run + browser pass)
 
 ### Totals
@@ -772,3 +914,6 @@ Parent sources checked today:
 Not yet tried: Riverside County Library (LibCal), San Diego County Library calendar (Casa de Oro branch had only a "Santa Stories" storytime).
 
 Suggested watchlist additions: visit.lacountylibrary.org feed; Los Rios Rancho (Oak Glen); Lake Arrowhead Resort; Zachari Dunes (Oxnard); Bowers Museum festivals; Pepperdine arts calendar; seecalifornia tree-ceremony index.
+
+## Dec 18, 2026 (Grok's note)
+- **California State Parks First Day Hikes** (`parks.ca.gov/firstdayhikes`; the data behind events.parks.ca.gov, ArcGIS layer `CSP_Events_v1.2_Public`, filter `event_dateName='First Day Hike'`): a yearly New Year's Day source with date, time range, meeting address, price and status. Most 2027 SoCal hikes were on the map before the Dec 18 run.

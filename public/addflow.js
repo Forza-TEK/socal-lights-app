@@ -304,7 +304,7 @@ export function run(o) {
   document.addEventListener("dragleave", () => dz() && dz().classList.remove("over"));
   document.addEventListener("drop", (e) => { if (dz() && dz().contains(e.target)) { e.preventDefault(); dz().classList.remove("over"); addFiles([...e.dataTransfer.files]); } });
   async function addFiles(list) {
-    const pe = $("#perr"), say = (t) => { if (pe) { pe.textContent = t; pe.hidden = !t; } }; say(""); d.photos ||= [];
+    const pe = $("#perr"), say = (t) => { if (pe) { pe.textContent = t; pe.hidden = !t; } }; say(""); d.photos = d.photos || [];
     for (const f of list) {
       if (d.photos.length >= 8) { say("That's the limit of 8 photos."); break; }
       const nm = `“${String(f.name || "photo").slice(0, 40)}”`; // L13: name the file a message is about

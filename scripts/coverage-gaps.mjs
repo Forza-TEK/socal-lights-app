@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SEASONS } from "../public/seasons.js";
-import { CATEGORIES, activeSeasons } from "./coverage-categories.mjs";
+import { CATEGORIES, activeSeasons, categoryEnded } from "./coverage-categories.mjs";
 import { parseCities, countCity, pacificToday } from "./coverage-report.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,7 +36,7 @@ export const statusOf = (n, min) => (n === 0 && min > 0 ? "EMPTY" : n < min / 2 
 export function seasonReport(events, today, seasons = activeSeasons(SEASONS, today)) {
   return seasons.map((s) => ({
     season: s, label: SEASONS[s].label, upcoming: events.filter((e) => e.e >= today && e.sn === s).length,
-    categories: (CATEGORIES[s] || []).map((c) => { const r = countCategory(events, s, c, today); return { id: c.id, label: c.label, count: r.count, min: c.min, status: statusOf(r.count, c.min), queries: c.queries, where: c.where }; }),
+    categories: (CATEGORIES[s] || []).filter((c) => !categoryEnded(c, today)).map((c) => { const r = countCategory(events, s, c, today); return { id: c.id, label: c.label, count: r.count, min: c.min, status: statusOf(r.count, c.min), queries: c.queries, where: c.where }; }),
   }));
 }
 

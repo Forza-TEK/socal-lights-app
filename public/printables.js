@@ -69,6 +69,6 @@ export function printable(o) {
   const frame = `<div class="pz-qr"><div class="pz-qrin">${o.qr || ""}</div></div>`;
   const body = sign
     ? `<div class="pz-vote">VOTE!</div><div class="pz-for">for ${esc(th.sign)}</div><div class="pz-name">${name}</div>${frame}<div class="pz-cap"><b>Scan to vote.</b> It's free!</div>`
-    : `<div class="pz-kick">${esc(th.kicker)}</div><div class="pz-head">${esc(th.poster)}</div><div class="pz-name">${name}</div>${host ? `<div class="pz-host">${host}</div>` : ""}${frame}<div class="pz-cap"><b>Scan to enter your home.</b> It's free!</div>${when.length ? `<div class="pz-when">${when.map((w) => `<span>${esc(w)}</span>`).join("")}</div>` : ""}`;
+    : `<div class="pz-kickrow"><span class="pz-kick">${esc(th.kicker)}</span></div><div class="pz-head">${esc(th.poster)}</div><div class="pz-name">${name}</div>${host ? `<div class="pz-host">${host}</div>` : ""}${frame}<div class="pz-cap"><b>Scan to enter your home.</b> It's free!</div>${when.length ? `<div class="pz-when">${when.map((w) => `<span>${esc(w)}</span>`).join("")}</div>` : ""}`;
   return `<div class="pz pz-${sign ? "sign" : "poster"}" style="${style}">${sparkles(th)}${lights(th, { count: 6, dip: sign ? 4.5 : 5.5 })}<div class="pz-in">${body}</div><div class="pz-bot">${motifRow(th, 1)}<div class="pz-url"><img src="/img/badge-160.webp" alt="" width="28" height="28"><span>${esc(o.url || "socallights.app")}</span></div></div></div>`;
 }

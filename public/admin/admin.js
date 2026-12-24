@@ -1,7 +1,7 @@
 // SoCal Lights admin: review houses, manage published posts, edit events.
 import { CITY } from "/cities.js?v=20261213d";
 import { SEASONS, defaultSeason } from "/seasons.js?v=20261115a";
-import { attachAddress } from "/addflow.js?v=20261213e";
+import { attachAddress } from "/addflow.js?v=20261223a";
 import { areaHtml, wireAreas } from "/areapick.js?v=20261102a";
 import { renderEmails } from "/admin/emails.js?v=20261116b";
 import { renderHelp } from "/admin/help.js?v=20261116b";
@@ -97,7 +97,7 @@ function setTab(t, push = true) {
   if (push && location.hash.split("/")[0] !== "#" + t) history.replaceState(null, "", "#" + t);
   render();
 }
-document.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (!b) return; if (b.dataset.pview) NEXTVIEW = b.dataset.pview; setTab(b.dataset.tab); }); // a card can open a tab on a given view (videos waiting)
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (!b) return; if (b.dataset.pview) NEXTVIEW = b.dataset.pview; if (b.dataset.popen) INSTOPEN = b.dataset.popen; /* a card can open one record */ setTab(b.dataset.tab); }); // a card can open a tab on a given view (videos waiting)
 { const pb = $("#pmb"), pmenu = $("#pmenu"), shut = () => { pmenu.hidden = true; pb.setAttribute("aria-expanded", "false"); };
   pb.onclick = (e) => { e.stopPropagation(); pmenu.hidden = !pmenu.hidden; pb.setAttribute("aria-expanded", String(!pmenu.hidden)); };
   document.addEventListener("click", (e) => { if (!e.target.closest(".pm")) shut(); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); }); }
@@ -1356,7 +1356,7 @@ async function renderDashboard() {
   const main = $("#main"), d = await api("/api/admin/dashboard"); setDetail("");
   const a = d.attention, todo = [
     ["pending", a.waitHomes, "house", "waiting for your review"], ["subs", a.waitEvents, "event", "submitted, waiting for review"], ["contests", a.waitContests, "contest", "waiting for approval"],
-    ["reports", a.reports, "report", "from visitors this week"], ["installers", a.claims, "installer claim", "on a home, to confirm"],
+    ["reports", a.reports, "report", "from visitors this week"], ["installers", a.claims, "installer claim", "on a home, to confirm", "", a.claimInstaller],
     ["claims", a.eventClaims, "event claim", "waiting for a decision"], ["grok", a.grokHeld, "Grok item", "held for your review"], ["approved", a.waitVideos, "home video", "waiting for approval", "videos"], ["events", a.waitEventVideos, "event video", "waiting for approval", "video"],
   ].filter((t) => t[1] > 0);
   const gl = (n, l, more = "") => `<li><b>${fmt(n)}</b><span>${l}${more ? ` <small class="meta">${more}</small>` : ""}</span></li>`;
@@ -1365,7 +1365,7 @@ async function renderDashboard() {
   main.innerHTML = `
     <div class="pghead"><div><h2>${hour < 5 ? "Hello" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"}</h2><p>${todo.length ? "Here is what needs you." : "Nothing is waiting on you."}</p></div></div>
     ${d.limits && d.limits.length ? `<button type="button" class="limitbanner" data-tab="usage"><b>A Cloudflare or email limit was hit at ${esc(localTime(d.limits[0].at))}.</b><span>${esc(String(d.limits[0].detail).slice(0, 140))} Open Cloudflare usage to see which one and what to do.</span></button>` : ""}
-    <section aria-label="Needs your attention">${todo.length ? `<div class="todo">${todo.map(([k, n, w, l, pv]) => `<button type="button" class="tcard" data-tab="${k}"${pv ? ` data-pview="${pv}"` : ""}><b>${fmt(n)}</b><span>${w}${n === 1 ? "" : "s"} ${l}</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${DI.chev}</svg></i></button>`).join("")}</div>` : `<div class="calm">${dico("check", "okic")}<div><b>All caught up</b><p class="meta" style="margin:2px 0 0">No houses, events, contests, reports, event claims or Grok rows are waiting.</p></div></div>`}</section>
+    <section aria-label="Needs your attention">${todo.length ? `<div class="todo">${todo.map(([k, n, w, l, pv, open]) => `<button type="button" class="tcard" data-tab="${k}"${pv ? ` data-pview="${pv}"` : ""}${open ? ` data-popen="${esc(open)}"` : ""}><b>${fmt(n)}</b><span>${w}${n === 1 ? "" : "s"} ${l}</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${DI.chev}</svg></i></button>`).join("")}</div>` : `<div class="calm">${dico("check", "okic")}<div><b>All caught up</b><p class="meta" style="margin:2px 0 0">No houses, events, contests, reports, event claims or Grok rows are waiting.</p></div></div>`}</section>
     ${d.staleJobs && d.staleJobs.length ? `<div class="sysnote" role="status"><details><summary><span><b>Heads up:</b> ${d.staleJobs.length === 1 ? "a scheduled job has" : d.staleJobs.length + " scheduled jobs have"} not checked in. Reminders, backups and event updates may be late.</span><span class="stmore">See which</span></summary>${d.staleJobs.slice(0, 5).map((j) => `<span>${esc(j.line)}</span>`).join("")}${d.staleJobs.length > 5 ? `<span>and ${d.staleJobs.length - 5} more (see Last run of each job).</span>` : ""}<span>To run one now: GitHub &gt; Actions &gt; pick the job &gt; Run workflow.</span></details></div>` : ""}
     <section class="glance" aria-label="At a glance">
       <div><h2 class="dh">Today</h2><ul>${gl(d.today.homes, "new houses")}${gl(d.today.events, "events submitted")}${gl(d.today.entries, "contest entries")}${gl(d.people.litToday, "lights switched on")}</ul></div>

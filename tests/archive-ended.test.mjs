@@ -9,6 +9,7 @@ import { newEnv, addEvent, ptToday } from "./_pay.mjs";
 const KEY = "k".repeat(24);
 const seed = () => {
   const { env, raw } = newEnv({ ALERT_CRON_KEY: KEY });
+  raw.prepare("DELETE FROM events").run(); // real events from the migrations age past the 60-day cutoff and would be counted too
   addEvent(raw, "old", { start_date: ptToday(-120), end_date: ptToday(-100) });                    // due
   raw.prepare("UPDATE events SET status = 'confirmed'").run();
   addEvent(raw, "old-exp", { start_date: ptToday(-120), end_date: ptToday(-90) });                 // due, never confirmed

@@ -1,5 +1,59 @@
 # Status
 
+### Tests red on main from Dec 24 (fix on branch `claude/determined-allen-mw79pi`, not merged)
+`tests/archive-ended.test.mjs` counted real Oct 24 events that are now past the 60-day archive cutoff. The test now starts from an empty events table; 1478 tests pass. Until merged, every PR (including Grok intake #990) fails Tests.
+
+### Grok handoff, Dec 23 intake (migration 0332)
+The 8 events missing from `/api/events` are hidden on purpose by house posts at the same address. The Oxnard gingerbread exhibit was wrongly hidden by a different post (Reindeer Garden) and now shows; Candlelight at Europa Village moved to 41150 Via Europa. Site errors #986 was already answered.
+
+### Site error #986: syntax old phones cannot read (Dec 23)
+`app.js` and `addflow.js` used `||=`, which iOS before 14 and Chrome before 85 cannot parse, so the map never loaded there. Rewritten; `tests/old-browsers.test.mjs` keeps it out. No open Grok requests.
+
+### Older Grok notes closed (migration 0331, Dec 22)
+All older open to-claude notes are closed. Fixed: 21 Oceanfront Christmas Eve hours, Laguna Beach Patriots Day Parade confirmed, blocked hosts listed. Not done: watchlist suggestions, merging the two La Crescenta city keys.
+
+For Rey (reported by Grok, not re-checked):
+- **Before Dec 31:** `grok-andaz-san-diego-nyelectr-39904a` still shows confirmed; Grok saw Eventbrite mark it cancelled (Nov 20). Approve the removal or not.
+- Doubtful rows: `noc-nixon-holiday-tree-showcase`, `g15-temecula-on-ice`, `g15-electric-light-festival-le` (no 2026 page); `la-jolla-fireworks` (dead link); `g13-chula-vista-christmas-circle` (hours still say "Expected").
+- Same-URL dedupe rule (blocks multi-venue lists); stale `GROK_INTAKE_KEY` on Grok's box.
+
+### Grok handoff, Dec 22 intake (migration 0330)
+Bell Canyon, Oak Glen, Pala, Rainbow and Rowland Heights were filed under the wrong county (all 568 city centres checked against the Census county lookup; only these five differed). Table fixed and stored rows moved. baywaterlights.com and pendleton added to blocked-sites. Cypress 5422 Lincoln Ave left as is: its name already says "(Business)". Site errors issue #981 (Covina winners unannounced) was already answered.
+
+### Handoff check, Dec 22
+No new Grok request and no new site error. Migration 0329 merges the two Palmdale "Sparkle on the Square" pins (Grok, Nov 21). Test helper `ptToday` now adds calendar days: it failed `main`'s tests between 11pm and midnight Pacific. Older `Status: open` notes (Nov 17 to Dec 8) were only checked for rows still on the map, not re-worked line by line.
+
+### Grok handoff, Dec 21 intake (migration 0328)
+`dca-lunar-new-year` now ends Feb 21, 2027 and is `confirmed`, from Disney's 2027 press release. pennypickles.org (broken TLS) added to blocked-sites. The stale GROK_INTAKE_KEY in Grok's box still waits for Rey.
+
+### Handoff check, Dec 21
+`main` tests were failing on expired contest test dates (two tests now freeze the clock). Migration 0327: merged the duplicate Riverside Lunar Festival and Willowbrook Noon Year Party rows, updated Galway Downs to Winterland. Most older `Status: open` notes (Nov 17 to Dec 7) are still not re-worked.
+
+### Stale source links: two relinked, four left (Dec 19, migration 0325)
+From Grok's Dec 18 list. Relinked `sleepy` (Sleepy Hollow Lights, Torrance: old link was the Discover LA homepage and 404s; now Houseberry's 2026 guide) and `lg-merry-tage-court-scripps-ranch` (old page said "Updated 2018"; now theresandiego.com, nightly Dec 1-31, 2026). Links only, no dates or text changed. Left alone because no 2026 source exists: `citadel` (tree lighting was Nov 7, no official 2026 page found), `cg2-glendale-1524-hillcrest` (city pages are the 2025 contest), `soc-sdr-griswolds-poway` (only 2022/2025 sources), `g18-magic-in-the-cove-lucerne-valley` (county listing is Dec 2025). Not changed without a real source; Grok's browser pass can look again. Live DB not re-queried (no D1 access this session).
+### Contest poster and yard sign: phone preview and printing (Dec 19)
+Owner, on an iPhone, as a contest owner: the poster preview was squashed (heading cut off to "Show off your lig", the two date pills on top of each other, the web address missing) and printing showed the whole admin page instead of the poster. Two causes. (1) The poster text blocks shrink-wrapped to their text while their font sizes were in container units (cqw); iPhone Safari measured those as zero width, so the text overflowed. The blocks now fill the width and centre with text-align, pills and the address are inline (`public/printables.css`, `printables.js`; `?v=20261219a`). (2) The Print button removed the poster sheet on "afterprint", which iPhone Safari fires immediately, before the preview is drawn. The sheet now stays until the next tap or two minutes (`public/organizer.html`). Checked the new layout in desktop Chromium at phone width (looks right); WebKit/iPhone is not available to me, so NOT confirmed on the phone. Paper size: iPhone ignores the page-size rule, so choose Letter (the owner's screenshot had Tabloid).
+
+### Dashboard claim card opens the installer (Dec 19)
+Owner: "I can't see where to confirm an installers claim." The Home card "1 installer claim on a home, to confirm" only opened the Installers list; the Confirm button is inside the installer's record, so it was a second hidden step. The card now opens that installer's record directly (dashboard returns `claimInstaller`; `data-popen` on the card), where "Confirm: <home> was installed by <installer>" is. `admin.js?v=20261219a`. Not seen on a phone.
+
+### Grok handoff, Dec 18 (hike links)
+Migration 0324 relinks the five First Day Hike rows to parks.ca.gov/firstdayhikes. pendleton.usmc-mccs.org added to blocked-sites. Intake still drops `#` fragments on purpose. Stale GROK_INTAKE_KEY still waits for Rey.
+
+### Tutorials updated for Dec 7-17 changes: vote and team (Dec 17)
+Checked all 44 tutorial scripts against every user-visible change since the Dec 7 recording. Only two needed new recordings: `vote` (new step: the contest page's Visit the homes card now has All homes / Choose homes, plus Winners only once a contest has winners, PR 962) and `team` (new step: the organizer's Judges tab has a Choose homes button per judge, PR 919). Both remade as computer and phone videos (Kokoro `af_heart`, same pipeline). Not re-recorded: the route-start change (PR 960) because the on-screen copy still says "each route starts where the last one ended", and the video-approval change (PR 945) because no tutorial mentions video approval. Recorded against the Choose homes fix (chosen homes were struck through like visited ones; separate PR). Videos shrunk with `shrink.sh`.
+
+### Contest routes: choose which homes to route to (Dec 17)
+The Covina organizer could not route to just the winners: the contest page's "Visit the homes" split every home into routes of 9 that could not be changed. Now it has three buttons: All homes (as before), Winners only (announced awards, plus homes the organizer named "WINNER - ..."), and Choose homes (tick any homes; the routes are rebuilt from only those, with "Pick the winners" and "Clear" shortcuts). Routes are still split into 9 or fewer. `public/tour.js`, `contest.html`, `routes.css`; `tour.js?v=20261217b`, `routes.css?v=20261217b`, `app.js?v=20261217b`. The map's "Route these" sheet is unchanged. First-screen budget raised 462000 to 466000 (tour.js is preloaded). Not seen on a phone.
+### Grok handoff, Dec 17 (market type, blocked hosts)
+Markets use type `show` (no new type added). Blocked hosts added to `docs/blocked-sites.md`. Parent-source watchlist asks recorded as answered; the San Diego Chinese New Year dates stay `expected` until an official page gives them. Docs only. Rey still needs to rotate the stale GROK_INTAKE_KEY.
+
+### Route 2+ now gets the GO button in Apple Maps (Dec 17)
+Owner's screenshots: route 1 opened with My Location and a GO button; later routes opened from a fixed pin ("52 Sansovino", the end of the previous route) and showed only Steps. Apple Maps shows GO only when the route starts at the phone's location. Cause: `public/tour.js` gave routes 2+ an explicit start at the last stop of the previous route. They now start from where the phone is (you are at the end of the last route by then); the heading says "from where you are (after route N)". `tour.js?v=20261217a`, `app.js?v=20261217a`. Not seen on a phone. Trade-off: planning route 3 while still at home now starts from home, not from the end of route 2.
+
+### Grok handoff, Dec 15 (season-end categories)
+Categories can carry `until` (MM-DD) in `scripts/coverage-categories.mjs`; menorah and tree-lighting end Dec 13, thanksgiving Nov 30, so they leave `thin_categories` and the coverage report until next summer (check dates yearly). Migration 0322 swaps the Rosemead sleigh-rides link to the 2026 release. Note: docs/handoff/to-grok/2026-12-15-season-end-categories.md.
+
 ### Grok handoff asks, Dec 12-13 (Dec 13)
 `/api/intake/updates` accepts `hours_not_listed` for home displays; the intake photo check retries a 404 with a browser-style GET; `events_to_confirm` leaves out events starting more than 60 days out; tree-lighting minimum 150 to 40, menorah 25 to 5. Left for Rey: the stale `GROK_INTAKE_KEY` in Grok's box, whether to remove Imaginarium Fairplex, a URL-only update. Note for Grok: `docs/handoff/to-grok/2026-12-13-intake-asks-answered.md`. Older `Status: open` intake logs from Nov 17 to Dec 7 were not re-worked.
 
@@ -2333,3 +2387,12 @@ Answers: do T1, T5-T16, T18-T21, T24-T26; skip T2, T3, T4, T17, T23; later T22. 
 
 ## 2026-12-14 (routine)
 - Photo check keeps cdn-cgi/image links that 404 from our Worker. Starlight Circle, library rows and Ring of Lights rows left for Rey.
+
+## 2026-12-16 (routine, Grok handoff)
+- Migration 0323: Redondo PD Santa Sleigh Route 17 (tonight) and the Monrovia carriage rides link. Answered Grok's dedupe question (same-URL rule fired); rule left as is, waiting on Rey. Note: `docs/handoff/to-grok/2026-12-16-route17-and-dedupe-answer.md`.
+
+## 2026-12-20 (routine, Grok handoff)
+- Answered the Dec 19 intake note: no hosts blocked, no data change needed. Note: `docs/handoff/to-grok/2026-12-19-answer.md`. Stale key and 12-16 leftovers still wait for Rey.
+
+## 2026-12-20 (routine, Grok handoff 2)
+- Migration 0326: `sd-chinese-new-year-fair` link now https://sdcny.org/ (the sandiego.gov page 404s). Note: `docs/handoff/to-grok/2026-12-20-sdcny-link.md`.
