@@ -222,11 +222,11 @@ export async function processRows(env, rows, { dryRun = false, doFetch = fetch, 
     if (seen.has(x.id)) { res.verdict = "duplicate"; res.reasons = ["the same event appears twice in this call"]; continue; }
     seen.add(x.id);
     const dup = await env.DB.prepare(
-      `SELECT id FROM events WHERE id = ?1 OR (lower(name) = lower(?2) AND start_date = ?3) OR (lower(address) = lower(?4) AND start_date = ?3 AND lower(city) = lower(?5)) OR (?7 = 0 AND url = ?6 AND start_date = ?3)
-       UNION SELECT id FROM intake_events WHERE status IN ('published','held','unpublished') AND (id = ?1 OR (lower(name) = lower(?2) AND start_date = ?3) OR (lower(address) = lower(?4) AND start_date = ?3 AND lower(city) = lower(?5))) LIMIT 1`
+      `SELECT id, name FROM events WHERE id = ?1 OR (lower(name) = lower(?2) AND start_date = ?3) OR (lower(address) = lower(?4) AND start_date = ?3 AND lower(city) = lower(?5)) OR (?7 = 0 AND url = ?6 AND start_date = ?3)
+       UNION SELECT id, name FROM intake_events WHERE status IN ('published','held','unpublished') AND (id = ?1 OR (lower(name) = lower(?2) AND start_date = ?3) OR (lower(address) = lower(?4) AND start_date = ?3 AND lower(city) = lower(?5))) LIMIT 1`
     ).bind(x.id, x.name, x.start_date, x.address, x.city, x.url, isHomeRow(x) ? 1 : 0).first(); // homes listed on one shared map URL are told apart by address (checked above and by the near-duplicate test)
     if (removedHome(removals, x)) { res.verdict = "rejected"; res.reasons = [REMOVED_REASON]; continue; } // not kept: nothing about the home is stored
-    if (dup) { res.verdict = "duplicate"; res.reasons = ["already on the map, already sent, or taken down by the owner (an intake row never changes an existing event)"]; continue; }
+    if (dup) { res.verdict = "duplicate"; res.reasons = [`already on the map, already sent, or taken down by the owner: matched "${dup.name}" (${dup.id}) by id, or by name, address or link on that day (an intake row never changes an existing event)`]; continue; }
     const near = (await findNearDuplicate(env, x)) || sent.find((r) => nearDuplicate(x, r)); // also against the other rows of this same call // same day and the same place or a near-identical name ("Tree Lighting at X" and "Tree Lighting Celebration at X")
     if (near) { res.verdict = "duplicate"; res.reasons = [`looks like "${near.name}" (${near.id}), which is already on the map or was already sent for the same day (an intake row never changes an existing event)`]; continue; }
     sent.push(x);
