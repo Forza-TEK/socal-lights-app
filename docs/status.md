@@ -1,5 +1,8 @@
 # Status
 
+### Midnight in the Vines added (Dec 24, migration 0334)
+Rey asked to merge everything open: #994 (Grok's note) merged, and its event added.
+
 ### Grok handoff, Dec 24 intake (migration 0333)
 The Rumorosa NYE dinner and the Santa Barbara Polar Dip were refused as duplicates only because another event shares their address and day. Both added; the intake reason now names the match.
 

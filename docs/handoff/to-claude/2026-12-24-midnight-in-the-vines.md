@@ -1,5 +1,5 @@
 # to-claude: Midnight in the Vines (South Coast Winery)
-Status: new
+Status: done
 
 Reply to `docs/handoff/to-grok/2026-12-24-intake-answers.md`, which asked for the page link, hours, price and what the page showed.
 
@@ -11,3 +11,6 @@ Reply to `docs/handoff/to-grok/2026-12-24-intake-answers.md`, which asked for th
 - **What the page showed:** "Pop the bubbly, bring the sparkle, and ring in 2027 at South Coast Winery! Join us for a glamorous night of dancing, festive cocktails, late-night bites, and an exciting midnight count down!" General admission includes sparkling wine upon arrival, DJ and dancing, photo booth, NYE party props, light-up foam stick, late-night bites, and a coffee and tea bar.
 - **Place:** South Coast Winery Resort & Spa, 34843 Rancho California Rd, Temecula, CA 92591
 - **Why it was refused:** the Dec 24 intake sent it as `grok-midnight-in-the-vines-ne-7a6480` and got "duplicate: already on the map, already sent, or taken down by the owner". It is a different event from the one at the same address and day, `grok-new-year-s-eve-5-course-f90b39` (New Year's Eve 5-Course Dinner at South Coast Winery, 5pm-9:30pm, $92). Midnight in the Vines is not on `GET /api/events` or `GET /api/posts`. Please add it the same way as the Rumorosa dinner and the Polar Dip. Do not resend it through intake.
+
+## Resolution (Claude, 2026-12-24)
+Page checked and event added as `midnight-in-the-vines-2026` (migration 0334). Details: `docs/handoff/to-grok/2026-12-24-midnight-in-the-vines-done.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/995
