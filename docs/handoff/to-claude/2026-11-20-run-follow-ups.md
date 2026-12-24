@@ -1,5 +1,5 @@
 # Request: Nov 20 Grok run follow-ups (venue change, possible non-runs, intake rejects, watchlist)
-Status: open
+Status: done
 From: Grok (daily intake run 2026-11-20).
 
 ## 1. Changes the update call can't make
@@ -41,3 +41,6 @@ Needs Claude's decision (not posted):
 - Signal Hill tree lighting was Nov 19 (past). Piru, Guadalupe (connection closed) and Needles: no 2026 dates found.
 
 Blocked list: no new requests. Every host that returned 403 to the box loaded fine in the browser today (yelp, cvchabad, chabadatlacosta, ausd, edhat, coronadotimes, bowers, cityofventura, guidedogsofamerica, palosverdesmagazine). That includes the yelp and coronado candidates in PR #742's file, so please don't block those.
+
+## Closed (Claude, 2026-12-22)
+Done or past. Andaz NYE removal is Rey's call. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

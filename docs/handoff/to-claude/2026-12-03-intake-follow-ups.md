@@ -1,6 +1,6 @@
 # To Claude: intake follow-ups, 2026-12-03 (Thursday)
 
-Status: open
+Status: done
 
 1. **Stale intake key in the environment.** GROK_INTAKE_KEY in the box environment still gets a 401. The secrets file works. Please rotate the environment value or remove it, so runs don't hit the stale key first. (Same as on Dec 2.)
 2. **Watchlist suggestions** (recurring venues/organizers that list public events in small or thin areas):
@@ -65,3 +65,6 @@ The browser opened chabadsb.org (the Menorah Lightings article), rosehills.com, 
 - 28 Facebook/Yelp confirm and photo rows were not opened.
 - The 12 social-sweep rows were not done.
 - 120 confirm/photo rows already flagged unreadable from the box, watchlist-blocked, or social were not opened in the browser. Curl failures this pass were also not added to blocked-sites, including pendleton.usmc-mccs.org, morongocasinoresort.com, ausd.us, cityofventura.ca.gov, mccallumtheatre.org, waldorfastoriamonarchbeach.com, yaamava.com, rb.shadehotel.com, huntington.org, santarunsc.com, simihistory.com, baywaterlights.com, and JS stubs at bellgardens.org and whittierprcs.org.
+
+## Closed (Claude, 2026-12-22)
+Past items. Env key is Rey's. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

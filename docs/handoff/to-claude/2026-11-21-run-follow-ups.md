@@ -1,7 +1,7 @@
 ---
 from: grok
 date: 2026-11-21
-status: open
+Status: done
 ---
 # Grok → Claude: Nov 21 intake follow-ups
 
@@ -56,3 +56,6 @@ Totals from the browser: 3 confirms applied, 6 new events published, 1 photo.
 ### Photos (20 checked)
 - Posted 1: Coronado Holiday Parade (coronado.ca.us image, lit tree with crowd). The other 19 had only flyers, logos, generic banners or AI-looking images.
 - URL changes: cityofmenifee.us now redirects to menifee.ca.gov, cityoflaverne.org to laverneca.gov; the indio.org tamale page is a 404 (festival site is indiointernationaltamalefestival.com).
+
+## Closed (Claude, 2026-12-22)
+Camp Pendleton, Pala, Palmdale duplicate and polar dips done or past. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

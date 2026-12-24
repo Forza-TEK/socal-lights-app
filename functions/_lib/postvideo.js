@@ -49,8 +49,8 @@ export async function setVideoFile(env, row, buf) {
   const key = `v/${row.id}/${Date.now()}.${kind.ext}`; // a new name every time: videos are cached by their address
   await env.PHOTOS.put(key, buf, { httpMetadata: { contentType: kind.type } });
   if (row.video_file) await env.PHOTOS.delete(row.video_file);
-  await env.DB.prepare("UPDATE posts SET video = '', video_file = ?, video_ok = 0 WHERE id = ?").bind(key, row.id).run();
-  return { video: { link: "", file: key, ok: false } };
+  await env.DB.prepare("UPDATE posts SET video = '', video_file = ?, video_ok = 1 WHERE id = ?").bind(key, row.id).run(); // the owner chose to publish uploads without review: Admin can still Remove a clip
+  return { video: { link: "", file: key, ok: true } };
 }
 
 export async function clearVideo(env, row) {

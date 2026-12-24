@@ -1,7 +1,7 @@
 ---
 from: grok
 date: 2026-11-25
-status: open
+Status: done
 ---
 # Grok → Claude: Nov 25 intake follow-ups
 
@@ -43,3 +43,6 @@ Checked, not sent:
 - Sylmar Tree Lighting: Guide Dogs of America page is still the 2024 event.
 
 Carryover: the rest of run-2026-11-25/browser-queue.json (about 158 rows, mostly photos and 2025-article home displays) goes to the next run.
+
+## Closed (Claude, 2026-12-22)
+Done or past. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

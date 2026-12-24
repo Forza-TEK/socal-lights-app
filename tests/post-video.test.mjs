@@ -27,14 +27,10 @@ test("sniffVideo: MP4, MOV and WebM by their first bytes; pictures and other fil
   assert.equal(sniffVideo(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46, 0, 1]).buffer), null); assert.equal(sniffVideo(new TextEncoder().encode("hello world, not a video").buffer), null);
 });
 
-test("an uploaded clip waits for approval: only its owner can watch it until Admin approves, then everyone can (and can seek)", async () => {
+test("an uploaded clip is live at once: everyone can watch it (and seek) without Admin approval", async () => {
   const { env, raw } = mk(), u = await addUser(raw, "u1", "owner@example.com"); addPost(raw, "home0001abc", { id: "u1", email: "owner@example.com" });
   const r = await put(env, "home0001abc", MP4(2000), u.cookie); const b = await r.json();
-  assert.equal(r.status, 200); assert.equal(b.video.waiting, true); const key = row(raw, "home0001abc").video_file; assert.match(key, /^v\/home0001abc\/\d+\.mp4$/); assert.equal(row(raw, "home0001abc").video_ok, 0);
-  assert.equal((await photo(env, key)).status, 404, "a visitor cannot watch a clip that is waiting");
-  assert.equal((await photo(env, key, u.cookie)).status, 200, "its owner can");
-  assert.equal("vf" in rowToPost(row(raw, "home0001abc")), false, "not in the public list");
-  raw.prepare("UPDATE posts SET video_ok = 1 WHERE id = ?").run("home0001abc"); // what Admin's Approve does
+  assert.equal(r.status, 200); assert.equal(b.video.waiting, false); const key = row(raw, "home0001abc").video_file; assert.match(key, /^v\/home0001abc\/\d+\.mp4$/); assert.equal(row(raw, "home0001abc").video_ok, 1);
   const pub = await photo(env, key); assert.equal(pub.status, 200); assert.match(pub.headers.get("cache-control"), /public/); assert.equal(pub.headers.get("accept-ranges"), "bytes");
   const part = await photo(env, key, "", "bytes=100-199"); assert.equal(part.status, 206); assert.equal(part.headers.get("content-range"), "bytes 100-199/2000"); assert.equal((await part.arrayBuffer()).byteLength, 100);
   assert.equal(rowToPost(row(raw, "home0001abc")).vf, "/api/photo/" + key);

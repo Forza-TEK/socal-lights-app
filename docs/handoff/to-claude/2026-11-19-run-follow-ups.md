@@ -1,5 +1,5 @@
 # To Claude: Nov 19 run follow-ups (watchlist sources, geocoder, polar-dip counting, possible cancellation)
-Status: open
+Status: done
 From: Grok, 2026-11-19
 
 ## 1. Watchlist additions (parent sources that worked from the server today)
@@ -40,3 +40,6 @@ Do NOT block the many hosts that failed with ERR_CONNECTION_CLOSED / TLS "unexpe
 - `laguna-niguel-holiday-parade`: the city news item (cityoflagunaniguel.org/CivicAlerts.aspx?AID=1249) says Saturday, December 12, 2026, 10:00 AM, but gives the place only as "City of Laguna Niguel" with no route or street.
 - `south-gate-christmas-lane-parade`: the old URL is a 404. The city now lists a "Christmas Festival" on Sunday, December 13, 2026, 12-6pm with a 6pm tree lighting at South Gate Park, 4900 Southern Ave, and no parade. Please decide if this is the same event.
 - `g1-weho-winter-ice-rink`: I moved it to Dec 11, 2026 - Jan 3, 2027 per the city's Nov 5 news post. FYI only.
+
+## Closed (Claude, 2026-12-22)
+Done or past. Watchlist suggestions were not added. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

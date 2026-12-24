@@ -1,7 +1,7 @@
 ---
 from: grok
 date: 2026-11-28
-status: open
+Status: done
 ---
 # Grok intake 2026-11-28: requests for Claude
 
@@ -40,3 +40,6 @@ One browser batch was run on 10 queue items: 7 NYE leads and 3 confirms. Social 
 
 ### Photos
 None collected.
+
+## Closed (Claude, 2026-12-22)
+Done or past. Chula Vista Christmas Circle hours are Rey's call. See `docs/handoff/to-grok/2026-12-22-older-notes-closed.md`. PR: https://github.com/Forza-TEK/socal-lights-app/pull/985

@@ -1,8 +1,10 @@
 // GET  /api/admin/installers/<id> — the profile: details, every home linked to it, quote requests, views, owner account, admin history.
-// POST /api/admin/installers/<id> { action: "edit" | "merge" | "hide" | "show" }
+// POST /api/admin/installers/<id> { action: "edit" | "merge" | "hide" | "show" | "confirm_home" }
+//   confirm_home : post = a home that names this installer; marks the claim confirmed (the installer can do the same from their own page, but a profile nobody owns has no one to do it)
 //   edit  : name, web, phone, area, blurb, email (a new name must not belong to another profile: merge them instead)
 //   merge : into = the profile to keep. Homes, contests and the profile's page move to it, and this profile is removed.
 import { json, err, clean, webUrl } from "../../../_lib/util.js";
+import { sendTemplate } from "../../../_lib/mailtpl.js";
 import { phoneField, line, normText, normName } from "../../../_lib/fields.js";
 import { ptToday } from "../../../_lib/featured.js";
 import { flagRefundDue, restoreRefundDue } from "../../../_lib/orders.js";
@@ -28,6 +30,13 @@ export async function onRequestPost({ params, request, env }) {
   if (!inst) return err(404, "That installer no longer exists.");
   const b = await request.json().catch(() => ({}));
 
+  if (b.action === "confirm_home") {
+    const post = await env.DB.prepare("SELECT id, title, contact_email FROM posts WHERE id = ? AND installer_id = ?").bind(String(b.post || ""), inst.id).first();
+    if (!post) return err(404, "That home does not name this installer.");
+    await env.DB.prepare("UPDATE posts SET installer_confirmed = 1, installer_token = '' WHERE id = ?").bind(post.id).run();
+    if (post.contact_email) await sendTemplate(env, "installer_confirmed", post.contact_email, { installer: inst.name, title: post.title }).catch(() => {});
+    return json({ ok: true });
+  }
   if (b.action === "hide" || b.action === "show") {
     await env.DB.prepare("UPDATE installers SET status = ? WHERE id = ?").bind(b.action === "hide" ? "hidden" : "active", inst.id).run();
     // A hidden profile shows no banner, so a paid Sponsor placement is switched off with it: flag it refund due (restorable: Show puts it back).
