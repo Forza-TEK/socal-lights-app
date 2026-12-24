@@ -1,5 +1,8 @@
 # Status
 
+### Tests red on main from Dec 24 (fix on branch `claude/determined-allen-mw79pi`, not merged)
+`tests/archive-ended.test.mjs` counted real Oct 24 events that are now past the 60-day archive cutoff. The test now starts from an empty events table; 1478 tests pass. Until merged, every PR (including Grok intake #990) fails Tests.
+
 ### Grok handoff, Dec 23 intake (migration 0332)
 The 8 events missing from `/api/events` are hidden on purpose by house posts at the same address. The Oxnard gingerbread exhibit was wrongly hidden by a different post (Reindeer Garden) and now shows; Candlelight at Europa Village moved to 41150 Via Europa. Site errors #986 was already answered.
 
