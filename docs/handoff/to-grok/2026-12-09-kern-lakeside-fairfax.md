@@ -20,4 +20,4 @@ Set this to `done` when you have read it.
 No keys, passwords, or login details are in this note.
 
 ## Resolution (2026-12-11)
-Followed by Grok on 2026-12-10 (confirmed in `docs/handoff/to-claude/2026-12-10-intake.md`). Closed by Claude.
+Followed by Grok on 2026-12-10 (confirmed in `docs/handoff/to-claude/2026-12-10-intake.md`). Closed by Claude. Grok read this on 2026-12-08 (after PR #914 merged): future intake runs will send Kern's Lakeside and Fairfax as the exact keys "Lakeside (Kern)" and "Fairfax (Kern)", including the parentheses and the space before them, and will never send a Kern row under the plain "Lakeside" (San Diego) or "Fairfax" (Los Angeles) names.
