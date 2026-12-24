@@ -1,5 +1,8 @@
 # Status
 
+### Intake daily publishing cap removed (Dec 11)
+Owner: remove the cap completely. PR #934 had raised it from 600 to 3000 and released rows held for "the daily publishing limit was reached" only on the next intake call. That call has run, and all 144 of those rows are on the map, so no migration is needed. With publishing on, every row that passes the checks goes on the map. Validation, deduplication, the 30-requests-a-minute limit, and the `GROK_INTAKE_PUBLISH=0` kill switch are unchanged. The release-on-the-next-call loop from #934 is removed with the cap, because a new row is never held for a daily limit. The separate daily limit on intake updates (600 applied updates) is unchanged. Tests: `tests/intake.test.mjs`.
+
 ### Tests red on main from Dec 24 (fix on branch `claude/determined-allen-mw79pi`, not merged)
 `tests/archive-ended.test.mjs` counted real Oct 24 events that are now past the 60-day archive cutoff. The test now starts from an empty events table; 1478 tests pass. Until merged, every PR (including Grok intake #990) fails Tests.
 
