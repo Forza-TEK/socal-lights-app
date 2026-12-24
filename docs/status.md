@@ -1,5 +1,13 @@
 # Status
 
+### Grok handoff, Dec 24 intake (migration 0333)
+The Rumorosa NYE dinner and the Santa Barbara Polar Dip were refused as duplicates only because another event shares their address and day. Both added; the intake reason now names the match.
+
+For Rey:
+- The SBRA New Year's Day Resolution Run is on the map twice (`grok-sbra-new-year-s-day-reso-278b08`, `grok-santa-barbara-running-as-22c6a5`). Say if one should be removed.
+- The intake's same address + same day rule blocks different events at one venue. It is left as is.
+- Issue #406 "Database migration failed" (Nov 24) is still open.
+
 ### All open PRs merged; archive test fixed (Dec 24)
 Rey asked to merge what was open. `tests/archive-ended.test.mjs` had started failing on Dec 24 (real events aged past the 60-day cutoff); fixed in #991. Merged #990, #955, #935, #930; #932, #925, #915, #913 had conflicts and were merged together in a follow-up PR. Grok Dec 24 intake requests (`docs/handoff/to-claude/2026-12-24-intake.md`) are not worked yet.
 

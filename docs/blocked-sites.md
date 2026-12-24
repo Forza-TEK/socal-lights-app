@@ -89,3 +89,5 @@ coronadoflowershow.org, thewineryrestaurants.com, billysatthebeach.net, www.newp
 
 ## Dec 23, 2026 additions (from Grok's run)
 visitwestvalley.org (`ERR_SSL_PROTOCOL_ERROR` in Grok's browser, Ice at Canoga Park page). Recheck later; do not disable certificate checks.
+
+Added 2026-12-24 (Grok intake): rumorosasd.com (Akamai 403 to the bot; loads in Grok's browser), temeculavalleyspotlight.com (does not resolve, also times out in Grok's browser). Same rule: no spoofing, no retries.

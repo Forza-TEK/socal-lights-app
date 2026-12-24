@@ -225,6 +225,7 @@ test("duplicates: the same event again, the same name and day, and an existing m
     raw.prepare("INSERT INTO events (id,name,county,city,type,start_date,end_date,status,free,price,hours,lat,lng,blurb,url,season,venue,address) VALUES ('x1','Old Town Lights','Riverside','Riverside','show','2026-12-05','2026-12-05','confirmed',1,'Free','6pm',33.98,-117.37,'b','','christmas','V','100 Main St, Riverside, CA 92501')").run();
     const ex = await send(env, [good({ name: "Old Town Lights", start: "2026-12-05", end: "2026-12-05" })]);
     assert.equal(ex.body.results[0].verdict, "duplicate");
+    assert.match(ex.body.results[0].reasons[0], /matched "Old Town Lights" \(x1\)/, "the reason names the match, so a false one can be reported");
     assert.equal(raw.prepare("SELECT name FROM events WHERE id = 'x1'").get().name, "Old Town Lights");
     assert.equal((await send(env, [good({ name: "Twin A one" }), good({ name: "Twin A one" })])).body.results[1].verdict, "duplicate", "twice in one call");
   });
