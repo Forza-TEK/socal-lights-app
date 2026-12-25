@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-25 — Dashboard label
+
+- Admin dashboard "lights switched on" is now "houses reported lit today" (it counts distinct houses with a visitor "lights on" tap today, Pacific time). `admin.js?v=20261225a`. Label only, no data change. 1477 tests pass.
+
 ### Midnight in the Vines added (Dec 24, migration 0334)
 Rey asked to merge everything open: #994 (Grok's note) merged, and its event added.
 
