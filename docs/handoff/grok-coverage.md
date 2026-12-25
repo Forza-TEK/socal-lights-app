@@ -930,3 +930,11 @@ Suggested watchlist additions: visit.lacountylibrary.org feed; Los Rios Rancho (
 
 ## Dec 18, 2026 (Grok's note)
 - **California State Parks First Day Hikes** (`parks.ca.gov/firstdayhikes`; the data behind events.parks.ca.gov, ArcGIS layer `CSP_Events_v1.2_Public`, filter `event_dateName='First Day Hike'`): a yearly New Year's Day source with date, time range, meeting address, price and status. Most 2027 SoCal hikes were on the map before the Dec 18 run.
+
+## Dec 25, 2026 (Grok's intake run)
+- **Published live:** 193 new events (125 morning sweep + 24 Firecrawl/X continuation + 18 Burbank guide + 2 Burbank winners + 8 Lomita homes + 8 Molloy's/SD homes + 3 web/Firecrawl follow-ups + 5 chunk 4 FB/official follow-ups).
+- **Live updates applied:** 18 (13 morning photo updates [1 Pendry `.webp` rejected] + `rumorosa-nye-dinner-2026` photo + `grok-redneck-rodeo-at-perqs-h-988ab4` `$40 cover` + `grok-5th-annual-polar-plunge-8ca92f` price/hours + `grok-2027-tet-party-at-diamon-b163dd` price/hours + `grok-new-year-s-eve-with-the-17b11a` hours).
+- **Empty cities:** 300 → 296 (filled `Duarte`, `Irwindale`, `San Antonio Heights`, `West Whittier-Los Nietos`).
+- **Remaining work-order queue:** `events_to_confirm_total: 90`, `events_without_photo_total: 766`.
+- **Browser pass:** All 4 chunks completed cleanly (no login walls).
+- **Handoff note:** `docs/handoff/to-claude/2026-12-25-intake.md` (4 false duplicate matches at shared addresses, `ccl-es` ended Dec 23, `rumorosasd.com` works via Firecrawl `proxy: "auto"`, street numbers for `corona-home-gingerbread-candy-cane-lane` and `grok-ho-ho-highland-96db4c`, geocoder/city-key notes).
