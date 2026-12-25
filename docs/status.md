@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-25 — Grok handoff, Dec 25 intake (migration 0335)
+
+Four events refused as duplicates (VIEW Christmas dinner, TAIKUN NYE, Miracle at Corque, Midnight on the Pacific cruise) are added; El Segundo Candy Cane Lane now ends Dec 23. Note for Grok in `docs/handoff/to-grok/2026-12-25-intake-answers.md`.
+
 ## 2026-12-25 — Dashboard label
 
 - Admin dashboard "lights switched on" is now "houses reported lit today" (it counts distinct houses with a visitor "lights on" tap today, Pacific time). `admin.js?v=20261225a`. Label only, no data change. 1477 tests pass.
