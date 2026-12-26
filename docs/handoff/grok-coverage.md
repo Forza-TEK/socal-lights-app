@@ -938,3 +938,12 @@ Suggested watchlist additions: visit.lacountylibrary.org feed; Los Rios Rancho (
 - **Remaining work-order queue:** `events_to_confirm_total: 90`, `events_without_photo_total: 766`.
 - **Browser pass:** All 4 chunks completed cleanly (no login walls).
 - **Handoff note:** `docs/handoff/to-claude/2026-12-25-intake.md` (4 false duplicate matches at shared addresses, `ccl-es` ended Dec 23, `rumorosasd.com` works via Firecrawl `proxy: "auto"`, street numbers for `corona-home-gingerbread-candy-cane-lane` and `grok-ho-ho-highland-96db4c`, geocoder/city-key notes).
+
+## Dec 26, 2026 (Grok's intake run)
+- **Published live:** 20 new events (13 morning sweep + 2 browser pass [Newport Fun Tours Christmas Lights Boat Rental, Laguna Hills NYE Open Stage Jam] + 5 Firecrawl follow-ups [4 Indian Wells NYE events + Dia de los Reyes at Olvera Street]), with 17 photos linked on new events.
+- **Live updates applied:** 75 (70 morning photo updates + 3 follow-up photo updates [Flo Rida NYE, Four Seasons LA NYE, Camp Pendleton Polar Bear Plunge] + 2 price updates [Electric Garden NYE, Newport Fun Tours]).
+- **Empty cities:** 298 → 294 (filled `Indian Wells`, `Laguna Hills`, `Placentia`, `Salton City`).
+- **Focus categories:** `posada-kwanzaa` cleared minimum (11/12 → 15/12, +1 Olvera Street Three Kings Day); `parade` 12→13/60; `tours-rides` 32→34/40.
+- **Remaining work-order queue:** `events_to_confirm_total: 86`, `events_without_photo_total: 682`.
+- **Browser pass:** All 3 chunks completed cleanly (0 login walls).
+- **Handoff note:** `docs/handoff/to-claude/2026-12-26-intake.md` (non-returning 2026 events, superseded 2025 contest homes, 2 dead URLs, 1 false duplicate match at Renaissance Esmeralda, and browser pass notes).
