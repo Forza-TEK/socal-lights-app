@@ -26,7 +26,9 @@ test("iOS autofill and in-app browser scripts are noise: not stored, hidden if a
   const { env, raw } = newEnv();
   await post(env, { m: "ReferenceError: Can't find variable: _AutofillCallbackHandler", f: "", p: "/", l: 1 });
   await post(env, { m: "Object Not Found Matching Id:1, MethodName:update, ParamCount:4", f: "", p: "/", l: 0 });
+  await post(env, { m: "Invalid call to runtime.sendMessage(). Tab not found.", f: "", p: "/", l: 0 });
   assert.equal(rows(raw).length, 0);
+  raw.prepare("INSERT INTO ops_log (kind, detail) VALUES ('client_error', '/ Invalid call to runtime.sendMessage(). Tab not found.')").run();
   raw.prepare("INSERT INTO ops_log (kind, detail) VALUES ('client_error', '/ Object Not Found Matching Id:1, MethodName:update, ParamCount:4')").run();
   raw.prepare("INSERT INTO ops_log (kind, detail) VALUES ('client_error', '/ :1 ReferenceError: Can''t find variable: _AutofillCallbackHandler')").run();
   const { errorsLast7 } = await import("../functions/_lib/adminhealth.js");

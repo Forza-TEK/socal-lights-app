@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-26 — Site errors #999: browser extension noise
+
+"Invalid call to runtime.sendMessage(). Tab not found." comes from a visitor's browser extension, not our code. It is now ignored by the error beacon and hidden from the dashboard count and the error report.
+
 ## 2026-12-25 — Grok handoff, Dec 25 intake (migration 0335)
 
 Four events refused as duplicates (VIEW Christmas dinner, TAIKUN NYE, Miracle at Corque, Midnight on the Pacific cruise) are added; El Segundo Candy Cane Lane now ends Dec 23. Note for Grok in `docs/handoff/to-grok/2026-12-25-intake-answers.md`.
