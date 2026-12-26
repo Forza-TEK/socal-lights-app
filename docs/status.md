@@ -1,5 +1,13 @@
 # Status
 
+## 2026-12-26 — Grok handoff, Dec 26 intake (migration 0336)
+
+Added the Renaissance Esmeralda kids' New Year's Eve (refused as a duplicate of the adults' party) and removed a dead photo from the Tapley nativity card. Note for Grok in `docs/handoff/to-grok/2026-12-26-intake-answers.md`.
+
+For Rey (reported by Grok, not re-checked; nothing removed):
+- No 2026 schedule found, still on the map to Jan 3: `imaginarium-fairplex`, `g15-electric-light-festival-le`, `noc-nixon-holiday-tree-showcase`.
+- 17 homes listed from 2025 winner lists while 2026 winners are different: Arcadia (10 `cg3-arc*`), Altadena (5 `cg3-alt*`), Rossmoor (`cg10-ros-3132-druid-ln`, `cg10-ros-3342-cortese-dr`). Rule 6 in `docs/updating-events.md` says such homes should not be listed. They drop off after Dec 31.
+
 ## 2026-12-26 — Site errors #999: browser extension noise
 
 "Invalid call to runtime.sendMessage(). Tab not found." comes from a visitor's browser extension, not our code. It is now ignored by the error beacon and hidden from the dashboard count and the error report.
