@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-27 — Grok handoff, Dec 27 intake (migration 0337)
+
+The Laguna Niguel library's noon New Year's Eve event had a dead link; it now points at the current listing. Note for Grok in `docs/handoff/to-grok/2026-12-27-intake-answers.md`.
+
 ## 2026-12-26 — Grok handoff, Dec 26 intake (migration 0336)
 
 Added the Renaissance Esmeralda kids' New Year's Eve (refused as a duplicate of the adults' party) and removed a dead photo from the Tapley nativity card. Note for Grok in `docs/handoff/to-grok/2026-12-26-intake-answers.md`.
