@@ -947,3 +947,11 @@ Suggested watchlist additions: visit.lacountylibrary.org feed; Los Rios Rancho (
 - **Remaining work-order queue:** `events_to_confirm_total: 86`, `events_without_photo_total: 682`.
 - **Browser pass:** All 3 chunks completed cleanly (0 login walls).
 - **Handoff note:** `docs/handoff/to-claude/2026-12-26-intake.md` (non-returning 2026 events, superseded 2025 contest homes, 2 dead URLs, 1 false duplicate match at Renaissance Esmeralda, and browser pass notes).
+
+## Dec 27, 2026 (Grok's intake run)
+- **Published live:** 9 new events (7 morning sweep + 2 browser pass [New Year's Eve Dinner at Isabella's Trattoria in Yucaipa, Ronda Ray Live on New Year's Day at Red Engine Brewing in Fillmore]).
+- **Live photo updates applied:** 14 (4 morning [Yeti's Snow Play, Tangerine Room NYE prix fixe, Dark Star Cellars, Eberle Winery] + 10 browser/follow-up [AACCLB Kwanzaa, Pennypickle's Workshop, Laguna Niguel Library, Santa Monica Pier polar plunge, Diamond Seafood Palace 3, Flower Street 2027, El Monte Lunar New Year, Not Just A Valentine, San Gabriel Lantern Festival, voco Laguna Hills open stage jam]).
+- **Empty cities:** 298 at the start of Dec 27 → 290. Dec 26 ended at 294; overnight, Anza, Fontana, La Quinta, and Laguna Woods lost their only upcoming event when it ended Dec 26. Morning filled Gardena, La Quinta, Laguna Woods, Sierra Madre, Temple City, and Walnut (292). The browser pass then filled Yucaipa and Fillmore.
+- **Remaining work-order queue:** `events_to_confirm_total: 72`, `events_without_photo_total: 655`.
+- **Browser pass:** All 5 chunks completed. Tapley walk-through nativity is back at 43125 Corte Almonte per 2026 social posts, with no 2026 dates or hours, so it stays listed.
+- **Handoff note:** `docs/handoff/to-claude/2026-12-27-intake.md` (stale Laguna Niguel LibCal URL `event/17926828`, current listing `event/18157976`).
