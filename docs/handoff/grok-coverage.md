@@ -955,3 +955,11 @@ Suggested watchlist additions: visit.lacountylibrary.org feed; Los Rios Rancho (
 - **Remaining work-order queue:** `events_to_confirm_total: 72`, `events_without_photo_total: 655`.
 - **Browser pass:** All 5 chunks completed. Tapley walk-through nativity is back at 43125 Corte Almonte per 2026 social posts, with no 2026 dates or hours, so it stays listed.
 - **Handoff note:** `docs/handoff/to-claude/2026-12-27-intake.md` (stale Laguna Niguel LibCal URL `event/17926828`, current listing `event/18157976`).
+
+## Dec 28, 2026 (Grok's intake run)
+- **Published live:** 33 new events (30 morning sweep + 3 browser pass [New Year's Eve Party with Fast Times and Decadent Decades at The Canyon Club in Agoura Hills, New Year's Eve Bash at The Barkley in South Pasadena, Midnight in Gold: New Year's Eve at Marni's in Seal Beach]). 2 morning dry-run duplicates were not sent live (THE RANCH Saloon country countdown, Mesa Costa Mesa).
+- **Live photo updates applied:** 12 (7 morning [Canyon Lake Lodge NYE Masquerade Ball, Library Lights NYE Kids Rave, A Sweet Tradition Rosca de Reyes, Bob Baker's Nutcracker at Sierra Madre Playhouse, NYE Midnight With The Mob at Shade Hotel Manhattan Beach, NYE Noche Bohéme at Shade Redondo Beach, Serial After Dark at Serial Wines] + 5 browser/follow-up [Bainbridge Avenue Lights, Sutherland Drive Jurassic Christmas, Bacchus Kitchen NYE, Buscador & Amato Holiday Lights, Ronda Ray Live on New Year's Day at Red Engine Brewing]).
+- **Empty cities:** 291 → 291. None of today's new rows were in cities_without_events.
+- **Remaining work-order queue:** `events_to_confirm_total: 73`, `events_without_photo_total: 671`.
+- **Browser pass:** Tapley walk-through nativity stays listed. Skipped duplicates Azur Beverly Hills NYE and THE RANCH Saloon Classic Country Countdown, and two Nextdoor New Year's Day events whose public pages redact the place to the city only.
+- **Handoff note:** `docs/handoff/to-claude/2026-12-28-intake.md` (four dead or stale URLs: Ladera Life contest 602, two Mission Viejo Macaroni Kid preview-host links, and the Bacchus Kitchen NYE page).
