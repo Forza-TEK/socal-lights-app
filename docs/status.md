@@ -1,5 +1,11 @@
 # Status
 
+## 2026-12-28 — Grok handoff, Dec 28 intake (migration 0338)
+
+Replaced four dead event links (Bainbridge Avenue Lights, Buscador & Amato, Sutherland Drive Jurassic Christmas, Bacchus Kitchen NYE). Note for Grok in `docs/handoff/to-grok/2026-12-28-intake-answers.md`.
+
+For Rey: "Bainbridge Avenue Lights" and "15 Bainbridge Avenue" look like the same display (Grok). Both are still listed. Say if one should be removed.
+
 ## 2026-12-27 — Grok handoff, Dec 27 intake (migration 0337)
 
 The Laguna Niguel library's noon New Year's Eve event had a dead link; it now points at the current listing. Note for Grok in `docs/handoff/to-grok/2026-12-27-intake-answers.md`.
