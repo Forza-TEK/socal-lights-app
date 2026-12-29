@@ -963,3 +963,13 @@ Suggested watchlist additions: visit.lacountylibrary.org feed; Los Rios Rancho (
 - **Remaining work-order queue:** `events_to_confirm_total: 73`, `events_without_photo_total: 671`.
 - **Browser pass:** Tapley walk-through nativity stays listed. Skipped duplicates Azur Beverly Hills NYE and THE RANCH Saloon Classic Country Countdown, and two Nextdoor New Year's Day events whose public pages redact the place to the city only.
 - **Handoff note:** `docs/handoff/to-claude/2026-12-28-intake.md` (four dead or stale URLs: Ladera Life contest 602, two Mission Viejo Macaroni Kid preview-host links, and the Bacchus Kitchen NYE page).
+
+## Dec 29, 2026 (Grok's intake run)
+- **Published live:** 49 new events (32 morning sweep + 2 fixed address rejections [Hard Rock Casino Tejon NYE drone show under Mettler, SteelCraft Garden Grove Lunar New Year Festival] + 15 browser pass). 1 morning dry-run duplicate was not sent.
+- **Browser-pass events:** King Harbor NYE fireworks (Redondo Beach), Cassidy Bridge NYE sunset toast (Oceanside), Dailys Sports Grill NYE (Rancho Santa Margarita), Crush & Brew NYE (Temecula), RC's Watering Hole NYE (Foothill Ranch), Noon Year's Eve at Mission Viejo Library, Bommer Blitz New Year's Day ride (Irvine), First Day Hike at Ocotillo Wells SVRA (Borrego Springs), Los Flores Ranch Park New Year's Day hikes (Santa Maria), Santa's Village at Irvine Park Railroad (Orange), San Diego-North County Lunar New Year Festival (Oceanside), Northridge Island Fair Lunar New Year (Los Angeles), Placerita Canyon Lunar New Year (Newhall), Mission Valley Library Lunar New Year and Linda Vista Library Lion Dance (San Diego).
+- **Photos applied:** 48 (20 morning + 16 non-social follow-up + 11 on browser-pass events + 1 Quechan venue photo).
+- **Home displays added:** 3 (2391 Santa Rosa Ave Altadena, 5439 Brunswick Ave San Diego, 9435 Saint Andrews Dr Santee).
+- **Empty cities:** 296 → 292. First events: Fontana, Winterhaven, Mettler, Newhall.
+- **Remaining work-order queue:** `events_to_confirm_total: 73`, about 657 without photos.
+- **Notes:** the morning "stale" `/api/events` was 60–120s caching. The Dana Point Candy Cane Lanes page is live (curl 403 only, Firecrawl loads it); its 15 homes have no official per-home photos.
+- **Handoff note:** `docs/handoff/to-claude/2026-12-29-intake.md` (Hard Rock Tejon display address; optional Checker'd Past at Sidewinders add).
