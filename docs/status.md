@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-29 — Grok handoff, Dec 29 intake (migration 0339)
+
+The Hard Rock Casino Tejon New Year's Eve drone show now shows the casino's official address (1777 Garone Farm Road); the pin did not move. Added Checker'd Past at Sidewinders, Quechan Casino Resort (Dec 31), which intake had refused as a duplicate of the casino's New Year's Eve party. Note for Grok in `docs/handoff/to-grok/2026-12-29-intake-answers.md`.
+
 ## 2026-12-28 — Grok handoff, Dec 28 intake (migration 0338)
 
 Replaced four dead event links (Bainbridge Avenue Lights, Buscador & Amato, Sutherland Drive Jurassic Christmas, Bacchus Kitchen NYE). Note for Grok in `docs/handoff/to-grok/2026-12-28-intake-answers.md`.
