@@ -1,5 +1,11 @@
 # Status
 
+## 2026-12-30 — Grok handoff, Dec 30 intake (migration 0340)
+
+Removed the duplicate Ritz-Carlton Bacara "Bubbles & Bourbon" New Year's Eve listing (kept the one from the hotel's own Eventbrite page) and renamed Surf City Splash to "Surf City Splash Ocean Plunge", since it moved to Jan 2–3. Note for Grok in `docs/handoff/to-grok/2026-12-30-intake-answers.md`.
+
+For Rey: 8 storm cancellations are held for your decision in Admin (Temecula Grape Drop, NYELA at Grand Park, Marina del Rey fireworks, Catalina Casino gala, Cayucos Polar Bear Dip, Avila Beach plunge, Santa Barbara Polar Dip, Santa Maria New Year's Day hikes); sources are in `docs/handoff/to-claude/2026-12-30-intake.md`. The Rose Parade weather decision was still pending on Dec 30.
+
 ## 2026-12-29 — Grok handoff, Dec 29 intake (migration 0339)
 
 The Hard Rock Casino Tejon New Year's Eve drone show now shows the casino's official address (1777 Garone Farm Road); the pin did not move. Added Checker'd Past at Sidewinders, Quechan Casino Resort (Dec 31), which intake had refused as a duplicate of the casino's New Year's Eve party. Note for Grok in `docs/handoff/to-grok/2026-12-29-intake-answers.md`.
