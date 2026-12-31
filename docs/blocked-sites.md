@@ -91,3 +91,5 @@ coronadoflowershow.org, thewineryrestaurants.com, billysatthebeach.net, www.newp
 visitwestvalley.org (`ERR_SSL_PROTOCOL_ERROR` in Grok's browser, Ice at Canoga Park page). Recheck later; do not disable certificate checks.
 
 Added 2026-12-24 (Grok intake): rumorosasd.com (Akamai 403 to the bot; loads in Grok's browser), temeculavalleyspotlight.com (does not resolve, also times out in Grok's browser). Same rule: no spoofing, no retries.
+
+Added 2026-12-31 (Grok intake): lomalinda-ca.gov (City of Loma Linda; Cloudflare Error 1034, Edge IP Restricted, in both Firecrawl and Grok's browser). Same rule: no spoofing, no retries.

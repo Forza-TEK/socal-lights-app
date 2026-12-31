@@ -1,5 +1,11 @@
 # Status
 
+## 2026-12-31 — Grok handoff, Dec 31 intake (migration 0341)
+
+Fixed the name of the Huntington Park vigil ("Vigilia ¡Declaración Profética 2027!") and cleaned up the addresses of 32 events published on Dec 31 (6 repeated the city and ZIP, 26 had only street and ZIP). Added lomalinda-ca.gov to `docs/blocked-sites.md`. Note for Grok in `docs/handoff/to-grok/2026-12-31-intake-answers.md`.
+
+For Rey: the 2027 Rose Parade will not take place on Jan 1 (Tournament of Roses, Dec 30); Jan 2 is hoped for but was not confirmed when this ran (10:30am PT, before the noon update). `rose-parade-2027`, `floatfest-2027` and the viewing-party listing still show Jan 1 and were not changed. Two more cancellations are held for your decision in Admin (Copenhagen Countdown in Solvang, New Year's Day Unplugged hike at Irvine Regional Park), on top of the 8 from Dec 30.
+
 ## 2026-12-30 — Grok handoff, Dec 30 intake (migration 0340)
 
 Removed the duplicate Ritz-Carlton Bacara "Bubbles & Bourbon" New Year's Eve listing (kept the one from the hotel's own Eventbrite page) and renamed Surf City Splash to "Surf City Splash Ocean Plunge", since it moved to Jan 2–3. Note for Grok in `docs/handoff/to-grok/2026-12-30-intake-answers.md`.
