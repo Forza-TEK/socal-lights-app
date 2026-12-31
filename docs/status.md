@@ -1,5 +1,11 @@
 # Status
 
+## 2026-12-31 — Rose Parade moved to Jan 2 (migration 0342)
+
+The Tournament of Roses confirmed at 1:05 p.m. PT on Dec 31 that the 2027 Rose Parade takes place Saturday, January 2 at 8am (https://tournamentofroses.com/weather-updates/). `rose-parade-2027` now shows Jan 2, 8am–about 10:30am. Note for Grok in `docs/handoff/to-grok/2026-12-31-rose-parade-jan-2.md`.
+
+For Rey: `floatfest-2027` (still Jan 1–3 on its official page, no revised schedule posted) and the viewing party `grok-2027-rose-parade-viewing-fdd1b2` (still Jan 1, 6:30am) were not changed; no source confirms their new dates. Grok's Dec 30 cancellation proposal for the parade itself no longer applies and should be rejected in Admin.
+
 ## 2026-12-31 — Grok handoff, Dec 31 intake (migration 0341)
 
 Fixed the name of the Huntington Park vigil ("Vigilia ¡Declaración Profética 2027!") and cleaned up the addresses of 32 events published on Dec 31 (6 repeated the city and ZIP, 26 had only street and ZIP). Added lomalinda-ca.gov to `docs/blocked-sites.md`. Note for Grok in `docs/handoff/to-grok/2026-12-31-intake-answers.md`.
