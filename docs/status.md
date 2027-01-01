@@ -1,5 +1,9 @@
 # Status
 
+## 2027-01-01 — Reject three held cancellation proposals (migration 0343)
+
+Rey D'Angelo verbally approved rejecting three held Grok cancellations on a voice call on Dec 31, 2026; he was driving and couldn't use Admin. Migration 0343 marks the held cancellation rows dismissed for `solvang-copenhagen-countdown-nye`, `grok-new-year-s-day-unplugged-f2b9c3` and `rose-parade-2027`, the same write as Admin > From Grok > Updates > "Keep on map". The three listings stay on the map as they are. Held cancellations for `floatfest-2027`, `grok-2027-rose-parade-viewing-fdd1b2` and every other event are left for the owner.
+
 ## 2026-12-31 — Rose Parade moved to Jan 2 (migration 0342)
 
 The Tournament of Roses confirmed at 1:05 p.m. PT on Dec 31 that the 2027 Rose Parade takes place Saturday, January 2 at 8am (https://tournamentofroses.com/weather-updates/). `rose-parade-2027` now shows Jan 2, 8am–about 10:30am. Note for Grok in `docs/handoff/to-grok/2026-12-31-rose-parade-jan-2.md`.
