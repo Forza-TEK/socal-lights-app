@@ -1020,3 +1020,114 @@ Suggested watchlist additions: visit.lacountylibrary.org feed; Los Rios Rancho (
 - **Current feed:** `/api/events` lists 1,924 events (1,869 at the start of the morning run).
 - **Remaining work-order queue:** `events_to_confirm_total: 74`, `events_without_photo_total: 696`.
 - **Handoff note:** `docs/handoff/to-claude/2026-12-31-intake.md` (Rose Parade postponement, 2 new held cancellations, Huntington Park title, 32 addresses to clean up, Loma Linda blocked site).
+
+## Jan 1, 2027 (Grok's Friday intake run)
+
+- **Published live:** 55 new events (11 morning intake + 20 non-social follow-up + 24 browser pass: 7 in chunk 1, 13 in chunk 2, 4 in chunk 3). All 55 were dry-run first and verified live in `/api/events`. No new events were held live.
+- **Day totals:** 55 new events; 43 photos linked (morning 0, non-social follow-up 21, chunk 1 7, chunk 2 10, chunk 3 5); 8 corrections (morning 2, non-social follow-up 0, chunk 1 5, chunk 2 1, chunk 3 0); 0 cancellations submitted.
+- **Today's new events by category:** New Year's & Lunar New Year 33 (including 19 Lunar New Year events), Valentine's Day 16, Christmas and winter holidays 6.
+- **Final category counts:** From live `/api/events` at the end of the run. Active means the event ends on January 1, 2027 or later.
+
+| Category | All events in feed | Active and upcoming |
+|---|---:|---:|
+| New Year's & Lunar New Year | 931 | 312 |
+| — of which Lunar New Year | 112 | 111 |
+| Thanksgiving & Christmas Lights | 857 | 189 |
+| Valentine's Day | 92 | 92 |
+| Summer & Fourth of July | 47 | 47 |
+| Spring Blooms, Easter & Cinco de Mayo | 41 | 41 |
+| Halloween & Día de los Muertos | 0 | 0 |
+| **Total** | **1,968** | **681** |
+
+- **Thin categories:** The live work order lists one thin category: New Year's fireworks and family countdowns, 2/15, unchanged from the morning.
+- **Focus:** New Year's fireworks and family countdowns 2/15 → 2/15; Rose Parade, Rose Bowl and float viewing 7/8 → 7/8. Searched across Los Angeles, Orange, San Diego, Riverside, San Bernardino, Ventura and Santa Barbara counties, plus a smaller number of Kern, Imperial and San Luis Obispo sources. Most New Year's fireworks ended with Dec 31. Also worked Lunar New Year and Valentine's events.
+- **Cities with newly published events:** Aliso Viejo, Anaheim (2), Azusa, Bakersfield (2), Cardiff (2), Carlsbad, Commerce, Cypress, Dana Point (3), Del Mar, Escondido, Fountain Valley, Glendale (2), Irvine (2), Laguna Woods, Lake Elsinore, Los Angeles (8), Monrovia, Newport Beach, Pasadena (5), Rancho Palos Verdes, Redondo Beach (3), Riverside, San Diego (3), San Gabriel, Santa Barbara, Santa Paula, Temecula (3), Villa Park, Westlake Village (2).
+- **Empty cities:** 368 → 360. The morning intake lowered the count to 365. Final count is from `cities_without_events` in the live work order. Cities that gained their first event today: Aliso Viejo, Azusa, Commerce, Cypress, Glendale, Laguna Woods, Redondo Beach and Westlake Village.
+- **Home displays:** checked ArcGIS, California Christmas Lights, Ladera Life, Cypress contest, Signal Santa Clarita list, and LA neighborhood light guides. No new public display with a published address and clear remaining dates.
+- **Home displays added today:** 0. Chunk 3 also found no residential display on Nextdoor with a confirmed public listing. It added the public Milpas Street community lights in Santa Barbara and a non-social photo to the existing North Pole Display in Ridgecrest.
+- **Parent sources:** county parks in Orange, Riverside, San Bernardino, Ventura, Santa Barbara and San Diego (initial URL failed; resolved later with a new URL); OC government and Imperial County; county libraries in Riverside, Orange, San Bernardino, San Diego and Ventura, plus LA County and Kern County libraries; Antelope Valley Union High School District and Capistrano Unified School District. Church events included a public Lunar New Year high tea at Pacific Unitarian Church (Rancho Palos Verdes). Community/HOA sources: Coto de Caza and 4S Ranch.
+- **Morning intake:** 11 new events, 0 photos, 2 corrections. Floatfest and the Archetype Yoga Rose Parade viewing party were corrected to the rescheduled dates. 16 confirmation work-order rows remained unconfirmed that morning because their pages did not state complete current-season details.
+- **Non-social follow-up:** 20 new events and 21 photos: 14 on new events and 7 on existing events. Resolved seven source leads together with the later Hemet Fairgrounds check; see the sources below.
+- **Browser pass:** All 3 chunks completed. Chunk 1 covered New Year's and Rose Parade events and Lunar New Year duplicates. Chunk 2 covered Lunar New Year sweeps in Orange, San Diego, Riverside, San Bernardino, Ventura and Santa Barbara counties. Chunk 3 covered Nextdoor winter events and remaining holiday lights, plus a Pechanga Lunar New Year package. Ventura County's Lunar New Year sweep found no additional confirmed upcoming public event.
+- **Photos linked:** 43, all verified. The final feed has photos on 1,247 of 1,968 events.
+- **Corrections applied:** `floatfest-2027`, `grok-2027-rose-parade-viewing-fdd1b2`, `winterfest`, `lightscape`, `santa-monica-pier-swiss-winter-village`, `monterey-park-lny`, `rancho-lunar-fest` and `sb-library-lny` (also changed from expected to confirmed).
+- **Cancellations:** 0 submitted. Cancelled or concluded events were skipped, including the Ocotillo Wells First Day Hike and the confirmation for Newport Dunes. Earlier held cancellations were not resent.
+- **Blocked sites:** No blocked-sites additions are proposed.
+- **Current feed:** `/api/events` lists 1,968 events (1,924 at the end of December 31).
+- **Remaining work-order queue:** `events_to_confirm_total: 15`, `events_without_photo_total: 161` (skip_attempted_days=7).
+- **Coverage:** regional and targeted; not every venue type in every city was checked. Recurring-event check skipped (Mondays only).
+- **Next run:** start with other empty cities, and continue rotating parent sources.
+- **Handoff note:** `docs/handoff/to-claude/2027-01-01-intake.md` (Europa Village, Ontario and Dana Point Harbor addresses, Temecula On Ice review, source updates, day totals).
+
+### Sources attempted
+- LA County: https://www.lacounty.gov/events/ — direct 404
+- OC government: https://www.ocgov.com/ — direct ok
+- OC Parks: https://parks.oc.gov/events/ — direct ok
+- San Diego County Parks: https://www.sdparks.org/content/sdparks/en/Events.html — direct 0; Firecrawl failed; later resolved: https://www.sdparks.org/content/sdparks/en/participate/calendar.html
+- Riverside County Parks: https://www.rivcoparks.org/events — direct 403; Firecrawl ok
+- San Bernardino County Parks: https://parks.sbcounty.gov/events/ — direct ok
+- Ventura County Parks: https://parks.venturacounty.gov/ — direct ok
+- Santa Barbara County Parks: https://www.countyofsb.org/288/Parks — direct ok
+- SLO County: https://www.slocounty.ca.gov/departments/general-services/division-of-parks — direct 404
+- Imperial County: https://www.icounty.com/ — direct ok
+- Kern County Library: https://www.kerncountylibrary.org/events — direct ok
+- LA County Library: https://lacountylibrary.org/events/ — direct ok
+- Antelope Valley Union: https://www.avdistrict.org/ — direct 403; Firecrawl ok
+- Capistrano Unified: https://www.capousd.org/ — direct ok
+- Morongo Unified: https://morongousd.org/ — direct ok
+- Glendale Parks: https://www.glendaleca.gov/government/departments/community-services-parks/events — direct 403; Firecrawl failed
+- Glendale chamber: https://www.glendalechamber.org/events — direct 0; Firecrawl failed; later resolved: https://www.glendalechamber.com/events/
+- Visit Glendale: https://www.visitglendale.com/events/ — direct ok
+- Americana: https://www.americanaatbrand.com/events/ — direct ok
+- Glendale Galleria: https://www.simon.com/mall/glendale-galleria/events — direct 307
+- Alex Theatre: https://www.alextheatre.org/ — direct ok
+- Aliso Viejo: https://www.cityofav.com/Calendar.aspx — direct 0; Firecrawl failed; later resolved: https://avcity.org/Calendar.aspx
+- Aliso Viejo chamber: https://avchamber.com/events — direct 0; Firecrawl failed
+- Cypress: https://www.cypressca.org/ — direct 403; Firecrawl ok
+- La Quinta: https://www.laquintaca.gov/calendar.aspx — direct 403; Firecrawl failed; later resolved: https://www.playinlaquinta.com/events/
+- La Quinta Resort: https://www.lqrc.com/events/ — direct ok
+- Indian Wells: https://www.indianwells.com/ — direct ok
+- Cathedral City: https://www.cathedralcity.gov/ — direct 403; Firecrawl ok
+- Joshua Tree: https://www.joshuatreechamber.com/events/ — direct 0; Firecrawl failed
+- Highland: https://www.cityofhighland.org/ — direct ok
+- Grand Terrace: https://www.grandterrace-ca.gov/ — direct ok
+- Arroyo Grande: https://www.arroyograndechamber.com/events — direct 0; Firecrawl failed
+- Cambria: https://www.cambriachamber.com/events — direct 0; Firecrawl failed; later resolved: https://visitcambriaca.com/events/
+- Buellton: https://www.cityofbuellton.com/ — direct 0; Firecrawl ok
+- El Centro: https://www.cityofelcentro.org/ — direct ok
+- El Segundo: https://elsegundoca.gov/ — direct 0; Firecrawl failed
+- Culver City chamber: https://members.culvercitychamber.net/events — direct 0; Firecrawl failed
+- Diamond Bar: https://www.diamondbarca.gov/ — direct ok
+- Covina: https://www.covinaca.gov/ — direct ok
+- Commerce: https://www.ci.commerce.ca.us/ — direct ok
+- 4S Ranch: https://www.4sranchcommunity.org/ — direct 0; Firecrawl failed
+- Coto de Caza: https://www.cotodecaza.com/ — direct 202; Firecrawl ok
+- Ramona: https://www.ramonachamber.org/events — direct 404
+- San Diego County fair: https://www.delmarfairgrounds.com/events — direct ok
+- Fairplex: https://www.fairplex.com/events/ — direct 301
+- Ventura Fairgrounds: https://www.venturacountyfairgrounds.org/events/ — direct 0; Firecrawl failed; later resolved: https://venturacountyfair.org/events/
+- Hemet Fairgrounds: https://www.hemetfairgrounds.net/calendar — direct 0; Firecrawl failed; later resolved: https://socalfair.com/upcoming-events/ (Lake Perris Fairgrounds)
+- Santa Barbara Zoo: https://santabarbarazoo.org/events/ — direct 404
+- San Diego Zoo: https://zoo.sandiegozoo.org/events — direct 404
+- Living Desert: https://www.livingdesert.org/events/ — direct ok
+- South Coast Botanic Garden: https://southcoastbotanicgarden.org/events/ — direct 404
+- Temecula wines: https://www.temeculawines.org/events — direct ok
+- Santa Ynez Valley: https://www.visitsyv.com/events/ — direct 403; Firecrawl ok
+- Los Olivos: https://losolivosca.com/events/ — direct ok
+- Ramona Valley Vineyard: https://ramonavalleyvineyardassociation.com/events/ — direct ok
+- Paso Robles: https://pasowine.com/events/ — direct ok
+- Firestone Walker: https://www.firestonebeer.com/events/ — direct ok
+- Stone Brewing: https://www.stonebrewing.com/events — direct ok
+- The Bruery: https://www.thebruery.com/events/ — direct ok
+- Mother Earth: https://motherearthbeer.com/events/ — direct ok
+- Hotel del Coronado: https://www.hoteldel.com/events/ — direct ok
+- Mission Inn: https://www.missioninn.com/events/ — direct ok
+- Christmastown: https://christmastown.net/ — direct ok
+- California Christmas Lights: https://www.californiachristmaslights.com/ — direct ok
+- Ladera Life: https://laderalife.com/events — direct ok
+- ArcGIS: https://www.arcgis.com/sharing/rest/search?q=christmas%20lights%202026%20california&sortField=modified&sortOrder=desc&f=json&num=50 — direct ok
+- ArcGIS holiday: https://www.arcgis.com/sharing/rest/search?q=holiday%20lights%202026&sortField=modified&sortOrder=desc&f=json&num=50 — direct ok
+- calm holiday lights: https://calmholidaylights.org/ — direct ok
+- Agua Caliente: https://www.aguacalientecasinos.com/events/ — direct ok
+- Tour of roses events: https://tournamentofroses.com/events/ — direct 202; Firecrawl ok
+- Visit Pasadena events: https://www.visitpasadena.com/events/ — direct ok
