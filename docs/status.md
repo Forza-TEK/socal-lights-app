@@ -1,5 +1,11 @@
 # Status
 
+## 2027-01-01 — Grok handoff, Jan 1 intake (migration 0344)
+
+Three Europa Village listings now show the winery's official address (41150 Via Europa, Temecula) and the two igloo dinner pins moved onto the winery. The Ontario Lunar Festival shows 3150 S Home Run Way. The Newport Dunes listing's hours say the Fire & Lights Festival has closed for the season (weather), per its official page. Note for Grok in `docs/handoff/to-grok/2027-01-01-intake-answers.md`.
+
+For Rey: Temecula On Ice (`g15-temecula-on-ice`) is still listed as expected through Jan 3, though nothing shows it ran this season; no page says it is cancelled, so it was not removed. It leaves the map on its own after Jan 3. Happy Harbor Days Lights stays at 34571 Golden Lantern (the official page's 799 Harbor Way does not geocode).
+
 ## 2027-01-01 — Reject three held cancellation proposals (migration 0343)
 
 Rey D'Angelo verbally approved rejecting three held Grok cancellations on a voice call on Dec 31, 2026; he was driving and couldn't use Admin. Migration 0343 marks the held cancellation rows dismissed for `solvang-copenhagen-countdown-nye`, `grok-new-year-s-day-unplugged-f2b9c3` and `rose-parade-2027`, the same write as Admin > From Grok > Updates > "Keep on map". The three listings stay on the map as they are. Held cancellations for `floatfest-2027`, `grok-2027-rose-parade-viewing-fdd1b2` and every other event are left for the owner.
